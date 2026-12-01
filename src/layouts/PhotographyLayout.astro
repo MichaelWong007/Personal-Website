@@ -4,14 +4,13 @@ import ArchiveBackLink from '../components/ArchiveBackLink.astro';
 
 interface Props {
   title: string;
-  description: string;
   back?: { href: string; label: string };
 }
 
-const { title, description, back } = Astro.props;
+const { title, back } = Astro.props;
 ---
 
-<BaseLayout title={`${title} | 二两碘酊 MichaelWong`} description={description}>
+<BaseLayout title={`${title} | 二两碘酊 MichaelWong`}>
   <div class="photo-shell">
     {back ? <a class="photo-back" href={back.href}>← {back.label}</a> : <ArchiveBackLink />}
     <slot />

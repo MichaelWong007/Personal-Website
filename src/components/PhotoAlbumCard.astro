@@ -5,10 +5,9 @@ interface Props {
   image: string;
   alt: string;
   meta: string;
-  description?: string;
 }
 
-const { href, title, image, alt, meta, description } = Astro.props;
+const { href, title, image, alt, meta } = Astro.props;
 ---
 
 <article class="album-card">
@@ -17,7 +16,6 @@ const { href, title, image, alt, meta, description } = Astro.props;
     <div class="album-info">
       <p class="album-meta">{meta}</p>
       <h3>{title} <span aria-hidden="true">↗</span></h3>
-      {description && <p class="album-description">{description}</p>}
     </div>
   </a>
 </article>
@@ -38,5 +36,4 @@ const { href, title, image, alt, meta, description } = Astro.props;
   h3 { margin: 0; font: 600 1.15rem/1.55 'Noto Serif SC', serif; }
   h3 span { color: var(--photo-muted); margin-left: 0.25rem; font: 400 0.9rem 'Noto Sans SC', sans-serif; }
   a:hover h3 span { color: white; }
-  .album-description { margin: 0.65rem 0 0; color: var(--photo-muted); font-size: 0.95rem; line-height: 1.8; }
 </style>

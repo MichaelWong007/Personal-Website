@@ -20,10 +20,8 @@ const period = (album: typeof albums[number]) => {
 };
 ---
 
-<PhotographyLayout title="图集" description="二两碘酊的摄影图集，收录工艺品、远行 Photozine、出游随拍和四时校园。">
-  <ArchiveIntro title="Photographs" chineseTitle="图集">
-    翻开一本书，走进一座城，再回到熟悉的校园。
-  </ArchiveIntro>
+<PhotographyLayout title="图集">
+  <ArchiveIntro title="Photographs" chineseTitle="图集" />
 
   <nav class="exhibit-nav" aria-label="展区目录">
     <a href="#objects">工艺品展</a>
@@ -36,8 +34,7 @@ const period = (album: typeof albums[number]) => {
     <div class="album-grid">
       {objects.map(album => (
         <PhotoAlbumCard href={`/archive/photos/${album.slug}`} title={album.title} image={coverUrl(album)}
-          alt={album.coverAlt} meta={[album.kind, album.credit, `${album.photos.length} 张`].filter(Boolean).join(' · ')}
-          description={album.description} />
+          alt={album.coverAlt} meta={[album.kind, album.credit, `${album.photos.length} 张`].filter(Boolean).join(' · ')} />
       ))}
     </div>
   </section>
@@ -53,8 +50,7 @@ const period = (album: typeof albums[number]) => {
           return cover && (
             <PhotoAlbumCard href={`/archive/photos/${issue.slug}`} title={issue.title}
               image={coverUrl(cover)} alt={cover.coverAlt}
-              meta={`Photozine · Issue ${String(issue.number).padStart(2, '0')} · ${issuePlates.length} Plates`}
-              description={issue.summary} />
+              meta={`Photozine · Issue ${String(issue.number).padStart(2, '0')} · ${issue.location} · ${issuePlates.length} Plates`} />
           );
         })}
       </section>
@@ -62,7 +58,7 @@ const period = (album: typeof albums[number]) => {
         <h3 id="shots-title" class="series-title">随拍 <span>Shots</span></h3>
         {shots.map(album => (
           <PhotoAlbumCard href={`/archive/photos/${album.slug}`} title={album.title} image={coverUrl(album)}
-            alt={album.coverAlt} meta={`${period(album)} · ${album.photos.length} 张`} description={album.description} />
+            alt={album.coverAlt} meta={`${period(album)} · ${album.photos.length} 张`} />
         ))}
       </section>
     </div>
@@ -70,7 +66,6 @@ const period = (album: typeof albums[number]) => {
 
   <section id="campus" class="exhibit" aria-labelledby="campus-title">
     <h2 id="campus-title">校园风光</h2>
-    <p class="exhibit-description">南开校园及周边，循照片拍摄日期，从夏末走到初冬。</p>
     <div class="album-grid">
       {campus.map(album => (
         <PhotoAlbumCard href={`/archive/photos/${album.slug}`} title={album.title} image={coverUrl(album)}
@@ -86,7 +81,6 @@ const period = (album: typeof albums[number]) => {
   .exhibit-nav a:hover { color: white; }
   .exhibit { margin-top: clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 1.25rem; }
   h2 { margin: 0 0 1.4rem; font: 600 1.55rem/1.4 'Noto Serif SC', serif; letter-spacing: 0.08em; }
-  .exhibit-description { margin: -0.7rem 0 1.4rem; color: var(--photo-muted); line-height: 1.8; }
   .album-grid, .travel-grid { display: grid; gap: 1.5rem; }
   .album-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .travel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

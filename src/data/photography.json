@@ -5,7 +5,6 @@
     "title": "《不回之轮》",
     "kind": "绘本",
     "coverAlt": "深色封面上，一圈圈轨道围绕着中央的圆形图案",
-    "description": "从封面上发亮的圆轮，到内页铺开的轨道线稿，《不回之轮》把阅读的视线引向一层层同心圆。展出的照片也拍到了折页、印刷卡片和书脊，翻到哪里，都有些细节值得停下来看。",
     "cover": "wong8791e",
     "photos": [
       {
@@ -13,56 +12,88 @@
         "date": "2026-08-25",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 67,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 320
       },
       {
         "id": "wong8787e",
         "date": "2026-08-25",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 47,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 100
       },
       {
         "id": "wong8791e",
         "date": "2026-08-25",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 800
       },
       {
         "id": "wong8794e",
         "date": "2026-08-25",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 28,
+        "aperture": 4,
+        "shutter": "1/50",
+        "iso": 100
       },
       {
         "id": "wong8795e",
         "date": "2026-08-25",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 58,
+        "aperture": 4,
+        "shutter": "1/50",
+        "iso": 200
       },
       {
         "id": "wong8796e",
         "date": "2026-08-25",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 250
       },
       {
         "id": "wong8801e",
         "date": "2026-08-25",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 500
       },
       {
         "id": "wong8802e",
         "date": "2026-08-25",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 500
       }
     ]
   },
@@ -73,7 +104,6 @@
     "kind": "实体专辑",
     "credit": "Vansdaddy",
     "coverAlt": "蓝白色《都市醉漢》外盒、内页和卡片摆在一起",
-    "description": "《都市醉漢》的实体包装用蓝白两色搭起了一套城市图像。从盒面、卡片到成排的人物立牌，打开一层就多看到一点。照片也留了几个近景，给版式、纸面和那些印得很小的字。",
     "cover": "wong8777e",
     "photos": [
       {
@@ -81,42 +111,66 @@
         "date": "2026-08-25",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/30",
+        "iso": 160
       },
       {
         "id": "wong8778e",
         "date": "2026-08-25",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 32,
+        "aperture": 4,
+        "shutter": "1/30",
+        "iso": 100
       },
       {
         "id": "wong8782e",
         "date": "2026-08-25",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 47,
+        "aperture": 4,
+        "shutter": "1/40",
+        "iso": 320
       },
       {
         "id": "wong8808e",
         "date": "2026-08-25",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 58,
+        "aperture": 4,
+        "shutter": "1/50",
+        "iso": 200
       },
       {
         "id": "wong8809e",
         "date": "2026-08-25",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 55,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 320
       },
       {
         "id": "wong8813e",
         "date": "2026-08-25",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 67,
+        "aperture": 4,
+        "shutter": "1/80",
+        "iso": 200
       }
     ]
   },
@@ -127,7 +181,6 @@
     "kind": "实体专辑",
     "credit": "翁杰 Winjay",
     "coverAlt": "《城乡》的蓝绿盒装、唱片和红色日历摆在一起",
-    "description": "《城乡》的蓝绿盒子里放着唱片、日历和一张可以摊开的纸。日历翻到不同月份，印刷的颜色也跟着变。展开折页，可以沿着一幅标有「莆田市」的图，慢慢看地名、段落和小插画。",
     "cover": "wong9729e",
     "photos": [
       {
@@ -135,70 +188,110 @@
         "date": "2026-09-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 40,
+        "aperture": 4,
+        "shutter": "1/40",
+        "iso": 4000
       },
       {
         "id": "wong9731e",
         "date": "2026-09-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 55,
+        "aperture": 4,
+        "shutter": "1/50",
+        "iso": 10000
       },
       {
         "id": "wong9733e",
         "date": "2026-09-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 58,
+        "aperture": 4,
+        "shutter": "1/50",
+        "iso": 8000
       },
       {
         "id": "wong9735e",
         "date": "2026-09-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 82,
+        "aperture": 4,
+        "shutter": "1/80",
+        "iso": 10000
       },
       {
         "id": "wong9736e",
         "date": "2026-09-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 75,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 2500
       },
       {
         "id": "wong9738e",
         "date": "2026-09-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 65,
+        "aperture": 4,
+        "shutter": "1/80",
+        "iso": 10000
       },
       {
         "id": "wong9739e",
         "date": "2026-09-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 75,
+        "aperture": 4,
+        "shutter": "1/80",
+        "iso": 8000
       },
       {
         "id": "wong9740e",
         "date": "2026-09-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 28,
+        "aperture": 4,
+        "shutter": "1/40",
+        "iso": 1600
       },
       {
         "id": "wong9742e",
         "date": "2026-09-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 97,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 3200
       },
       {
         "id": "wong9744e",
         "date": "2026-09-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 92,
+        "aperture": 10,
+        "shutter": "1/60",
+        "iso": 12800
       }
     ]
   },
@@ -214,126 +307,198 @@
         "date": "2026-08-31",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 70,
+        "aperture": 4,
+        "shutter": "1/80",
+        "iso": 1250
       },
       {
         "id": "wong9431e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "wong9438e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 65,
+        "aperture": 4,
+        "shutter": "1/2000",
+        "iso": 100
       },
       {
         "id": "wong9439e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong9442e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong9451e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong9453e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 90,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong9459e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong9465e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong9469e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/500",
+        "iso": 100
       },
       {
         "id": "wong9484e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/40",
+        "iso": 320
       },
       {
         "id": "wong9485e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 85,
+        "aperture": 4,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "wong9496e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong9503e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 60,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong9506e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 28,
+        "aperture": 4,
+        "shutter": "1/200",
+        "iso": 100
       },
       {
         "id": "wong9519e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 100,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong9523e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong9529e",
         "date": "2026-09-02",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 67,
+        "aperture": 4,
+        "shutter": "1/160",
+        "iso": 100
       }
     ]
   },
@@ -349,546 +514,858 @@
         "date": "2026-10-08",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 35,
+        "aperture": 4,
+        "shutter": "1/640",
+        "iso": 100
       },
       {
         "id": "wong9768e",
         "date": "2026-10-08",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 84,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong9774e",
         "date": "2026-10-08",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong9779e",
         "date": "2026-10-08",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/640",
+        "iso": 100
       },
       {
         "id": "wong9783e",
         "date": "2026-10-08",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "wong9790e",
         "date": "2026-10-08",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/500",
+        "iso": 100
       },
       {
         "id": "wong9797e",
         "date": "2026-10-08",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/320",
+        "iso": 100
       },
       {
         "id": "wong9798e",
         "date": "2026-10-08",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 58,
+        "aperture": 4,
+        "shutter": "1/500",
+        "iso": 100
       },
       {
         "id": "wong9799e",
         "date": "2026-10-08",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 45,
+        "aperture": 4,
+        "shutter": "1/400",
+        "iso": 100
       },
       {
         "id": "wong9801e",
         "date": "2026-10-08",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong9802e",
         "date": "2026-10-08",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/500",
+        "iso": 100
       },
       {
         "id": "wong9806e",
         "date": "2026-10-08",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 32,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong9807e",
         "date": "2026-10-08",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 70,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong9808e",
         "date": "2026-10-08",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong9843e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 82,
+        "aperture": 4,
+        "shutter": "1/1600",
+        "iso": 100
       },
       {
         "id": "wong9858e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 32,
+        "aperture": 4,
+        "shutter": "1/500",
+        "iso": 100
       },
       {
         "id": "wong9862e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong9871e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/200",
+        "iso": 100
       },
       {
         "id": "wong9883e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 28,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 100
       },
       {
         "id": "wong9889e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 70,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 100
       },
       {
         "id": "wong9899e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong9902e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 821
+        "height": 821,
+        "focalLength": 85,
+        "aperture": 4,
+        "shutter": "1/2500",
+        "iso": 100
       },
       {
         "id": "wong9905e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong9939e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 88,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 100
       },
       {
         "id": "wong9944e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 45,
+        "aperture": 4,
+        "shutter": "1/200",
+        "iso": 100
       },
       {
         "id": "wong9948e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 97,
+        "aperture": 4,
+        "shutter": "1/400",
+        "iso": 100
       },
       {
         "id": "wong9967e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/400",
+        "iso": 100
       },
       {
         "id": "wong9968e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 50,
+        "aperture": 4,
+        "shutter": "1/200",
+        "iso": 100
       },
       {
         "id": "wong9981e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 82,
+        "aperture": 4,
+        "shutter": "1/2000",
+        "iso": 100
       },
       {
         "id": "wong9985e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 882
+        "height": 882,
+        "focalLength": 82,
+        "aperture": 4,
+        "shutter": "1/1600",
+        "iso": 100
       },
       {
         "id": "wong0008e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 626
+        "height": 626,
+        "focalLength": 35,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong0018e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong0020e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/500",
+        "iso": 100
       },
       {
         "id": "wong0031e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 28,
+        "aperture": 4,
+        "shutter": "1/320",
+        "iso": 100
       },
       {
         "id": "wong0038e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 50,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong0078e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 800
       },
       {
         "id": "wong0081e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 82,
+        "aperture": 4,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "wong0117e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong0126e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/200",
+        "iso": 100
       },
       {
         "id": "wong0142e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 160
       },
       {
         "id": "wong0150e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/200",
+        "iso": 100
       },
       {
         "id": "wong0167e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 100
       },
       {
         "id": "wong0171e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 82,
+        "aperture": 4,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "wong0191e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 836
+        "height": 836,
+        "focalLength": 93,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 100
       },
       {
         "id": "wong0201e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 92,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 100
       },
       {
         "id": "wong0206e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 45,
+        "aperture": 4,
+        "shutter": "1/320",
+        "iso": 100
       },
       {
         "id": "wong0209e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/200",
+        "iso": 100
       },
       {
         "id": "wong0227e",
         "date": "2026-10-13",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/15",
+        "iso": 12800
       },
       {
         "id": "wong1558e",
         "date": "2026-10-30",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 35,
+        "aperture": 4,
+        "shutter": "1/8000",
+        "iso": 1600
       },
       {
         "id": "wong1560e",
         "date": "2026-10-30",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 90,
+        "aperture": 4,
+        "shutter": "1/8000",
+        "iso": 1600
       },
       {
         "id": "wong1580e",
         "date": "2026-10-30",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/8000",
+        "iso": 1600
       },
       {
         "id": "wong1596e",
         "date": "2026-10-30",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/8000",
+        "iso": 1600
       },
       {
         "id": "wong1598e",
         "date": "2026-10-30",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/8000",
+        "iso": 1600
       },
       {
         "id": "wong1600e",
         "date": "2026-10-30",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/5000",
+        "iso": 1600
       },
       {
         "id": "wong1608e",
         "date": "2026-10-30",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/8000",
+        "iso": 1600
       },
       {
         "id": "wong1630e",
         "date": "2026-10-30",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/8000",
+        "iso": 1600
       },
       {
         "id": "wong1636e",
         "date": "2026-10-30",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/8000",
+        "iso": 1600
       },
       {
         "id": "wong1645e",
         "date": "2026-10-30",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 35,
+        "aperture": 4,
+        "shutter": "1/5000",
+        "iso": 1600
       },
       {
         "id": "wong1646e",
         "date": "2026-10-30",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 95,
+        "aperture": 4,
+        "shutter": "1/8000",
+        "iso": 1600
       },
       {
         "id": "wong1685e",
         "date": "2026-10-30",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/5000",
+        "iso": 1600
       },
       {
         "id": "wong1707e",
         "date": "2026-10-30",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/5000",
+        "iso": 1600
       },
       {
         "id": "wong1720e",
         "date": "2026-10-30",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/6400",
+        "iso": 1600
       },
       {
         "id": "wong1726e",
         "date": "2026-10-30",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/3200",
+        "iso": 1600
       },
       {
         "id": "wong1731e",
         "date": "2026-11-01",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/8000",
+        "iso": 1600
       },
       {
         "id": "wong1735e",
         "date": "2026-11-01",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 28,
+        "aperture": 4,
+        "shutter": "1/8000",
+        "iso": 1600
       },
       {
         "id": "mwg09640e",
         "date": "2026-11-10",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 18,
+        "aperture": 5.6,
+        "shutter": "1/500",
+        "iso": 100
       },
       {
         "id": "mwg09642e",
         "date": "2026-11-10",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 108,
+        "aperture": 5.6,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "mwg09645e",
         "date": "2026-11-10",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "focalLength": 27,
+        "aperture": 5.6,
+        "shutter": "1/200",
+        "iso": 100
       },
       {
         "id": "mwg09656e",
         "date": "2026-11-10",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 18,
+        "aperture": 5.6,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "mwg09813e",
         "date": "2026-11-13",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 20,
+        "shutter": "0.6",
+        "iso": 125
       },
       {
         "id": "mwg09843e",
         "date": "2026-11-13",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 50,
+        "aperture": 13,
+        "shutter": "1/6",
+        "iso": 6400
       },
       {
         "id": "mwg00957e",
         "date": "2026-11-19",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 50,
+        "aperture": 2.8,
+        "shutter": "1/1600",
+        "iso": 100
       },
       {
         "id": "mwg00966e",
         "date": "2026-11-19",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "focalLength": 50,
+        "aperture": 2.8,
+        "shutter": "1/2000",
+        "iso": 100
       },
       {
         "id": "mwg00970e",
         "date": "2026-11-19",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 50,
+        "aperture": 2.8,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "mwg00979e_1",
         "date": "2026-11-19",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "focalLength": 24,
+        "aperture": 2.8,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "mwg00988e",
         "date": "2026-11-19",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 33,
+        "aperture": 4.5,
+        "shutter": "1/125",
+        "iso": 160
       },
       {
         "id": "mwg00992e",
         "date": "2026-11-19",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "focalLength": 51,
+        "aperture": 5,
+        "shutter": "1/160",
+        "iso": 250
       },
       {
         "id": "mwg00999e",
         "date": "2026-11-20",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 135,
+        "aperture": 5.6,
+        "shutter": "1/500",
+        "iso": 125
       }
     ]
   },
@@ -904,133 +1381,209 @@
         "date": "2026-11-26",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 18,
+        "aperture": 4,
+        "shutter": "1/500",
+        "iso": 100
       },
       {
         "id": "mwg01225e",
         "date": "2026-11-26",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 64,
+        "aperture": 5.6,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "mwg01230e",
         "date": "2026-11-26",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1200
+        "height": 1200,
+        "focalLength": 18,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 100
       },
       {
         "id": "mwg01236e",
         "date": "2026-11-26",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 80,
+        "aperture": 5.6,
+        "shutter": "1/250",
+        "iso": 2500
       },
       {
         "id": "mwg01253e",
         "date": "2026-11-26",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 960
+        "height": 960,
+        "focalLength": 69,
+        "aperture": 5.6,
+        "shutter": "1/250",
+        "iso": 160
       },
       {
         "id": "mwg01255e",
         "date": "2026-11-26",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 33,
+        "aperture": 4.5,
+        "shutter": "1/400",
+        "iso": 100
       },
       {
         "id": "mwg01284e",
         "date": "2026-11-26",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 18,
+        "aperture": 9,
+        "shutter": "1/10",
+        "iso": 1600
       },
       {
         "id": "mwg01291e",
         "date": "2026-11-26",
         "camera": "Sony α6700",
         "width": 1080,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 49,
+        "aperture": 5,
+        "shutter": "1/80",
+        "iso": 6400
       },
       {
         "id": "mwg01300e",
         "date": "2026-11-27",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 16,
+        "aperture": 4,
+        "shutter": "1/500",
+        "iso": 100
       },
       {
         "id": "mwg01304e",
         "date": "2026-11-27",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 16,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "mwg01308e",
         "date": "2026-11-27",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 45,
+        "aperture": 5,
+        "shutter": "1/160",
+        "iso": 3200
       },
       {
         "id": "mwg01341e",
         "date": "2026-11-27",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1200
+        "height": 1200,
+        "focalLength": 37,
+        "aperture": 4.5,
+        "shutter": "1/320",
+        "iso": 100
       },
       {
         "id": "mwg01342e",
         "date": "2026-11-27",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 960
+        "height": 960,
+        "focalLength": 31,
+        "aperture": 4.5,
+        "shutter": "1/320",
+        "iso": 100
       },
       {
         "id": "mwg01355e",
         "date": "2026-11-27",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 86,
+        "aperture": 5.6,
+        "shutter": "1/320",
+        "iso": 100
       },
       {
         "id": "mwg01360e",
         "date": "2026-11-27",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 960
+        "height": 960,
+        "focalLength": 135,
+        "aperture": 5.6,
+        "shutter": "1/2500",
+        "iso": 100
       },
       {
         "id": "mwg01361e",
         "date": "2026-11-27",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1440
+        "height": 1440,
+        "focalLength": 16,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "mwg01370e",
         "date": "2026-11-27",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 28,
+        "aperture": 4,
+        "shutter": "1/1600",
+        "iso": 100
       },
       {
         "id": "mwg01379e",
         "date": "2026-11-27",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 960
+        "height": 960,
+        "focalLength": 97,
+        "aperture": 5.6,
+        "shutter": "1/320",
+        "iso": 125
       },
       {
         "id": "mwg01439e",
         "date": "2026-11-27",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 960
+        "height": 960,
+        "focalLength": 46,
+        "aperture": 5,
+        "shutter": "1/800",
+        "iso": 100
       }
     ]
   },
@@ -1041,7 +1594,6 @@
     "title": "第一次在华南",
     "location": "宝安国际机场至南山",
     "coverAlt": "宝安机场内高挑明亮的通道",
-    "description": "从机场进城，沿途的窗把第一次抵达华南的光线留了下来。",
     "cover": "wong0340e",
     "photos": [
       {
@@ -1049,28 +1601,44 @@
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 35,
+        "aperture": 4.5,
+        "shutter": "1/80",
+        "iso": 100
       },
       {
         "id": "wong0351e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/640",
+        "iso": 100
       },
       {
         "id": "wong0355e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/320",
+        "iso": 100
       },
       {
         "id": "wong0358e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 500
       }
     ]
   },
@@ -1081,7 +1649,6 @@
     "title": "垂直生长",
     "location": "南山区",
     "coverAlt": "南山街头，建筑沿着街道向上延伸",
-    "description": "走过天桥和街道，抬头看楼层一层层叠上去。",
     "cover": "wong0428e",
     "photos": [
       {
@@ -1089,84 +1656,132 @@
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 200
       },
       {
         "id": "wong0366e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 47,
+        "aperture": 4,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "wong0371e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/80",
+        "iso": 100
       },
       {
         "id": "wong0391e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 67,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong0396e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 85,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong0412e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 28,
+        "aperture": 4.5,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "wong0428e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 55,
+        "aperture": 4,
+        "shutter": "1/1600",
+        "iso": 100
       },
       {
         "id": "wong0441e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 47,
+        "aperture": 4,
+        "shutter": "1/200",
+        "iso": 100
       },
       {
         "id": "wong0578e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 67,
+        "aperture": 4,
+        "shutter": "1/80",
+        "iso": 2500
       },
       {
         "id": "wong0581e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/40",
+        "iso": 800
       },
       {
         "id": "wong0582e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 96,
+        "aperture": 4,
+        "shutter": "1/80",
+        "iso": 500
       },
       {
         "id": "wong0586e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 82,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 5000
       }
     ]
   },
@@ -1177,7 +1792,6 @@
     "title": "好久不见",
     "location": "南方科技大学",
     "coverAlt": "南方科技大学校园里开阔的草地与树荫",
-    "description": "循着路牌进校园，在树荫和草地之间慢慢走。",
     "cover": "wong0527e",
     "photos": [
       {
@@ -1185,168 +1799,264 @@
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong0451e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 40,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong0458e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 100,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong0481e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong0485e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 50,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong0486e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong0489e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 861
+        "height": 861,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 4000
       },
       {
         "id": "wong0506e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/30",
+        "iso": 3200
       },
       {
         "id": "wong0511e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 35,
+        "aperture": 4,
+        "shutter": "1/40",
+        "iso": 5000
       },
       {
         "id": "wong0512e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 40,
+        "aperture": 4,
+        "shutter": "1/40",
+        "iso": 1600
       },
       {
         "id": "wong0513e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 1250
       },
       {
         "id": "wong0519e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 85,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong0527e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/200",
+        "iso": 100
       },
       {
         "id": "wong0528e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1062
+        "height": 1062,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/400",
+        "iso": 100
       },
       {
         "id": "wong0530e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 88,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong0534e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 95,
+        "aperture": 4,
+        "shutter": "1/200",
+        "iso": 100
       },
       {
         "id": "wong0543e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong0545e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 200
       },
       {
         "id": "wong0548e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/200",
+        "iso": 100
       },
       {
         "id": "wong0555e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 28,
+        "aperture": 4,
+        "shutter": "1/200",
+        "iso": 100
       },
       {
         "id": "wong0566e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 80,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 100
       },
       {
         "id": "wong0567e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1165
+        "height": 1165,
+        "focalLength": 80,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 100
       },
       {
         "id": "wong0570e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 200
       },
       {
         "id": "wong0574e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 1000
       }
     ]
   },
@@ -1357,7 +2067,6 @@
     "title": "文凭森林",
     "location": "人才公园",
     "coverAlt": "夜色里亮着灯的深圳高楼",
-    "description": "入夜以后，人才公园周围的楼和路都亮了起来。",
     "cover": "wong0627e",
     "photos": [
       {
@@ -1365,189 +2074,297 @@
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 5000
       },
       {
         "id": "wong0591e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 4000
       },
       {
         "id": "wong0594e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 12800
       },
       {
         "id": "wong0596e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 82,
+        "aperture": 4,
+        "shutter": "1/25",
+        "iso": 12800
       },
       {
         "id": "wong0600e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 777,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 12800
       },
       {
         "id": "wong0602e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 12800
       },
       {
         "id": "wong0603e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 12800
       },
       {
         "id": "wong0604e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 8000
       },
       {
         "id": "wong0609e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 47,
+        "aperture": 4,
+        "shutter": "1/50",
+        "iso": 6400
       },
       {
         "id": "wong0611e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/30",
+        "iso": 12800
       },
       {
         "id": "wong0613e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 96,
+        "aperture": 4,
+        "shutter": "1/50",
+        "iso": 12800
       },
       {
         "id": "wong0615e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/30",
+        "iso": 12800
       },
       {
         "id": "wong0620e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 95,
+        "aperture": 4,
+        "shutter": "1/40",
+        "iso": 12800
       },
       {
         "id": "wong0627e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 12800
       },
       {
         "id": "wong0635e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/30",
+        "iso": 6400
       },
       {
         "id": "wong0648e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 55,
+        "aperture": 4,
+        "shutter": "1/50",
+        "iso": 10000
       },
       {
         "id": "wong0655e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 88,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 10000
       },
       {
         "id": "wong0656e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 47,
+        "aperture": 4,
+        "shutter": "1/50",
+        "iso": 10000
       },
       {
         "id": "wong0660e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 32,
+        "aperture": 4,
+        "shutter": "1/25",
+        "iso": 12800
       },
       {
         "id": "wong0668e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 70,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 5000
       },
       {
         "id": "wong0670e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 65,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 4000
       },
       {
         "id": "wong0671e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 50,
+        "aperture": 4,
+        "shutter": "1/40",
+        "iso": 3200
       },
       {
         "id": "wong0673e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 73,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 5000
       },
       {
         "id": "wong0675e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/100",
+        "iso": 10000
       },
       {
         "id": "wong0680e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 95,
+        "aperture": 4,
+        "shutter": "1/80",
+        "iso": 3200
       },
       {
         "id": "wong0681e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 73,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 12800
       },
       {
         "id": "wong0689e",
         "date": "2026-10-16",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 58,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 1250
       }
     ]
   },
@@ -1558,7 +2375,6 @@
     "title": "Здравствуйте",
     "location": "深圳北理莫斯科大学",
     "coverAlt": "从建筑的拱廊望见塔楼和蓝天",
-    "description": "从拱廊望向塔楼，转过墙角，还遇到一只猫。",
     "cover": "wong0781e",
     "photos": [
       {
@@ -1566,42 +2382,66 @@
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/3200",
+        "iso": 100
       },
       {
         "id": "wong0782e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 40,
+        "aperture": 4,
+        "shutter": "1/2500",
+        "iso": 100
       },
       {
         "id": "wong0784e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 65,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong0790e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "wong0792e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/2000",
+        "iso": 100
       },
       {
         "id": "wong0796e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1275
+        "height": 1275,
+        "focalLength": 35,
+        "aperture": 4,
+        "shutter": "1/320",
+        "iso": 100
       }
     ]
   },
@@ -1612,7 +2452,6 @@
     "title": "心脏和肺",
     "location": "深圳市民中心、莲花山公园",
     "coverAlt": "花坛和开阔天空之间的深圳城市轮廓",
-    "description": "从市民中心走到莲花山，开阔的广场接上了公园里的树荫和人群。",
     "cover": "wong0799e",
     "photos": [
       {
@@ -1620,210 +2459,330 @@
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 84,
+        "aperture": 4,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "wong0809e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/320",
+        "iso": 100
       },
       {
         "id": "wong0819e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 85,
+        "aperture": 4,
+        "shutter": "1/320",
+        "iso": 100
       },
       {
         "id": "wong0822e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong0829e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 58,
+        "aperture": 4,
+        "shutter": "1/3200",
+        "iso": 100
       },
       {
         "id": "wong0836e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/4000",
+        "iso": 100
       },
       {
         "id": "wong0840e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 50,
+        "aperture": 4,
+        "shutter": "1/2500",
+        "iso": 100
       },
       {
         "id": "wong0848e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 70,
+        "aperture": 4,
+        "shutter": "1/8000",
+        "iso": 100
       },
       {
         "id": "wong0854e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 75,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 200
       },
       {
         "id": "wong0859e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 28,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 100
       },
       {
         "id": "wong0861e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 58,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 400
       },
       {
         "id": "wong0862e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 58,
+        "aperture": 4,
+        "shutter": "1/50",
+        "iso": 320
       },
       {
         "id": "wong0900e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/640",
+        "iso": 100
       },
       {
         "id": "wong0904e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/50",
+        "iso": 100
       },
       {
         "id": "wong0906e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 55,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 100
       },
       {
         "id": "wong0910e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 55,
+        "aperture": 4,
+        "shutter": "1/60",
+        "iso": 100
       },
       {
         "id": "wong0914e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 40,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong0915e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 50,
+        "aperture": 4,
+        "shutter": "1/1600",
+        "iso": 100
       },
       {
         "id": "wong0919e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 82,
+        "aperture": 4,
+        "shutter": "1/2000",
+        "iso": 100
       },
       {
         "id": "wong0924e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "wong0926e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 58,
+        "aperture": 4,
+        "shutter": "1/640",
+        "iso": 100
       },
       {
         "id": "wong0932e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 951
+        "height": 951,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong0946e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 60,
+        "aperture": 4,
+        "shutter": "1/1600",
+        "iso": 100
       },
       {
         "id": "wong0956e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 60,
+        "aperture": 4,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "wong0957e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 32,
+        "aperture": 4,
+        "shutter": "1/4000",
+        "iso": 100
       },
       {
         "id": "wong0973e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong0977e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/2500",
+        "iso": 100
       },
       {
         "id": "wong0980e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong0982e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/2500",
+        "iso": 100
       },
       {
         "id": "wong0989e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 82,
+        "aperture": 4,
+        "shutter": "1/5000",
+        "iso": 100
       }
     ]
   },
@@ -1834,7 +2793,6 @@
     "title": "站得高看得远",
     "location": "平安金融中心观光层",
     "coverAlt": "从高处俯瞰暮色中的海湾和城市",
-    "description": "上到观光层，海湾和街区随着日光的变化显出不同轮廓。",
     "cover": "wong1034e",
     "photos": [
       {
@@ -1842,112 +2800,176 @@
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/40",
+        "iso": 1600
       },
       {
         "id": "wong1008e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 55,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong1009e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/500",
+        "iso": 100
       },
       {
         "id": "wong1013e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/640",
+        "iso": 100
       },
       {
         "id": "wong1015e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 50,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong1017e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 88,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong1028e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 65,
+        "aperture": 4,
+        "shutter": "1/160",
+        "iso": 100
       },
       {
         "id": "wong1029e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 32,
+        "aperture": 4,
+        "shutter": "1/200",
+        "iso": 100
       },
       {
         "id": "wong1034e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 28,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong1042e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 100
       },
       {
         "id": "wong1044e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 95,
+        "aperture": 4,
+        "shutter": "1/125",
+        "iso": 100
       },
       {
         "id": "wong1048e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 55,
+        "aperture": 4,
+        "shutter": "1/320",
+        "iso": 100
       },
       {
         "id": "wong1055e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "wong1061e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "wong1064e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/320",
+        "iso": 100
       },
       {
         "id": "wong1066e",
         "date": "2026-10-17",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/200",
+        "iso": 100
       }
     ]
   },
@@ -1958,7 +2980,6 @@
     "title": "我还剩几次梦见你",
     "location": "宝安国际机场至天津滨海",
     "coverAlt": "机翼下方的云层和城市",
-    "description": "从候机厅走到机窗边，深圳的街道在云下慢慢远去。",
     "cover": "wong1136e",
     "photos": [
       {
@@ -1966,133 +2987,209 @@
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong1100e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/250",
+        "iso": 100
       },
       {
         "id": "wong1112e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong1118e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/2000",
+        "iso": 100
       },
       {
         "id": "wong1119e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 668
+        "height": 668,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong1124e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 55,
+        "aperture": 4,
+        "shutter": "1/800",
+        "iso": 100
       },
       {
         "id": "wong1125e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "wong1130e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong1132e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1600",
+        "iso": 100
       },
       {
         "id": "wong1136e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong1137e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 96,
+        "aperture": 4,
+        "shutter": "1/1600",
+        "iso": 100
       },
       {
         "id": "wong1139e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 45,
+        "aperture": 4,
+        "shutter": "1/4000",
+        "iso": 100
       },
       {
         "id": "wong1140e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 40,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong1141e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 40,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong1143e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 58,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong1145e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 28,
+        "aperture": 4,
+        "shutter": "1/1250",
+        "iso": 100
       },
       {
         "id": "wong1151e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/1600",
+        "iso": 100
       },
       {
         "id": "wong1154e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 24,
+        "aperture": 4,
+        "shutter": "1/400",
+        "iso": 100
       },
       {
         "id": "wong1159e",
         "date": "2026-10-18",
         "camera": "Canon EOS 5D Mark III",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 105,
+        "aperture": 4,
+        "shutter": "1/2000",
+        "iso": 100
       }
     ]
   },
@@ -2102,7 +3199,6 @@
     "title": "水上公园",
     "location": "天津水上公园",
     "coverAlt": "几只鸭子在水上公园的水面上游过",
-    "description": "一个午后，从天塔逛到水边。看看鸭子在倒影里游过，再等天色暗一点。",
     "cover": "mwg01104e",
     "photos": [
       {
@@ -2110,189 +3206,297 @@
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 57,
+        "aperture": 5.6,
+        "shutter": "1/320",
+        "iso": 100
       },
       {
         "id": "mwg01056e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 134,
+        "aperture": 5.6,
+        "shutter": "1/500",
+        "iso": 100
       },
       {
         "id": "mwg01058e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "focalLength": 103,
+        "aperture": 5.6,
+        "shutter": "1/400",
+        "iso": 100
       },
       {
         "id": "mwg01059e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "focalLength": 29,
+        "aperture": 5,
+        "shutter": "1/200",
+        "iso": 100
       },
       {
         "id": "mwg01061e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 70,
+        "aperture": 5.6,
+        "shutter": "1/1600",
+        "iso": 100
       },
       {
         "id": "mwg01065e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "focalLength": 119,
+        "aperture": 5.6,
+        "shutter": "1/400",
+        "iso": 640
       },
       {
         "id": "mwg01073e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 960
+        "height": 960,
+        "focalLength": 36,
+        "aperture": 5,
+        "shutter": "1/1000",
+        "iso": 100
       },
       {
         "id": "mwg01075e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "focalLength": 109,
+        "aperture": 5.6,
+        "shutter": "1/400",
+        "iso": 250
       },
       {
         "id": "mwg01076e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 135,
+        "aperture": 5.6,
+        "shutter": "1/500",
+        "iso": 640
       },
       {
         "id": "mwg01081e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 115,
+        "aperture": 5.6,
+        "shutter": "1/400",
+        "iso": 320
       },
       {
         "id": "mwg01082e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 115,
+        "aperture": 5.6,
+        "shutter": "1/400",
+        "iso": 320
       },
       {
         "id": "mwg01089e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 50,
+        "aperture": 5,
+        "shutter": "1/160",
+        "iso": 5000
       },
       {
         "id": "mwg01093e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 86,
+        "aperture": 5.6,
+        "shutter": "1/160",
+        "iso": 6400
       },
       {
         "id": "mwg01104e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 93,
+        "aperture": 5.6,
+        "shutter": "1/320",
+        "iso": 3200
       },
       {
         "id": "mwg01106e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "focalLength": 100,
+        "aperture": 5.6,
+        "shutter": "1/320",
+        "iso": 1000
       },
       {
         "id": "mwg01111e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 100,
+        "aperture": 5.6,
+        "shutter": "1/320",
+        "iso": 4000
       },
       {
         "id": "mwg01114e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 100,
+        "aperture": 5.6,
+        "shutter": "1/320",
+        "iso": 4000
       },
       {
         "id": "mwg01122e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 135,
+        "aperture": 5.6,
+        "shutter": "1/500",
+        "iso": 2500
       },
       {
         "id": "mwg01124e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1080,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 67,
+        "aperture": 5.6,
+        "shutter": "1/250",
+        "iso": 1600
       },
       {
         "id": "mwg01135e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 18,
+        "aperture": 5,
+        "shutter": "1/60",
+        "iso": 3200
       },
       {
         "id": "mwg01138e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 18,
+        "aperture": 5,
+        "shutter": "1/60",
+        "iso": 3200
       },
       {
         "id": "mwg01141e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 63,
+        "aperture": 5.6,
+        "shutter": "1/200",
+        "iso": 6400
       },
       {
         "id": "mwg01142e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "focalLength": 50,
+        "aperture": 5,
+        "shutter": "1/20",
+        "iso": 6400
       },
       {
         "id": "mwg01146e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1280,
-        "height": 1920
+        "height": 1920,
+        "focalLength": 35,
+        "aperture": 5,
+        "shutter": "1/25",
+        "iso": 6400
       },
       {
         "id": "mwg01154e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 18,
+        "aperture": 5,
+        "shutter": "1/20",
+        "iso": 6400
       },
       {
         "id": "mwg01168e_1",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1280
+        "height": 1280,
+        "focalLength": 18,
+        "aperture": 5,
+        "shutter": "1/15",
+        "iso": 6400
       },
       {
         "id": "mwg01170e",
         "date": "2026-11-21",
         "camera": "Sony α6700",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "focalLength": 67,
+        "aperture": 5.6,
+        "shutter": "1/125",
+        "iso": 6400
       }
     ]
   }

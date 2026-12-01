@@ -3,6 +3,10 @@ interface Photo {
   id: string;
   date: string;
   camera?: string;
+  focalLength?: number;
+  aperture?: number;
+  shutter?: string;
+  iso?: number;
   width: number;
   height: number;
 }
@@ -28,9 +32,15 @@ const sections = byDate ? Object.entries(Object.groupBy(photos, photo => photo.d
         {items.map((photo, index) => {
           const image = `/images/photography/${slug}/${photo.id}`;
           const label = photo.id === cover ? coverAlt : `${title}${date ? `，${date}` : ''}，第 ${index + 1} 张`;
+          const settings = [
+            photo.focalLength && `${photo.focalLength} mm`,
+            photo.aperture && `f/${photo.aperture}`,
+            photo.shutter && `${photo.shutter} s`,
+            photo.iso && `ISO ${photo.iso}`,
+          ].filter(Boolean).join(' · ');
           return (
             <figure>
-              <a href={`${image}.webp`} data-photo data-date={photo.date} data-camera={photo.camera}>
+              <a href={`${image}.webp`} data-photo data-date={photo.date} data-camera={photo.camera} data-settings={settings}>
                 <img src={`${image}-thumb.webp`} alt={label} width={photo.width} height={photo.height}
                   loading={date === sections[0][0] && index < 2 ? 'eager' : 'lazy'} decoding="async" />
               </a>
@@ -43,7 +53,10 @@ const sections = byDate ? Object.entries(Object.groupBy(photos, photo => photo.d
 
   <dialog class="photo-dialog" aria-label="照片预览">
     <header>
-      <p data-photo-meta aria-live="polite"></p>
+      <div class="photo-details" aria-live="polite">
+        <p data-photo-meta></p>
+        <p data-photo-settings></p>
+      </div>
       <button type="button" data-close aria-label="关闭预览" autofocus>关闭 ×</button>
     </header>
     <div class="dialog-image"><img alt="" /></div>
@@ -60,6 +73,7 @@ const sections = byDate ? Object.entries(Object.groupBy(photos, photo => photo.d
     const dialog = gallery.querySelector<HTMLDialogElement>('.photo-dialog')!;
     const image = dialog.querySelector('img')!;
     const metadata = dialog.querySelector<HTMLElement>('[data-photo-meta]')!;
+    const settings = dialog.querySelector<HTMLElement>('[data-photo-settings]')!;
     const position = dialog.querySelector<HTMLElement>('[data-photo-position]')!;
     const links = Array.from(gallery.querySelectorAll<HTMLAnchorElement>('[data-photo]'));
     let current = 0;
@@ -70,6 +84,7 @@ const sections = byDate ? Object.entries(Object.groupBy(photos, photo => photo.d
       image.src = link.href;
       image.alt = link.querySelector('img')!.alt;
       metadata.textContent = [link.dataset.date, link.dataset.camera].filter(Boolean).join(' · ');
+      settings.textContent = link.dataset.settings ?? '';
       position.textContent = `${current + 1} / ${links.length}`;
     }
 
@@ -116,9 +131,12 @@ const sections = byDate ? Object.entries(Object.groupBy(photos, photo => photo.d
   .photo-dialog::backdrop { background: rgba(0, 0, 0, 0.88); }
   .photo-dialog header, .photo-dialog footer { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
   .photo-dialog header { margin-bottom: 0.8rem; }
+  .photo-details { display: grid; gap: 0.25rem; }
+  .photo-details p:empty { display: none; }
   .photo-dialog footer { margin-top: 0.8rem; }
   .photo-dialog p, .photo-dialog span { margin: 0; color: #ccc; font-size: 0.85rem; }
   .photo-dialog button { padding: 0.45rem; color: white; background: transparent; border: 0; font: inherit; font-size: 0.85rem; cursor: pointer; }
+  .photo-dialog header button { flex-shrink: 0; }
   .dialog-image img { display: block; margin: auto; max-width: 100%; max-height: 73vh; width: auto; height: auto; }
   @media (max-width: 480px) {
     .photo-grid { grid-template-columns: 1fr; }

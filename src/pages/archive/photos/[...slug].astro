@@ -46,10 +46,9 @@ const back = album?.section === 'plate' && issue
   ? { href: `/archive/photos/${issue.slug}`, label: `${issueLabel} ${issue.title}` }
   : { href: `/archive/photos#${album?.section === 'objects' ? 'objects' : album?.section === 'campus' ? 'campus' : 'travel'}`, label: '图集' };
 const title = album?.title ?? issue?.title ?? '远行 P-Zine';
-const description = album?.description ?? (album ? `南开校园及周边的${album.title}日影像。` : issue?.description ?? '');
 ---
 
-<PhotographyLayout title={title} description={description} back={back}>
+<PhotographyLayout title={title} back={back}>
   <header class="album-header">
     <p class="album-kicker">
       {album?.section === 'plate' && issue
@@ -60,9 +59,8 @@ const description = album?.description ?? (album ? `南开校园及周边的${al
     <p class="album-meta">
       {album
         ? [album.location, album.kind, album.credit, period(album), `${album.photos.length} 张`].filter(Boolean).join(' · ')
-        : [issuePeriod, `${plates.length} Plates`, `${plates.reduce((total, plate) => total + plate.photos.length, 0)} 张`].filter(Boolean).join(' · ')}
+        : [issue?.location, issuePeriod, `${plates.length} Plates`, `${plates.reduce((total, plate) => total + plate.photos.length, 0)} 张`].filter(Boolean).join(' · ')}
     </p>
-    {description && <p class="album-description">{description}</p>}
   </header>
 
   {album ? (
@@ -98,7 +96,6 @@ const description = album?.description ?? (album ? `南开校园及周边的${al
   .album-kicker { margin: 0 0 0.8rem; color: var(--photo-muted); font-size: 0.9rem; letter-spacing: 0.12em; }
   h1 { margin: 0; font: 600 clamp(2rem, 5vw, 3.25rem)/1.35 'Noto Serif SC', serif; }
   .album-meta { margin: 0.85rem 0 0; color: var(--photo-muted); font-size: 0.9rem; line-height: 1.8; }
-  .album-description { max-width: 40rem; margin: 1rem 0 0; color: var(--text-secondary); font-size: 1rem; line-height: 1.85; }
   .issue-cover { width: 100%; height: auto; display: block; }
   .issue-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
   .album-sequence { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--photo-line); }

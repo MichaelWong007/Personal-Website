@@ -14,7 +14,7 @@ const { title, chineseTitle } = Astro.props;
     </h1>
     <span class="page-title-zh">{chineseTitle}</span>
   </div>
-  <p class="page-subtitle"><slot /></p>
+  {Astro.slots.has('default') && <p class="page-subtitle"><slot /></p>}
   <div class="divider" aria-hidden="true"></div>
 </header>
 
