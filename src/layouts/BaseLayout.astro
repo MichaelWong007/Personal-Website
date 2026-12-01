@@ -76,8 +76,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
   <body class="layout-body">
     <!-- 光源 -->
-    <div class="light-source blue-light"></div>
-    <div class="light-source red-light"></div>
+    <slot name="background">
+      <div class="light-source blue-light"></div>
+      <div class="light-source red-light"></div>
+    </slot>
 
     <!-- 右上角品牌与导航 -->
     <div class="brand-nav" id="brandNav">

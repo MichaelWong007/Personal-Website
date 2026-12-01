@@ -1,0 +1,79 @@
+---
+interface Props {
+  redCorner: 'bottom-left' | 'bottom-right';
+}
+
+const { redCorner } = Astro.props;
+---
+
+<div class:list={['ambient-background', { 'red-bottom-right': redCorner === 'bottom-right' }]} aria-hidden="true">
+  <div class="ambient-glow ambient-glow-blue"></div>
+  <div class="ambient-glow ambient-glow-red"></div>
+</div>
+
+<style>
+  .ambient-background {
+    --blue-drift-x: -10vw;
+    --red-drift-x: 7vw;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .red-bottom-right {
+    --blue-drift-x: 8vw;
+    --red-drift-x: -7vw;
+  }
+
+  .ambient-glow {
+    position: absolute;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    filter: blur(120px);
+    mix-blend-mode: screen;
+  }
+
+  .ambient-glow-blue {
+    width: 40vw;
+    top: -8vw;
+    right: -8vw;
+    background-color: #00094b;
+    opacity: 0.9;
+  }
+
+  .ambient-glow-red {
+    width: 68vw;
+    bottom: -20vw;
+    left: -18vw;
+    background-color: #6d0e11;
+    opacity: 0.55;
+  }
+
+  .red-bottom-right .ambient-glow-blue {
+    width: max(40vw, 14rem);
+    top: -4vw;
+    right: auto;
+    left: -6vw;
+  }
+
+  .red-bottom-right .ambient-glow-red {
+    width: 56vw;
+    right: -15vw;
+    left: auto;
+    filter: blur(160px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ambient-glow-blue { animation: drift-ambient-blue 8s ease-in-out infinite; }
+    .ambient-glow-red { animation: drift-ambient-red 12s ease-in-out infinite; }
+  }
+
+  @keyframes drift-ambient-blue {
+    50% { transform: translate(var(--blue-drift-x), -6vw) scale(1.08); opacity: 0.62; }
+  }
+
+  @keyframes drift-ambient-red {
+    50% { transform: translate(var(--red-drift-x), -5vw) scale(1.1); opacity: 0.72; }
+  }
+</style>

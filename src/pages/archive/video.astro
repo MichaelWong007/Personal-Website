@@ -1,4 +1,5 @@
 ---
+import ArchiveAmbientLights from '../../components/ArchiveAmbientLights.astro';
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArchiveBackLink from "../../components/ArchiveBackLink.astro";
 import ArchiveIntro from "../../components/ArchiveIntro.astro";
@@ -9,10 +10,7 @@ const title = "视频作品 | 二两碘酊 MichaelWong";
 ---
 
 <BaseLayout title={title}>
-  <div class="video-bg-lights" aria-hidden="true">
-    <div class="light-source red-light-large"></div>
-    <div class="light-source blue-light-small"></div>
-  </div>
+  <ArchiveAmbientLights slot="background" redCorner="bottom-right" />
   <section class="video-container">
     <ArchiveBackLink />
     <ArchiveIntro title="Video Projects" chineseTitle="视频作品">

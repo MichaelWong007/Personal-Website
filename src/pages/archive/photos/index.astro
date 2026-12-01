@@ -20,8 +20,10 @@ const period = (album: typeof albums[number]) => {
 };
 ---
 
-<PhotographyLayout title="图集">
-  <ArchiveIntro title="Photographs" chineseTitle="图集" />
+<PhotographyLayout title="光影志">
+  <ArchiveIntro title="Photographic Journal" chineseTitle="光影志">
+    关于过往，关于光与影，关于眼中世界，关于长青的记忆。
+  </ArchiveIntro>
 
   <nav class="exhibit-nav" aria-label="展区目录">
     <a href="#objects">工艺品展</a>
@@ -34,7 +36,8 @@ const period = (album: typeof albums[number]) => {
     <div class="album-grid">
       {objects.map(album => (
         <PhotoAlbumCard href={`/archive/photos/${album.slug}`} title={album.title} image={coverUrl(album)}
-          alt={album.coverAlt} meta={[album.kind, album.credit, `${album.photos.length} 张`].filter(Boolean).join(' · ')} />
+          alt={album.coverAlt} meta={[album.kind, album.credit, `${album.photos.length} 张`].filter(Boolean).join(' · ')}
+          variant="object" />
       ))}
     </div>
   </section>
@@ -44,52 +47,97 @@ const period = (album: typeof albums[number]) => {
     <div class="travel-grid">
       <section aria-labelledby="zine-title">
         <h3 id="zine-title" class="series-title">远行 <span>P-Zine</span></h3>
-        {issues.map(issue => {
-          const issuePlates = plates.filter(plate => plate.slug.startsWith(`${issue.slug}/`));
-          const cover = issuePlates.find(plate => plate.plate === issue.coverPlate) ?? issuePlates[0];
-          return cover && (
-            <PhotoAlbumCard href={`/archive/photos/${issue.slug}`} title={issue.title}
-              image={coverUrl(cover)} alt={cover.coverAlt}
-              meta={`Photozine · Issue ${String(issue.number).padStart(2, '0')} · ${issue.location} · ${issuePlates.length} Plates`} />
-          );
-        })}
+        <div class="series-albums">
+          {issues.map(issue => {
+            const issuePlates = plates.filter(plate => plate.slug.startsWith(`${issue.slug}/`));
+            const cover = issuePlates.find(plate => plate.plate === issue.coverPlate) ?? issuePlates[0];
+            return cover && (
+              <PhotoAlbumCard href={`/archive/photos/${issue.slug}`} title={issue.title}
+                image={coverUrl(cover).replace('-thumb.webp', '.webp')} alt={cover.coverAlt}
+                meta={`Issue ${String(issue.number).padStart(2, '0')} · ${issue.location} · ${issuePlates.length} Plates`}
+                heading="h4" variant="feature" />
+            );
+          })}
+        </div>
       </section>
       <section aria-labelledby="shots-title">
         <h3 id="shots-title" class="series-title">随拍 <span>Shots</span></h3>
-        {shots.map(album => (
-          <PhotoAlbumCard href={`/archive/photos/${album.slug}`} title={album.title} image={coverUrl(album)}
-            alt={album.coverAlt} meta={`${period(album)} · ${album.photos.length} 张`} />
-        ))}
+        <div class="series-albums">
+          {shots.map(album => (
+            <PhotoAlbumCard href={`/archive/photos/${album.slug}`} title={album.title} image={coverUrl(album)}
+              alt={album.coverAlt} meta={`${period(album)} · ${album.photos.length} 张`} heading="h4" variant="print" />
+          ))}
+        </div>
       </section>
     </div>
   </section>
 
   <section id="campus" class="exhibit" aria-labelledby="campus-title">
     <h2 id="campus-title">校园风光</h2>
-    <div class="album-grid">
+    <div class="album-grid campus-grid">
       {campus.map(album => (
         <PhotoAlbumCard href={`/archive/photos/${album.slug}`} title={album.title} image={coverUrl(album)}
-          alt={album.coverAlt} meta={`${period(album)} · ${album.photos.length} 张`} />
+          alt={album.coverAlt} meta={`${period(album)} · ${album.photos.length} 张`} variant="season" />
       ))}
     </div>
   </section>
 </PhotographyLayout>
 
 <style>
-  .exhibit-nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.6rem; padding-bottom: 1rem; border-bottom: 1px solid var(--photo-line); }
-  .exhibit-nav a { color: var(--photo-muted); text-decoration: none; }
-  .exhibit-nav a:hover { color: white; }
-  .exhibit { margin-top: clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 1.25rem; }
-  h2 { margin: 0 0 1.4rem; font: 600 1.55rem/1.4 'Noto Serif SC', serif; letter-spacing: 0.08em; }
-  .album-grid, .travel-grid { display: grid; gap: 1.5rem; }
-  .album-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .travel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .series-title { margin: 0 0 0.8rem; font: 600 1.05rem 'Noto Serif SC', serif; }
-  .series-title span { color: var(--photo-muted); font: 400 1.1rem 'Bodoni Moda', serif; margin-left: 0.35rem; }
-  @media (min-width: 769px) and (max-width: 1040px) {
+  .exhibit-nav { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+
+  .exhibit-nav a {
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--photo-line);
+    color: var(--photo-muted);
+    font-size: 0.88rem;
+    text-decoration: none;
+  }
+
+  .exhibit-nav a:hover,
+  .exhibit-nav a:focus-visible {
+    background: rgba(255, 255, 255, 0.07);
+    color: white;
+  }
+
+  .exhibit {
+    container-type: inline-size;
+    margin-top: clamp(3rem, 7vw, 6rem);
+    scroll-margin-top: 1.25rem;
+  }
+
+  #objects { margin-top: clamp(2rem, 4vw, 3.25rem); }
+
+  h2 {
+    margin: 0 0 1.4rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--photo-line);
+    font: 600 clamp(1.45rem, 3vw, 2rem)/1.4 'Noto Serif SC', serif;
+    letter-spacing: 0.08em;
+  }
+
+  .album-grid, .travel-grid, .series-albums { display: grid; }
+  .album-grid { gap: 1rem; }
+  .campus-grid { gap: 1.25rem 0.65rem; }
+  .travel-grid, .series-albums { gap: 1.75rem; }
+
+  .series-title {
+    margin: 0 0 0.7rem;
+    color: var(--photo-muted);
+    font: 600 1rem/1.5 'Noto Serif SC', serif;
+  }
+
+  .series-title span {
+    margin-left: 0.35rem;
+    font: 400 1.1rem 'Bodoni Moda', serif;
+  }
+
+  @container (min-width: 27rem) {
     .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 560px) {
-    .album-grid, .travel-grid { grid-template-columns: 1fr; }
+
+  @container (min-width: 36rem) {
+    .album-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .travel-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   }
 </style>

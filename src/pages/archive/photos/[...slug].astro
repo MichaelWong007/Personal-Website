@@ -44,7 +44,7 @@ const next = index >= 0 ? sequence[index + 1] : null;
 const sectionTitle = album?.section === 'objects' ? '工艺品展' : album?.section === 'shots' ? '随拍 Shots' : '校园风光';
 const back = album?.section === 'plate' && issue
   ? { href: `/archive/photos/${issue.slug}`, label: `${issueLabel} ${issue.title}` }
-  : { href: `/archive/photos#${album?.section === 'objects' ? 'objects' : album?.section === 'campus' ? 'campus' : 'travel'}`, label: '图集' };
+  : { href: `/archive/photos#${album?.section === 'objects' ? 'objects' : album?.section === 'campus' ? 'campus' : 'travel'}`, label: '光影志' };
 const title = album?.title ?? issue?.title ?? '远行 P-Zine';
 ---
 

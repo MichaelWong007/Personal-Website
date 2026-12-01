@@ -1,4 +1,5 @@
 ---
+import ArchiveAmbientLights from '../../components/ArchiveAmbientLights.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArchiveBackLink from '../../components/ArchiveBackLink.astro';
 import ArchiveIntro from '../../components/ArchiveIntro.astro';
@@ -72,6 +73,7 @@ const birthdayEdition = {
   description="二两碘酊 MichaelWong 的个人视觉识别系统：个人简介、主题色、徽标、中英文字标与签名，以及常用搭配、季节主题和应用。"
   keywords="二两碘酊,MichaelWong,个人标识系统,VIS,视觉识别,徽标,字标,签名"
 >
+  <ArchiveAmbientLights slot="background" redCorner="bottom-left" />
   <div class="vis-shell" id="top">
     <ArchiveBackLink />
     <ArchiveIntro title="Identity System" chineseTitle="个人标识系统">
@@ -557,6 +559,6 @@ const birthdayEdition = {
       .swatch-value { text-align: right; }
       .themes-grid { grid-template-columns: 1fr; }
     }
-    @media (prefers-reduced-motion: reduce) { .artwork img, .swatch, .copy-status { transition: none; } :global(.light-source) { animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .artwork img, .swatch, .copy-status { transition: none; } }
   </style>
 </BaseLayout>
