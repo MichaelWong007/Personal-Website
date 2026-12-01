@@ -1,0 +1,42 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  image: string;
+  alt: string;
+  meta: string;
+  description?: string;
+}
+
+const { href, title, image, alt, meta, description } = Astro.props;
+---
+
+<article class="album-card">
+  <a href={href}>
+    <img src={image} alt={alt} width="680" height="425" loading="lazy" decoding="async" />
+    <div class="album-info">
+      <p class="album-meta">{meta}</p>
+      <h3>{title} <span aria-hidden="true">↗</span></h3>
+      {description && <p class="album-description">{description}</p>}
+    </div>
+  </a>
+</article>
+
+<style>
+  .album-card { min-width: 0; border-bottom: 1px solid var(--photo-line); }
+  a { display: block; color: inherit; text-decoration: none; }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+    background: #111;
+  }
+  .album-info { padding: 0.9rem 0 1.15rem; }
+  .album-meta { margin: 0 0 0.45rem; color: var(--photo-muted); font-size: 0.8rem; line-height: 1.6; }
+  h3 { margin: 0; font: 600 1.15rem/1.55 'Noto Serif SC', serif; }
+  h3 span { color: var(--photo-muted); margin-left: 0.25rem; font: 400 0.9rem 'Noto Sans SC', sans-serif; }
+  a:hover h3 span { color: white; }
+  .album-description { margin: 0.65rem 0 0; color: var(--photo-muted); font-size: 0.95rem; line-height: 1.8; }
+</style>

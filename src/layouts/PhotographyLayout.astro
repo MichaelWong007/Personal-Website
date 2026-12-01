@@ -1,0 +1,48 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ArchiveBackLink from '../components/ArchiveBackLink.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  back?: { href: string; label: string };
+}
+
+const { title, description, back } = Astro.props;
+---
+
+<BaseLayout title={`${title} | 二两碘酊 MichaelWong`} description={description}>
+  <div class="photo-shell">
+    {back ? <a class="photo-back" href={back.href}>← {back.label}</a> : <ArchiveBackLink />}
+    <slot />
+  </div>
+</BaseLayout>
+
+<style>
+  .photo-shell {
+    --photo-line: rgba(255, 255, 255, 0.16);
+    --photo-muted: rgba(255, 255, 255, 0.68);
+    position: relative;
+    z-index: 1;
+    max-width: 1130px;
+    margin-left: 10vw;
+    margin-right: clamp(210px, 18vw, 280px);
+    padding: 54px 0 80px;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+
+  .photo-back {
+    display: inline-block;
+    margin-bottom: 2.5rem;
+    color: var(--photo-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+
+  .photo-back:hover { color: white; }
+
+  @media (max-width: 768px) {
+    .photo-shell { margin: 0 5vw; padding-top: 30px; }
+  }
+</style>

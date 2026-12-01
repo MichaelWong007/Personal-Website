@@ -1,0 +1,111 @@
+---
+import PhotographyLayout from '../../../layouts/PhotographyLayout.astro';
+import PhotoAlbumCard from '../../../components/PhotoAlbumCard.astro';
+import PhotoGallery from '../../../components/PhotoGallery.astro';
+import albums from '../../../data/photography.json';
+import issues from '../../../data/photography-issues.json';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return [
+    ...issues.map(issue => ({ params: { slug: issue.slug }, props: { album: null, issue } })),
+    ...albums.map(album => ({
+      params: { slug: album.slug },
+      props: {
+        album,
+        issue: issues.find(item => album.section === 'plate' && album.slug.startsWith(`${item.slug}/`)) ?? null,
+      },
+    })),
+  ];
+}
+
+const { album, issue } = Astro.props;
+const plates = issue ? albums.filter(item => item.section === 'plate' && item.slug.startsWith(`${issue.slug}/`))
+  .sort((a, b) => a.plate! - b.plate!) : [];
+const campus = albums.filter(item => item.section === 'campus')
+  .sort((a, b) => a.photos[0].date.localeCompare(b.photos[0].date));
+const issueCover = plates.find(item => item.plate === issue?.coverPlate) ?? plates[0];
+const paddedNumber = (number: number) => String(number).padStart(2, '0');
+const issueLabel = issue ? `Issue ${paddedNumber(issue.number)}` : '';
+const albumUrl = (item: typeof albums[number]) => `/archive/photos/${item.slug}`;
+const coverUrl = (item: typeof albums[number]) => `/images/photography/${item.slug}/${item.cover}-thumb.webp`;
+const period = (item: typeof albums[number]) => {
+  const first = item.photos[0].date;
+  const last = item.photos.at(-1)?.date;
+  return first === last ? first : `${first} 至 ${last}`;
+};
+const issueDates = plates.flatMap(plate => plate.photos.map(photo => photo.date)).sort();
+const issuePeriod = issueDates[0] === issueDates.at(-1) ? issueDates[0] : `${issueDates[0]} 至 ${issueDates.at(-1)}`;
+const sequence = album?.section === 'plate' ? plates : album?.section === 'campus' ? campus : [];
+const index = sequence.findIndex(item => item.slug === album?.slug);
+const previous = index > 0 ? sequence[index - 1] : null;
+const next = index >= 0 ? sequence[index + 1] : null;
+const sectionTitle = album?.section === 'objects' ? '工艺品展' : album?.section === 'shots' ? '随拍 Shots' : '校园风光';
+const back = album?.section === 'plate' && issue
+  ? { href: `/archive/photos/${issue.slug}`, label: `${issueLabel} ${issue.title}` }
+  : { href: `/archive/photos#${album?.section === 'objects' ? 'objects' : album?.section === 'campus' ? 'campus' : 'travel'}`, label: '图集' };
+const title = album?.title ?? issue?.title ?? '远行 P-Zine';
+const description = album?.description ?? (album ? `南开校园及周边的${album.title}日影像。` : issue?.description ?? '');
+---
+
+<PhotographyLayout title={title} description={description} back={back}>
+  <header class="album-header">
+    <p class="album-kicker">
+      {album?.section === 'plate' && issue
+        ? `${issue.title} · ${issueLabel} / Plate ${paddedNumber(album.plate!)}`
+        : album ? sectionTitle : `远行 P-Zine · ${issueLabel}`}
+    </p>
+    <h1>{title}</h1>
+    <p class="album-meta">
+      {album
+        ? [album.location, album.kind, album.credit, period(album), `${album.photos.length} 张`].filter(Boolean).join(' · ')
+        : [issuePeriod, `${plates.length} Plates`, `${plates.reduce((total, plate) => total + plate.photos.length, 0)} 张`].filter(Boolean).join(' · ')}
+    </p>
+    {description && <p class="album-description">{description}</p>}
+  </header>
+
+  {album ? (
+    <>
+      <PhotoGallery photos={album.photos} slug={album.slug} title={title}
+        cover={album.cover} coverAlt={album.coverAlt} byDate={album.section === 'campus'} />
+      {(previous || next) && (
+        <nav class="album-sequence" aria-label={album.section === 'plate' ? '翻阅 Plate' : '按季节浏览'}>
+          {previous && <a href={albumUrl(previous)}>← {previous.plate ? `Plate ${paddedNumber(previous.plate)} · ` : ''}{previous.title}</a>}
+          {next && <a href={albumUrl(next)} class="next">{next.plate ? `Plate ${paddedNumber(next.plate)} · ` : ''}{next.title} →</a>}
+        </nav>
+      )}
+    </>
+  ) : (
+    <>
+      {issueCover && (
+        <img class="issue-cover" src={coverUrl(issueCover).replace('-thumb.webp', '.webp')}
+          alt={issueCover.coverAlt} width={issueCover.photos.find(photo => photo.id === issueCover.cover)?.width}
+          height={issueCover.photos.find(photo => photo.id === issueCover.cover)?.height} fetchpriority="high" />
+      )}
+      <nav class="issue-index" aria-label={`${title}专号目录`}>
+        {plates.map(plate => (
+          <PhotoAlbumCard href={albumUrl(plate)} title={plate.title} image={coverUrl(plate)} alt={plate.coverAlt}
+            meta={`Plate ${paddedNumber(plate.plate!)} · ${plate.location} · ${plate.photos.length} 张`} />
+        ))}
+      </nav>
+    </>
+  )}
+</PhotographyLayout>
+
+<style>
+  .album-header { margin: 0 0 2.3rem; }
+  .album-kicker { margin: 0 0 0.8rem; color: var(--photo-muted); font-size: 0.9rem; letter-spacing: 0.12em; }
+  h1 { margin: 0; font: 600 clamp(2rem, 5vw, 3.25rem)/1.35 'Noto Serif SC', serif; }
+  .album-meta { margin: 0.85rem 0 0; color: var(--photo-muted); font-size: 0.9rem; line-height: 1.8; }
+  .album-description { max-width: 40rem; margin: 1rem 0 0; color: var(--text-secondary); font-size: 1rem; line-height: 1.85; }
+  .issue-cover { width: 100%; height: auto; display: block; }
+  .issue-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .album-sequence { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--photo-line); }
+  .album-sequence a { color: var(--photo-muted); text-decoration: none; }
+  .album-sequence a:hover { color: white; }
+  .album-sequence .next { margin-inline-start: auto; }
+  @media (max-width: 560px) {
+    .issue-index { grid-template-columns: 1fr; }
+  }
+</style>
