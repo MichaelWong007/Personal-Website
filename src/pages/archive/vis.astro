@@ -1,0 +1,562 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchiveBackLink from '../../components/ArchiveBackLink.astro';
+import ArchiveIntro from '../../components/ArchiveIntro.astro';
+
+export const prerender = true;
+
+const sections = [
+  ['profile', '个人简介'], ['palette', '主题色'],
+  ['emblem', '徽标'], ['wordmarks', '字标'],
+  ['signatures', '签名'], ['lockups', '常用搭配'],
+  ['themes', '特别主题'], ['applications', '应用'],
+];
+const biographies = [
+  ['短 · 动宾', '钟爱各类视听逻辑文字美学与计算机艺术'],
+  ['短 · 偏正', '钟爱各类视听逻辑文字美学与计算机艺术的热血青年'],
+  ['中', '从 LaTeX 到 C++，从平面设计与视频剪辑到诗词歌赋，钟爱各类视听逻辑文字美学与计算机艺术的热血青年。'],
+];
+const lockups = [
+  { title: '徽标 × 中文字标', en: 'CHINESE · HORIZONTAL', note: '目前优先考虑的展示方式。', light: 'lockup-zh.png', dark: 'lockup-zh-3.png', width: 3840, height: 2160 },
+  { title: '徽标 × 英文字标 · 纵向', en: 'ENGLISH · STACKED', light: 'lockup-en-stacked.png', dark: '', width: 3840, height: 2160 },
+  { title: '徽标 × 英文字标 · 横向', en: 'ENGLISH · HORIZONTAL', light: 'lockup-en-horizontal-2.png', dark: 'lockup-en-horizontal-3.png', width: 6668, height: 3750 },
+];
+const themes = [
+  {
+    image: 'winter-2023.webp',
+    year: '2023',
+    season: '冬季',
+    title: '你们不冷吗？我好冷啊www',
+    original: ['【2023 冬季主题头像】', '你们不冷吗？ 我好冷啊www'],
+  },
+  {
+    image: 'spring-2024.webp',
+    year: '2024',
+    season: '春季',
+    title: 'Formal but not Normal.',
+    original: ['【2024 春季主题】', 'Formal but not Normal.', '想表达的是“遵守规矩但不平凡附庸”。'],
+  },
+  {
+    image: 'summer-2024.webp',
+    year: '2024',
+    season: '夏季',
+    title: 'Undefinability.',
+    original: ['【2024 夏季主题】Undefinability.', 'undefinability', '/ʌn.dɪˌfaɪ.nəˈbɪl.ə.ti/', 'n. 不被定义的能力', '一个自造词'],
+  },
+  {
+    image: 'autumn-2024.webp',
+    year: '2024',
+    season: '秋季',
+    title: '为了不可替代的人',
+    original: [
+      '2024年秋季，本来是不想做主题头像了的。因为以后可能都不是很有时间看电脑了。但是今天突然想创作，而最近又有很多事，让我决定把目光放到你们的身上。',
+      '【2024秋季】为了不可替代的人',
+      '乍一看可能会比较奇怪，这是合理的。',
+      '走到今天要感谢的绝不只有父母——还有你们，我的每一位朋友。于是我决定以一种方式表达你们与我同在。',
+      '我选取了几位“救了我的命”或对我的人生有过深远影响的朋友，把他们的头像平铺，纵向涂抹出了我的个人徽标。',
+      '虽然不是很好看，但这是一次有趣的尝试，也是一次发自内心的表达。我或者有点矫情，或者有点命苦，但好在有你们。你们都是我不可替代的人。',
+      'Shout out to all my friends!',
+      '（摘自 2024 年 8 月 25 日朋友圈）',
+    ],
+  },
+];
+const birthdayEdition = {
+  title: '在最好的年华遇见西府海棠。',
+  emblem: '/images/vis/birthday-18.webp',
+  photo: '/images/vis/birthday-18-haitang.jpg',
+};
+---
+
+<BaseLayout
+  title="个人标识系统 Identity System | 二两碘酊 MichaelWong"
+  description="二两碘酊 MichaelWong 的个人视觉识别系统：个人简介、主题色、徽标、中英文字标与签名，以及常用搭配、季节主题和应用。"
+  keywords="二两碘酊,MichaelWong,个人标识系统,VIS,视觉识别,徽标,字标,签名"
+>
+  <div class="vis-shell" id="top">
+    <ArchiveBackLink />
+    <ArchiveIntro title="Identity System" chineseTitle="个人标识系统">
+      视觉识别系统（Visual Identity System）是系统的、统一的视觉符号系统。用完整、体系的视觉传达体系，将个人理念、性格特点等抽象语意转换为具体符号的概念，塑造出独特的个人形象。
+    </ArchiveIntro>
+
+    <nav class="section-nav" aria-label="本页目录">
+      {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+
+    <section id="profile" class="identity-section">
+      <header class="section-heading"><h2>个人简介 <span>Profile</span></h2></header>
+      <div class="profile-intro">
+        <p class="intro-line">从 <span lang="en">LaTeX</span> 到 <span lang="en">C++</span>，<br />从平面设计与视频剪辑到诗词歌赋——</p>
+        <p>朋友你好，我是 <strong>二两碘酊</strong>，一位钟爱各类视听逻辑文字美学与计算机艺术的热血青年。</p>
+      </div>
+      <h3 class="minor-heading">长度适配
+      </h3>
+      <div class="bio-list">
+        {biographies.map(([label, text]) => <div class="bio-row"><span class="bio-label">{label}</span><p>{text}</p><button class="copy-button" data-copy={text} aria-label={`复制${label}简介`}>复制 <span aria-hidden="true">↗</span></button></div>)}
+      </div>
+    </section>
+
+    <section id="palette" class="identity-section">
+      <header class="section-heading"><h2>主题色 <span>Colour Palette</span></h2></header>
+      <p class="body-copy">个人主题色采用 <code>#ee</code> 红色系，RGB 中的红色恒为 238；绿色与蓝色会根据年份选择作为彩蛋。深灰一般采用 <code>#181818</code>，白色统一使用纯白。</p>
+      <div class="palette-grid">
+        {[
+          { name: '主题红', en: 'SIGNATURE RED', hex: '#ee2026', rgb: '238 / 32 / 38', tone: 'red' },
+          { name: '深灰', en: 'CHARCOAL', hex: '#181818', rgb: '24 / 24 / 24', tone: 'charcoal' },
+          { name: '纯白', en: 'WHITE', hex: '#ffffff', rgb: '255 / 255 / 255', tone: 'white' },
+        ].map(color => <button class={`swatch ${color.tone}`} data-copy={color.hex} aria-label={`复制${color.name}色值 ${color.hex}`}><span class="swatch-name">{color.name}<small>{color.en}</small></span><span class="swatch-value">{color.hex}<small>RGB {color.rgb}<span aria-hidden="true"> ↗</span></small></span></button>)}
+      </div>
+      <p class="caption">点击色块复制色值。</p>
+    </section>
+
+    <section id="emblem" class="identity-section">
+      <header class="section-heading"><h2>徽标 <span>The Emblem</span></h2></header>
+      <div class="emblem-layout">
+        <button class="artwork emblem-art light-surface" data-image="/images/vis/emblem.png" data-caption="第三代个人徽标" aria-label="放大查看第三代个人徽标"><img src="/images/vis/emblem.png" alt="以黑色连绵笔触融合 M、W 与王字，中央横画为红色的个人徽标" width="3319" height="2001" loading="lazy" /><span class="expand-hint" aria-hidden="true">↗</span></button>
+        <div class="emblem-story"><p>融合英文名中的 M、W 与中文姓氏“王”，中间的一横以红色点亮。轮廓也像连绵的群山、流畅的笔触，寓意在学习中用文字克服困难。</p><p class="muted">图案简单，色彩克制，易于绘制；即使在灰度、单色，或破损、模糊的情况下，也希望保留足够的辨识度。</p><p class="design-note">原版红色 <code>#ee2022</code>；黑色 <code>#161616</code>。<br /><code>16(HEX) = 22(DEC)</code>，同样是关于 2022 的彩蛋。</p></div>
+      </div>
+      <ol class="timeline" aria-label="徽标迭代时间线"><li><span>2019</span><p>第一代徽标</p></li><li><span>2021</span><p>第二代徽标</p></li><li class="current"><span>2022.10.16</span><p>第三代 · 现行徽标</p></li></ol>
+    </section>
+
+    <section id="wordmarks" class="identity-section">
+      <header class="section-heading"><h2>字标 <span>Wordmarks</span></h2></header>
+      <div class="two-column">
+        <article class="design-entry"><button class="artwork wordmark-art light-surface" data-image="/images/vis/wordmark-zh.png" data-caption="中文字标 · 二两碘酊" aria-label="放大查看中文字标"><img src="/images/vis/wordmark-zh.png" alt="以红色 I₂ 替代碘字石字旁的二两碘酊中文字标" width="6755" height="1723" loading="lazy" /><span class="expand-hint" aria-hidden="true">↗</span></button><div class="entry-heading"><h3>二两碘酊</h3><span>CHINESE / 2023</span></div><p>风格借鉴影视飓风的中文字标。将“碘酊”的主要成分 I<sub>2</sub> 作为“碘”字的石字旁，以 <code>#ee2023</code> 与徽标呼应。</p></article>
+        <article class="design-entry"><button class="artwork wordmark-art light-surface" data-image="/images/vis/wordmark-en.png" data-caption="英文字标 · MichaelWong" aria-label="放大查看英文字标"><img src="/images/vis/wordmark-en.png" alt="以几何切割字形和红色分隔号构成的 MichaelWong 英文字标" width="4878" height="577" loading="lazy" /><span class="expand-hint" aria-hidden="true">↗</span></button><div class="entry-heading"><h3>MichaelWong</h3><span>ENGLISH / 2019</span></div><p>风格借鉴音乐组合 Imagine Dragons 的字标，与第一代徽标同时发布。红色分隔号采用 <code>#ee2024</code>，成为延续至今的视觉记忆。</p></article>
+      </div>
+    </section>
+
+    <section id="signatures" class="identity-section">
+      <header class="section-heading"><h2>签名 <span>Signatures</span></h2></header>
+      <div class="two-column">
+        <article class="design-entry"><button class="artwork signature-art light-surface" data-image="/images/vis/signature-zh.png" data-caption="中文签名" aria-label="放大查看中文签名"><img src="/images/vis/signature-zh.png" alt="带有舒展椭圆弧线和连笔的中文手写签名" width="2186" height="1839" loading="lazy" /><span class="expand-hint" aria-hidden="true">↗</span></button><div class="entry-heading"><h3>中文签名</h3><span>CHINESE</span></div><p>经过两次迭代，是最常用的手写视觉识别元素。你可以在我的许多个人物品上找到它和徽标。</p><p class="muted">实际签名时，可能会拉长上半部分的椭圆弧以增强张力，也可能根据场景删去前半笔弧线，一切以实际使用为准。</p></article>
+        <article class="design-entry"><button class="artwork signature-art light-surface" data-image="/images/vis/signature-en.png" data-caption="英文签名 · 2019 年图示版本" aria-label="放大查看英文签名"><img src="/images/vis/signature-en.png" alt="红色连笔 MichaelWong 英文签名" width="4096" height="3112" loading="lazy" /><span class="expand-hint" aria-hidden="true">↗</span></button><div class="entry-heading"><h3>英文签名</h3><span>ENGLISH / 2019</span></div><p>图示版本成型于 2019 年。英文签名并不常用，风格仍在变化，后期可能继续修改。</p><p class="muted">近期倾向于 Copperplate 式的连笔与行笔方式，取消开头和结尾的花式修饰，使整体更干净利落。</p></article>
+      </div>
+    </section>
+
+    <section id="lockups" class="identity-section">
+      <header class="section-heading"><h2>常用搭配 <span>Lockups</span></h2></header>
+      <div class="surface-switch" role="group" aria-label="组合展示背景"><button type="button" data-surface="light" aria-pressed="true">浅色</button><button type="button" data-surface="dark" aria-pressed="false">深色</button></div>
+      <div class="lockup-list">
+        {lockups.map(item => <article class="lockup-entry"><button class="artwork lockup-art light-surface" data-light={item.light} data-dark={item.dark} data-image={`/images/vis/${item.light}`} data-caption={item.title} aria-label={`放大查看${item.title}`}><img src={`/images/vis/${item.light}`} alt={item.title} width={item.width} height={item.height} loading="lazy" /><span class="expand-hint" aria-hidden="true">↗</span></button><div class="entry-heading"><h3>{item.title}</h3><span>{item.en}</span></div><p class="muted">{item.note}</p>{!item.dark && <p class="caption">此组合保留原版白底展示。</p>}</article>)}
+      </div>
+    </section>
+
+    <section id="themes" class="identity-section">
+      <header class="section-heading"><h2>特别主题 <span>Seasonal Editions</span></h2></header>
+      <p class="body-copy">笔者经常会以季度或年为单位，结合自己当前阶段的现状公布一些特别主题版 LOGO。</p>
+      <div class="themes-grid">
+        {themes.map(theme => (
+          <article class="theme-entry">
+            <button class="artwork theme-art" data-image={`/images/vis/${theme.image}`} data-caption={`${theme.year} ${theme.season} · ${theme.title}`} aria-label={`放大查看${theme.year}${theme.season}主题`}><img src={`/images/vis/${theme.image}`} alt={`${theme.year}${theme.season}主题徽标：${theme.title}`} width="1134" height="1133" loading="lazy" /><span class="expand-hint" aria-hidden="true">↗</span></button>
+            <p class="theme-date"><span>{theme.year}</span> {theme.season}</p>
+            <h3>{theme.title}</h3>
+          </article>
+        ))}
+        <article class="theme-entry">
+          <button class="artwork theme-art" type="button" data-image={birthdayEdition.emblem} data-caption="18 岁主题徽标" aria-label="放大查看 18 岁主题徽标">
+            <img src={birthdayEdition.emblem} alt="18 岁主题徽标，红紫渐变的笔迹穿过盛放的海棠" width="1134" height="1133" loading="lazy" />
+            <span class="expand-hint" aria-hidden="true">↗</span>
+          </button>
+          <p class="theme-date"><span>18</span> 岁生日</p>
+          <h3>{birthdayEdition.title}</h3>
+        </article>
+      </div>
+
+      <div class="theme-notes">
+        {themes.map(theme => (
+          <details class="theme-note">
+            <summary>关于 {theme.year} {theme.season}：{theme.title} <span aria-hidden="true">＋</span></summary>
+            <div>{theme.original.map(paragraph => <p>{paragraph}</p>)}</div>
+          </details>
+        ))}
+        <details class="theme-note birthday-note">
+          <summary>关于 18 岁主题头像 <span aria-hidden="true">＋</span></summary>
+          <div class="birthday-copy">
+              <figure class="birthday-photo">
+                <button class="artwork" type="button" data-image={birthdayEdition.photo} data-caption="盛放的西府海棠" aria-label="放大查看西府海棠照片">
+                  <img src={birthdayEdition.photo} alt="校园里，一人站在花树旁仰望盛开的西府海棠" width="808" height="808" loading="lazy" />
+                  <span class="expand-hint" aria-hidden="true">↗</span>
+                </button>
+              </figure>
+
+            <p>
+              西府海棠，<br />
+              “是唐一春天最重要的意象”，<br />
+              <span class="birthday-aside">（摘自我 2025 年 4 月 11 日的置顶朋友圈）</span><br />
+              亦是南开之校花，<br />
+              是周总理最爱的花。<br />
+              对于我来说，<br />
+              她是一种图腾。<br />
+              每次见到西府海棠，<br />
+              我就能想起唐山一中的盛放的春，<br />
+              想起无数峥嵘的往事。<br />
+              所以，<br />
+              我决定用西府海棠<br />
+              开启我十八岁的叙事。
+            </p>
+            <p>
+              在主题头像中，<br />
+              徽标的主体宛若一扇小窗，<br />
+              西府海棠正在其中竞相开放，<br />
+              以至漫出框囿；<br />
+              一道从红至紫的笔迹<br />
+              从花丛中穿过。<br />
+              红，<br />
+              是唐山一中校徽的主色；<br />
+              紫，<br />
+              是南开大学校徽之颜色。<br />
+              经过万千绚烂的光景，<br />
+              如今的我，<br />
+              已然从一位唐一学子<br />
+              蜕变成一名南开人。<br />
+              ——这便是二两碘酊的 18 岁主题 LOGO。
+            </p>
+            <p>
+              愿二两碘酊在最好的年华，<br />
+              遇见沁润自己内心的西府海棠。
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="applications" class="identity-section">
+      <header class="section-heading"><h2>应用 <span>In Use</span></h2></header>
+      <p class="body-copy">除上述元素外，我也很喜欢字母大间距平铺。你可以在这些桌面壁纸里看到它们。</p>
+      <div class="applications-grid"><figure class="mobile-wallpaper"><button class="artwork" data-image="/images/vis/wallpaper-mobile.png" data-caption="MIUI 桌面壁纸" aria-label="放大查看 MIUI 桌面壁纸"><img src="/images/vis/wallpaper-mobile.png" alt="黑底、红色上下边线与白色徽标的 MIUI 手机壁纸" width="1440" height="3200" loading="lazy" /><span class="expand-hint" aria-hidden="true">↗</span></button><figcaption>MIUI 桌面壁纸</figcaption></figure><figure><button class="artwork" data-image="/images/vis/wallpaper-desktop.png" data-caption="Windows 10 · TSOI 专用桌面壁纸" aria-label="放大查看 Windows 桌面壁纸"><img src="/images/vis/wallpaper-desktop.png" alt="白色徽标、大间距字母与中英文组合的黑色 Windows 桌面壁纸" width="3840" height="2160" loading="lazy" /><span class="expand-hint" aria-hidden="true">↗</span></button><figcaption>Windows 10 · TSOI 专用桌面壁纸</figcaption></figure></div>
+    </section>
+
+    <footer class="vis-footer">
+      <a href="/archive">← 返回个人档案</a>
+      <a href="https://www.cnblogs.com/michaelwong007/p/VIS.html" target="_blank" rel="noopener noreferrer">博客园原文 ↗</a>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+  </div>
+
+  <dialog class="image-viewer" aria-label="标识图片预览" aria-describedby="viewer-caption"><button class="viewer-close" type="button" aria-label="关闭图片预览">关闭 <span aria-hidden="true">×</span></button><div class="viewer-image-wrap"><img id="viewer-image" alt="" /></div><p id="viewer-caption"></p></dialog>
+  <p class="copy-status" role="status" aria-live="polite"></p>
+
+  <script>
+    const status = document.querySelector<HTMLElement>('.copy-status');
+    let statusTimer: ReturnType<typeof setTimeout>;
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(button => {
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy || '');
+          if (status) { status.textContent = '已复制'; status.classList.add('visible'); }
+        } catch {
+          if (status) { status.textContent = '暂时无法自动复制，请选中文字手动复制。'; status.classList.add('visible'); }
+        }
+        clearTimeout(statusTimer);
+        statusTimer = setTimeout(() => status?.classList.remove('visible'), 2400);
+      });
+    });
+
+    const viewer = document.querySelector<HTMLDialogElement>('.image-viewer');
+    const viewerImage = document.querySelector<HTMLImageElement>('#viewer-image');
+    const viewerCaption = document.querySelector<HTMLElement>('#viewer-caption');
+    document.querySelectorAll<HTMLButtonElement>('[data-image]').forEach(button => {
+      button.addEventListener('click', () => {
+        if (!viewer || !viewerImage || !viewerCaption) return;
+        viewerImage.src = button.dataset.image || '';
+        viewerImage.alt = button.dataset.caption || '';
+        viewerCaption.textContent = button.dataset.caption || '';
+        viewer.classList.toggle('viewer-light', button.classList.contains('light-surface'));
+        viewer.showModal();
+        document.body.classList.add('vis-viewer-open');
+      });
+    });
+    viewer?.querySelector('.viewer-close')?.addEventListener('click', () => viewer.close());
+    viewer?.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+    viewer?.addEventListener('close', () => document.body.classList.remove('vis-viewer-open'));
+
+    document.querySelectorAll<HTMLButtonElement>('[data-surface]').forEach(button => {
+      button.addEventListener('click', () => {
+        const dark = button.dataset.surface === 'dark';
+        document.querySelectorAll<HTMLButtonElement>('[data-surface]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        document.querySelectorAll<HTMLButtonElement>('[data-light]').forEach(artwork => {
+          const useDark = dark && Boolean(artwork.dataset.dark);
+          const file = useDark ? artwork.dataset.dark : artwork.dataset.light;
+          artwork.dataset.image = `/images/vis/${file}`;
+          artwork.querySelector('img')!.src = artwork.dataset.image;
+          artwork.classList.toggle('light-surface', !useDark);
+        });
+      });
+    });
+
+    const sectionNav = document.querySelector<HTMLElement>('.section-nav');
+    const sectionLinks = Array.from(sectionNav?.querySelectorAll<HTMLAnchorElement>('a') ?? []);
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('.identity-section'));
+    let activeSection = '';
+
+    function updateActiveSection() {
+      if (!sectionNav) return;
+      const readingLine = sectionNav.getBoundingClientRect().bottom + 32;
+      let current = '';
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > readingLine) break;
+        current = section.id;
+      }
+      if (current === activeSection) return;
+
+      activeSection = current;
+      for (const link of sectionLinks) {
+        if (link.hash === `#${current}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection);
+    window.addEventListener('pageshow', updateActiveSection);
+    updateActiveSection();
+  </script>
+
+  <style>
+    :global(html:has(.vis-shell)), :global(body:has(.vis-shell)) { overflow-x: clip; }
+    .vis-shell {
+      --accent: #ee2026;
+      --muted: rgba(255, 255, 255, 0.68);
+      --line: rgba(255, 255, 255, 0.14);
+      --section-offset: 4.5rem;
+      position: relative;
+      z-index: 1;
+      max-width: 1160px;
+      margin-left: 10vw;
+      margin-right: clamp(210px, 18vw, 280px);
+      padding: 54px 0 48px;
+      font-family: 'Noto Sans SC', sans-serif;
+    }
+
+    .vis-shell *, .image-viewer * { box-sizing: border-box; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #ee2026; outline-offset: 4px; }
+
+    .section-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: clamp(0.75rem, 1.7vw, 1.5rem);
+      background: transparent;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-nav a {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid transparent;
+      margin-bottom: -1px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-shadow: 0 1px 3px #000, 0 0 6px #000;
+      white-space: nowrap;
+    }
+
+    .section-nav a:hover,
+    .section-nav a[aria-current] {
+      color: var(--text-primary);
+      border-bottom-color: currentColor;
+    }
+
+    .identity-section {
+      margin-top: clamp(3.5rem, 7vw, 6rem);
+      scroll-margin-top: var(--section-offset);
+    }
+
+    .identity-section:first-of-type { margin-top: 3rem; }
+    .section-heading { margin-bottom: 1.6rem; }
+
+    h2 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 0.9rem;
+      margin: 0;
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+    }
+
+    h2 span {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .section-heading::after {
+      content: '';
+      display: block;
+      width: 3rem;
+      height: 1px;
+      margin-top: 0.85rem;
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    p { line-height: 1.95; }
+    .profile-intro { max-width: 720px; color: var(--text-secondary); font-size: 1rem; }
+    .intro-line { font-family: 'Noto Serif SC', serif; font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.8; margin: 0 0 1rem; color: var(--text-primary); }
+    strong { font-weight: 500; color: white; }
+    .muted, .body-copy { color: var(--muted); }
+    .body-copy { max-width: 720px; font-size: 1.05rem; }
+    code { font-family: ui-monospace, monospace; font-size: .9em; color: rgba(255,255,255,.8); }
+    .minor-heading { margin: 1.9rem 0 0.85rem; }
+    .bio-row { display: grid; grid-template-columns: 5rem 1fr auto; gap: 1rem; align-items: baseline; padding: 0.85rem 0; border-top: 1px solid var(--line); }
+    .bio-label { color: var(--muted); font-size: 0.9rem; }
+    .bio-row p { font-size: 1rem; color: var(--text-secondary); margin: 0; }
+    .copy-button { border: 0; padding: 0.5rem 0 0.5rem 0.4rem; color: var(--muted); background: none; font-size: 0.875rem; white-space: nowrap; }
+    .copy-button:hover { color: white; }
+    .copy-button span { margin-left: 0.25rem; }
+    .palette-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; margin-top: 30px; }
+    .swatch { height: 240px; border: none; padding: 25px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; color: white; transition: transform .2s; }
+    .swatch:hover { transform: translateY(-5px); }
+    .swatch.red { background: var(--accent); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+    .swatch.charcoal { background: #181818; }
+    .swatch.white { background: #fff; color: #181818; }
+    .swatch-name { font-family: 'Noto Serif SC', serif; font-size: 18px; }
+    .swatch small { display: block; font-family: 'Noto Sans SC', sans-serif; font-size: 0.7rem; margin-top: 0.25rem; }
+    .swatch-value { font-family: 'Bodoni Moda', serif; font-size: 26px; }
+    .caption { font-size: 0.9rem; color: var(--muted); line-height: 1.8; }
+    .artwork { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; padding: 0; border: 1px solid rgba(255,255,255,.12); background: #080808; overflow: hidden; }
+    .artwork img { display: block; width: 100%; height: auto; transition: transform .4s; }
+    .artwork:hover img { transform: scale(1.025); }
+    .light-surface { background: #fff; }
+    .expand-hint { position: absolute; bottom: 12px; right: 14px; color: #888; font-family: sans-serif; font-size: 17px; }
+    .emblem-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; }
+    .emblem-art { aspect-ratio: 1; padding: 12%; }
+    .emblem-story { font-size: 1.05rem; color: var(--text-secondary); }
+    .design-note { font-size: 0.95rem; color: var(--muted); border-left: 1px solid var(--accent); padding-left: 0.8rem; margin-top: 1.25rem; }
+    .timeline { list-style: none; display: grid; grid-template-columns: 1fr 1fr 1.4fr; margin: 36px 0 0; padding: 0; border-top: 1px solid rgba(255,255,255,.2); }
+    .timeline li { padding-top: 20px; position: relative; }
+    .timeline li::before { content: ''; position: absolute; top: -3px; left: 0; width: 5px; height: 5px; background: #888; border-radius: 50%; }
+    .timeline .current::before { background: var(--accent); }
+    .timeline span { font-family: 'Bodoni Moda', serif; font-size: 22px; }
+    .timeline p { color: var(--muted); font-size: 0.9rem; margin: 0.4rem 0 0; }
+    .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    .wordmark-art { aspect-ratio: 1.65; padding: 12%; }
+    .signature-art { aspect-ratio: 1.15; padding: 12%; }
+    .signature-art img { max-height: 100%; object-fit: contain; }
+    .entry-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 20px; }
+    h3 { font-family: 'Noto Serif SC', serif; font-size: 1.15rem; font-weight: 400; line-height: 1.6; margin: 0; }
+    .entry-heading span { color: var(--muted); font-size: 0.8rem; letter-spacing: .08em; }
+    .design-entry p, .lockup-entry p { font-size: 1.05rem; color: var(--muted); }
+    .surface-switch { display: inline-flex; margin-bottom: 24px; padding: 4px; border: 1px solid rgba(255,255,255,.2); border-radius: 2px; }
+    .surface-switch button { border: 0; padding: 7px 13px; color: var(--muted); background: none; font-size: 0.875rem; }
+    .surface-switch button[aria-pressed='true'] { color: #181818; background: #fff; }
+    .lockup-list { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; }
+    .lockup-entry:first-child { grid-column: 1 / -1; }
+    .lockup-art { aspect-ratio: 16 / 9; }
+    .lockup-entry:first-child .lockup-art { aspect-ratio: 2.6; }
+    .lockup-art img { height: 100%; object-fit: contain; }
+    .themes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 26px; margin-top: 32px; }
+    .theme-art { aspect-ratio: 1; }
+    .theme-date { font-size: 0.875rem; color: var(--muted); margin: 15px 0 7px; letter-spacing: .12em; }
+    .theme-date span { font-family: 'Bodoni Moda', serif; color: white; font-size: 25px; letter-spacing: 0; margin-right: 6px; }
+    .theme-notes { margin-top: 36px; border-bottom: 1px solid rgba(255,255,255,.18); }
+    .theme-note { border-top: 1px solid rgba(255,255,255,.18); }
+    .theme-note summary { cursor: pointer; padding: 1rem 0; font-size: 1rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    .theme-note summary::-webkit-details-marker { display: none; }
+    .theme-note summary span { flex-shrink: 0; }
+    .theme-note[open] summary span { transform: rotate(45deg); }
+    .theme-note > div { padding: 0 0 1rem; max-width: 650px; color: var(--muted); font-size: 1.05rem; }
+
+    .birthday-photo { max-width: 30rem; margin: 0 0 1.5rem; }
+    .birthday-note .birthday-copy { color: var(--text-secondary); }
+    .birthday-copy p {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      margin: 0 0 1.4rem;
+    }
+
+    .birthday-copy p:last-child { margin-bottom: 0; }
+    .birthday-aside { color: var(--muted); font-size: 0.95rem; }
+
+    .applications-grid { display: grid; grid-template-columns: 1fr 2.4fr; gap: 24px; align-items: center; margin-top: 28px; }
+    figure { margin: 0; }
+    figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.8; margin-top: 0.7rem; }
+    .vis-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.5rem;
+      margin-top: clamp(3.5rem, 7vw, 6rem);
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .vis-footer a:hover { color: var(--text-primary); }
+
+    .image-viewer { width: min(94vw, 1200px); max-width: none; max-height: 94vh; padding: 55px 24px 20px; border: 1px solid #444; background: #0b0b0e; color: white; }
+    .image-viewer::backdrop { background: rgba(0,0,0,.88); backdrop-filter: blur(10px); }
+    .viewer-image-wrap { display: flex; justify-content: center; align-items: center; min-height: 120px; }
+    .viewer-image-wrap img { display: block; max-width: 100%; max-height: 74vh; width: auto; height: auto; object-fit: contain; }
+    .viewer-light .viewer-image-wrap { background: white; }
+    .viewer-close { position: absolute; top: 13px; right: 20px; background: none; border: none; color: white; font-size: 0.875rem; padding: 5px; }
+    .viewer-close span { font-size: 22px; margin-left: 12px; }
+    #viewer-caption { font-size: 0.9rem; color: #bbb; text-align: center; margin: 15px 0 0; }
+    :global(body.vis-viewer-open) { overflow: hidden; }
+    .copy-status { position: fixed; bottom: 28px; left: 50%; transform: translate(-50%, 12px); margin: 0; padding: 10px 22px; background: #f5f5f5; color: #181818; border-radius: 3px; font-size: 12px; opacity: 0; pointer-events: none; transition: .2s; z-index: 5; }
+    .copy-status.visible { opacity: 1; transform: translate(-50%, 0); }
+    @media (min-width: 769px) and (max-width: 1100px) {
+      .emblem-layout { grid-template-columns: 1fr; }
+      .emblem-art { aspect-ratio: 1.5; }
+      .swatch { padding: 1rem; }
+      .swatch-value { font-size: 1.4rem; }
+    }
+    @media (max-width: 768px) {
+      .vis-shell {
+        --section-offset: 10.75rem;
+        margin: 0 5vw;
+        padding-top: 30px;
+      }
+
+      .section-nav {
+        top: 5.5rem;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        column-gap: 0.5rem;
+      }
+
+      .section-nav a {
+        padding: 0.55rem 0;
+        text-align: center;
+        font-size: 0.8rem;
+      }
+
+      .identity-section:first-of-type { margin-top: 2.25rem; }
+      .section-heading { margin-bottom: 1.25rem; }
+      h2 { font-size: 1.35rem; }
+      h2 span { font-size: 1.05rem; }
+      .bio-row { grid-template-columns: 3.5rem 1fr auto; gap: 0.65rem; }
+      .palette-grid { grid-template-columns: 1.25fr 1fr 1fr; }
+      .swatch { height: 12rem; padding: 1rem 0.75rem; }
+      .swatch-name { font-size: 1rem; }
+      .swatch-value { font-size: 1.35rem; }
+      .emblem-layout { grid-template-columns: 1fr; gap: 25px; }
+      .emblem-art { aspect-ratio: 1.3; }
+      .timeline span { font-size: 20px; }
+      .two-column { gap: 28px; grid-template-columns: 1fr; }
+      .wordmark-art { aspect-ratio: 2; }
+      .signature-art { aspect-ratio: 1.4; }
+      .entry-heading { margin-top: 16px; }
+      .lockup-list { grid-template-columns: 1fr; gap: 28px; }
+      .lockup-entry:first-child .lockup-art { aspect-ratio: 16 / 9; }
+      .themes-grid { gap: 28px 18px; }
+      .applications-grid { grid-template-columns: 1fr 1.9fr; gap: 18px; }
+      .image-viewer { padding: 50px 12px 18px; }
+    }
+    @media (max-width: 480px) {
+      .palette-grid { grid-template-columns: 1fr; }
+      .swatch { height: auto; min-height: 5.25rem; flex-direction: row; align-items: center; gap: 0.75rem; }
+      .swatch-value { text-align: right; }
+      .themes-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { .artwork img, .swatch, .copy-status { transition: none; } :global(.light-source) { animation: none !important; } }
+  </style>
+</BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArchiveBackLink from "../../components/ArchiveBackLink.astro";
 
 export const prerender = true;
 
@@ -11,9 +12,8 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
     <div class="light-source red-light-large"></div>
   </div>
   
-  <a href="/archive" class="back-link">← 返回</a>
-  
   <section class="memoir-container">
+    <ArchiveBackLink />
     <div class="content-wrapper">
       <div class="header-section">
         <div class="meta-info">
@@ -157,7 +157,7 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
                   <div class="batch-status status-done">已完结</div>
                 </div>
               </li>
-              <li class="batch-item active">
+              <li class="batch-item done">
                 <span class="batch-marker" aria-hidden="true"></span>
                 <div class="batch-card">
                   <div class="batch-top">
@@ -175,6 +175,28 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
                   <div class="batch-row">
                     <span class="batch-label">印量</span>
                     <span class="batch-value">30 册</span>
+                  </div>
+                  <div class="batch-status status-done">已完结</div>
+                </div>
+              </li>
+              <li class="batch-item active">
+                <span class="batch-marker" aria-hidden="true"></span>
+                <div class="batch-card">
+                  <div class="batch-top">
+                    <span class="batch-name">第三轮</span>
+                    <span class="batch-date">2026.12</span>
+                  </div>
+                  <div class="batch-row">
+                    <span class="batch-label">版本</span>
+                    <span class="batch-value">登陆地球 18 周年庆特别版</span>
+                  </div>
+                  <div class="batch-row">
+                    <span class="batch-label">赠品</span>
+                    <span class="batch-value">TO 签 + 南开明信片盲盒</span>
+                  </div>
+                  <div class="batch-row">
+                    <span class="batch-label">印量</span>
+                    <span class="batch-value">10 册</span>
                   </div>
                   <div class="batch-status status-active">进行中</div>
                 </div>
@@ -323,7 +345,7 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
   .memoir-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 15vh 5vw 10vh;
+    padding: 54px 5vw 10vh;
     min-height: 100vh;
     position: relative;
     z-index: 1;
@@ -567,7 +589,7 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
 
   @media (max-width: 768px) {
     .memoir-container {
-      padding-top: 10vh;
+      padding-top: 30px;
       padding-left: 6vw;
       padding-right: 6vw;
     }
@@ -626,7 +648,6 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
 
   @media (max-width: 560px) {
     .memoir-container {
-      padding-top: 8vh;
       padding-left: 5vw;
       padding-right: 5vw;
     }
@@ -1046,44 +1067,5 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
   .status-active {
     color: #4ade80;
     font-size: 0.9rem;
-  }
-
-  .back-link {
-    position: fixed;
-    top: 24px;
-    left: 24px;
-    z-index: 20;
-    display: inline-flex;
-    align-items: center;
-    padding: 0.4rem 0.7rem;
-    border-radius: 4px;
-    background: rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(2px);
-    color: rgba(255, 255, 255, 0.7);
-    text-decoration: none;
-    transition: all 0.3s ease;
-  }
-
-  .back-link:hover {
-    color: rgba(255, 255, 255, 0.95);
-    transform: translateX(-4px);
-  }
-
-  @media (max-width: 768px) {
-    .back-link {
-      top: 16px;
-      left: 16px;
-      font-size: 0.85rem;
-      padding: 0.35rem 0.6rem;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .back-link {
-      top: 12px;
-      left: 12px;
-      font-size: 0.75rem;
-      padding: 0.3rem 0.5rem;
-    }
   }
 </style>

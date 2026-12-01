@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArchiveBackLink from "../../components/ArchiveBackLink.astro";
+import ArchiveIntro from "../../components/ArchiveIntro.astro";
 
 export const prerender = true;
 
@@ -12,16 +14,10 @@ const title = "视频作品 | 二两碘酊 MichaelWong";
     <div class="light-source blue-light-small"></div>
   </div>
   <section class="video-container">
-    <div class="page-title-row">
-      <h1 class="page-title">
-        <span id="typewriter"></span>
-      </h1>
-      <span class="page-title-zh">视频作品</span>
-    </div>
-    <p class="page-subtitle">
+    <ArchiveBackLink />
+    <ArchiveIntro title="Video Projects" chineseTitle="视频作品">
       收录了二两碘酊迄今为止的所有视频作品，包括个人创作、参赛作品与官方项目。
-    </p>
-    <div class="divider"></div>
+    </ArchiveIntro>
     <div class="matrix-title">碘伏社媒矩阵</div>
     <div class="qrcode-list">
       <div class="qrcode-card">
@@ -130,78 +126,18 @@ const title = "视频作品 | 二两碘酊 MichaelWong";
       </div>
     </div>
   </section>
-  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-  <script>
-    declare const Typed: any;
-    document.addEventListener('DOMContentLoaded', () => {
-      new Typed('#typewriter', {
-        strings: ["Video Projects"],
-        typeSpeed: 80,
-        startDelay: 300,
-        backDelay: 2500,
-        loop: false,
-        showCursor: true
-      });
-    });
-  </script>
   <style>
     .video-container {
       max-width: 1200px;
       margin-left: 10vw;
       margin-right: 5vw;
-      padding-top: 15vh;
+      padding-top: 54px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
       position: relative;
       z-index: 1;
-    }
-    .page-title-row {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.2rem;
-      margin: 0 0 0.5rem 0;
-    }
-    .page-title {
-      font-family: 'Bodoni Moda', 'Noto Serif SC', serif;
-      font-size: 3rem;
-      font-weight: 420;
-      font-variation-settings: "opsz" var(--bodoni-opsz), "wght" 420;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      margin: 0;
-      height: 3.5rem;
-      letter-spacing: 0.05em;
-    }
-    .page-title-zh {
-      font-family: 'Noto Serif SC', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: 0.35em;
-      color: rgba(255,255,255,0.85);
-      white-space: nowrap;
-      margin-top: 2rem;
-    }
-    .page-title .typed-cursor {
-      font-size: 3rem;
-      color: var(--text-primary);
-      font-family: 'Bodoni Moda', serif;
-      font-weight: 300;
-      animation: typedjsBlink 0.7s infinite;
-    }
-    @keyframes typedjsBlink {
-      0%, 50%, 100% { opacity: 1; }
-      25%, 75% { opacity: 0; }
-    }
-    .page-subtitle {
-      font-family: 'Noto Sans SC', sans-serif;
-      font-size: 1.08rem;
-      letter-spacing: 0.12em;
-      color: rgba(255,255,255,0.5);
-      margin-bottom: 2rem;
-      margin-top: 0.2rem;
     }
     .divider {
       width: 60px;
@@ -328,6 +264,11 @@ const title = "视频作品 | 二两碘酊 MichaelWong";
       padding-top: 0.7rem;
       margin-top: 0.2rem;
       width: 100%;
+    }
+    @media (max-width: 768px) {
+      .video-container {
+        padding-top: 30px;
+      }
     }
     @media (max-width: 900px) {
       .video-list {

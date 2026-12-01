@@ -1,0 +1,110 @@
+---
+interface Props {
+  title: string;
+  chineseTitle: string;
+}
+
+const { title, chineseTitle } = Astro.props;
+---
+
+<header class="archive-intro">
+  <div class="page-title-row">
+    <h1 class="page-title" lang="en" aria-label={title}>
+      <span data-typewriter aria-hidden="true">{title}</span><span class="typewriter-cursor" aria-hidden="true">|</span>
+    </h1>
+    <span class="page-title-zh">{chineseTitle}</span>
+  </div>
+  <p class="page-subtitle"><slot /></p>
+  <div class="divider" aria-hidden="true"></div>
+</header>
+
+<script is:inline>
+  (() => {
+    const intro = document.currentScript?.previousElementSibling;
+    const target = intro?.querySelector('[data-typewriter]');
+    const title = target?.textContent;
+    if (!title || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    target.textContent = '';
+    target.setAttribute('data-typing', '');
+    let length = 0;
+    const type = () => {
+      target.textContent = title.slice(0, ++length);
+      if (length < title.length) window.setTimeout(type, 80);
+    };
+    window.setTimeout(type, 300);
+  })();
+</script>
+
+<style>
+  .page-title-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .page-title {
+    font-family: 'Bodoni Moda', 'Noto Serif SC', serif;
+    font-size: 3rem;
+    font-weight: 420;
+    font-variation-settings: "opsz" var(--bodoni-opsz), "wght" 420;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    margin: 0;
+    min-height: 3.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .typewriter-cursor {
+    display: none;
+    color: var(--text-primary);
+    font-variation-settings: "opsz" var(--bodoni-opsz), "wght" 300;
+  }
+
+  [data-typing] + .typewriter-cursor {
+    display: inline;
+    animation: title-cursor-blink 0.7s step-end infinite;
+  }
+
+  @keyframes title-cursor-blink {
+    50% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-typing] + .typewriter-cursor { display: none; }
+  }
+
+  .page-title-zh {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 2rem;
+  }
+
+  .page-subtitle {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 1.08rem;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.8;
+    max-width: 660px;
+    margin: 0.2rem 0 2rem;
+  }
+
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.3);
+    margin-bottom: 3rem;
+  }
+
+  @media (max-width: 480px) {
+    .page-title {
+      font-size: clamp(2.125rem, 9vw, 3rem);
+    }
+  }
+</style>
