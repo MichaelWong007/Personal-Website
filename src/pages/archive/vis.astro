@@ -103,11 +103,13 @@ const birthdayEdition = {
       <div class="palette-grid">
         {[
           { name: '主题红', en: 'SIGNATURE RED', hex: '#ee2026', rgb: '238 / 32 / 38', tone: 'red' },
+          { name: '环境蓝', en: 'AMBIENT BLUE', hex: '#00094b', rgb: '0 / 9 / 75', tone: 'blue' },
           { name: '深灰', en: 'CHARCOAL', hex: '#181818', rgb: '24 / 24 / 24', tone: 'charcoal' },
           { name: '纯白', en: 'WHITE', hex: '#ffffff', rgb: '255 / 255 / 255', tone: 'white' },
         ].map(color => <button class={`swatch ${color.tone}`} data-copy={color.hex} aria-label={`复制${color.name}色值 ${color.hex}`}><span class="swatch-name">{color.name}<small>{color.en}</small></span><span class="swatch-value">{color.hex}<small>RGB {color.rgb}<span aria-hidden="true"> ↗</span></small></span></button>)}
       </div>
       <p class="caption">点击色块复制色值。</p>
+      <p class="body-copy">网站用环境蓝与暗红色 <code>#6d0e11</code> 营造冷暖光影。光影志采用更明亮的蓝色 <code>#142e88</code>。</p>
     </section>
 
     <section id="emblem" class="identity-section">
@@ -317,7 +319,7 @@ const birthdayEdition = {
   <style>
     :global(html:has(.vis-shell)), :global(body:has(.vis-shell)) { overflow-x: clip; }
     .vis-shell {
-      --accent: #ee2026;
+      --accent: var(--signature-red);
       --muted: rgba(255, 255, 255, 0.68);
       --line: rgba(255, 255, 255, 0.14);
       --section-offset: 4.5rem;
@@ -413,10 +415,11 @@ const birthdayEdition = {
     .copy-button { border: 0; padding: 0.5rem 0 0.5rem 0.4rem; color: var(--muted); background: none; font-size: 0.875rem; white-space: nowrap; }
     .copy-button:hover { color: white; }
     .copy-button span { margin-left: 0.25rem; }
-    .palette-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; margin-top: 30px; }
+    .palette-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 30px; }
     .swatch { height: 240px; border: none; padding: 25px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; color: white; transition: transform .2s; }
     .swatch:hover { transform: translateY(-5px); }
     .swatch.red { background: var(--accent); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+    .swatch.blue { background: var(--ambient-blue); }
     .swatch.charcoal { background: #181818; }
     .swatch.white { background: #fff; color: #181818; }
     .swatch-name { font-family: 'Noto Serif SC', serif; font-size: 18px; }
@@ -537,7 +540,7 @@ const birthdayEdition = {
       h2 { font-size: 1.35rem; }
       h2 span { font-size: 1.05rem; }
       .bio-row { grid-template-columns: 3.5rem 1fr auto; gap: 0.65rem; }
-      .palette-grid { grid-template-columns: 1.25fr 1fr 1fr; }
+      .palette-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .swatch { height: 12rem; padding: 1rem 0.75rem; }
       .swatch-name { font-size: 1rem; }
       .swatch-value { font-size: 1.35rem; }

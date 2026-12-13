@@ -1,6 +1,7 @@
 ---
 import PhotographyLayout from '../../../layouts/PhotographyLayout.astro';
 import PhotoAlbumCard from '../../../components/PhotoAlbumCard.astro';
+import SustechEssay from '../../../components/SustechEssay.astro';
 import PhotoGallery from '../../../components/PhotoGallery.astro';
 import albums from '../../../data/photography.json';
 import issues from '../../../data/photography-issues.json';
@@ -65,6 +66,7 @@ const title = album?.title ?? issue?.title ?? '远行 P-Zine';
 
   {album ? (
     <>
+      {album.slug === 'shenzhen/plate-03' && <SustechEssay />}
       <PhotoGallery photos={album.photos} slug={album.slug} title={title}
         cover={album.cover} coverAlt={album.coverAlt} byDate={album.section === 'campus'} />
       {(previous || next) && (
@@ -84,7 +86,7 @@ const title = album?.title ?? issue?.title ?? '远行 P-Zine';
       <nav class="issue-index" aria-label={`${title}专号目录`}>
         {plates.map(plate => (
           <PhotoAlbumCard href={albumUrl(plate)} title={plate.title} image={coverUrl(plate)} alt={plate.coverAlt}
-            meta={`Plate ${paddedNumber(plate.plate!)} · ${plate.location} · ${plate.photos.length} 张`} />
+            meta={`Plate ${paddedNumber(plate.plate!)} · ${plate.location} · ${plate.photos.length} 张${plate.slug === 'shenzhen/plate-03' ? ' · 附文《与南科大》' : ''}`} />
         ))}
       </nav>
     </>

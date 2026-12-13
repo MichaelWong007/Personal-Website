@@ -6,7 +6,7 @@ const entries = [
   ['I', '个人标识系统', 'Identity System', 'vis', '徽标、字标、签名与特别主题'],
   ['II', '竞赛回忆录', 'Olympiad Memoir', 'memoir', '《走过人生的复平面》'],
   ['III', '视频作品', 'Video Projects', 'video', '个人创作、参赛作品与年度混剪'],
-  ['IV', '作品集', 'Portfolio', 'notes', '摄影志、主题设计与壁纸'],
+  ['IV', '作品集', 'Portfolio', 'notes', ''],
   ['V', '光影志', 'Photographic Journal', 'photos', '工艺品展、旅行采风与校园风光'],
 ];
 const summer = albums.find(album => album.slug === 'campus/summer')!;
@@ -18,11 +18,11 @@ const summer = albums.find(album => album.slug === 'campus/summer')!;
       <h1>Archive <span>个人档案</span></h1>
       <nav aria-label="档案目录">
         {entries.map(([num, name, en, slug, desc]) => (
-          <a class="entry" href={`/archive/${slug}`}>
+          <a class="entry" href={slug === 'notes' ? '/404.html' : `/archive/${slug}`}>
             <i>{num}</i>
             <div>
               <strong>{name}</strong><span lang="en">{en}</span>
-              <p>{desc}</p>
+              {desc && <p>{desc}</p>}
             </div>
             <svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" aria-hidden="true">
               <path d="M0 10h25m-8-8 8 8-8 8"/>
