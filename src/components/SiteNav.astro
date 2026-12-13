@@ -1,0 +1,118 @@
+---
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  ['/', '首页'],
+  ['/poetry-prose', '碘伏诗文'],
+  ['/archive/photos', '光影志'],
+  ['/archive', '个人档案'],
+  ['/about', '关于我'],
+  ['https://www.cnblogs.com/michaelwong007', '程序设计'],
+];
+const active = path.startsWith('/archive/photos') ? '/archive/photos'
+  : path.startsWith('/archive/') ? '/archive'
+  : path.startsWith('/poetry/') ? '/poetry-prose' : path;
+---
+
+<header class:list={['brand-nav', { cover: path === '/' }]}>
+  <a class="logo" aria-label="二两碘酊，返回首页" href="/">
+    <img src="/images/vis/lockup-zh-3.png" width="3840" height="2160" alt="二两碘酊" />
+  </a>
+  <button type="button" aria-controls="site-nav" aria-expanded="false">
+    <span>菜单</span><i aria-hidden="true"></i>
+  </button>
+  <nav aria-label="主导航" id="site-nav">
+    {links.map(([href, name]) => (
+      <a href={href} aria-current={active === href ? (path === href ? 'page' : 'location') : undefined}>
+        {name}
+        {href.startsWith('https:') && <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        </svg>}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.brand-nav')!;
+  const toggle = header.querySelector('button')!;
+  const close = () => toggle.setAttribute('aria-expanded', 'false');
+  header.classList.add('interactive');
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      close();
+      toggle.focus();
+    }
+  });
+  for (const event of ['click', 'focusin']) {
+    document.addEventListener(event, e => {
+      if (e.target instanceof Node && !header.contains(e.target)) close();
+    });
+  }
+  window.addEventListener('pageshow', close);
+</script>
+
+<style>
+  .brand-nav {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: clamp(20px, 3.6vh, 48px) var(--gutter);
+  }
+  .cover { position: absolute; inset: 0 0 auto; }
+  .logo { position: relative; width: 158px; height: 44px; overflow: hidden; }
+  .logo img { position: absolute; width: 208%; height: auto; left: -54%; top: 50%; transform: translateY(-50%); }
+  nav, nav a { display: flex; align-items: center; }
+  nav { gap: clamp(23px, 3.2vw, 64px); }
+  nav a, button {
+    font: 400 .9rem/1.5 "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    letter-spacing: .12em;
+    color: #fff;
+  }
+  nav a { position: relative; text-decoration: none; padding: .7rem 0; gap: 4px; }
+  nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: calc(100% - .12em);
+    height: 2px;
+    background: #ee3537;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .22s;
+  }
+  nav a:is(:hover, [aria-current])::after { transform: scaleX(1); }
+  button { display: none; }
+  @media (max-width: 860px) {
+    .logo { width: 130px; }
+    .brand-nav { padding-block: 16px; flex-wrap: wrap; }
+    .interactive button { display: flex; align-items: center; gap: 12px; border: 0; background: none; padding: 10px 0 10px 12px; cursor: pointer; }
+    i::before, i::after { content: ""; display: block; width: 24px; height: 1px; background: white; margin: 6px 0; transition: transform .18s; }
+    [aria-expanded=true] i::before { transform: translateY(3.5px) rotate(45deg); }
+    [aria-expanded=true] i::after { transform: translateY(-3.5px) rotate(-45deg); }
+    nav { flex-wrap: wrap; gap: 0 16px; }
+    .cover:not(.interactive) nav { gap: 0 14px; }
+    .cover:not(.interactive) nav a { font-size: .8rem; padding: .35rem 0; }
+    .interactive nav {
+      position: absolute;
+      top: 100%;
+      inset-inline: 0;
+      flex-direction: column;
+      align-items: stretch;
+      background: #0c111a;
+      padding: 0 var(--gutter) 24px;
+      max-height: 65dvh;
+      overflow: auto;
+      box-shadow: 0 28px 44px #0004;
+    }
+    .interactive nav a { border-top: 1px solid #ffffff24; padding: 15px 0; }
+    .interactive nav a::after { width: 28px; }
+    .interactive:has([aria-expanded=true]) { background: #0c111a; }
+    .interactive [aria-expanded=false] + nav { display: none; }
+  }
+</style>

@@ -39,7 +39,7 @@ const sections = byDate ? Object.entries(Object.groupBy(photos, photo => photo.d
             photo.iso && `ISO ${photo.iso}`,
           ].filter(Boolean).join(' · ');
           return (
-            <figure>
+            <figure id={photo.id}>
               <a href={`${image}.webp`} data-photo data-date={photo.date} data-camera={photo.camera} data-settings={settings}>
                 <img src={`${image}-thumb.webp`} alt={label} width={photo.width} height={photo.height}
                   loading={date === sections[0][0] && index < 2 ? 'eager' : 'lazy'} decoding="async" />
@@ -115,6 +115,7 @@ const sections = byDate ? Object.entries(Object.groupBy(photos, photo => photo.d
   h2 { margin: 0 0 0.8rem; font: 400 1.3rem 'Bodoni Moda', serif; letter-spacing: 0.06em; }
   .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
   figure { margin: 0; min-width: 0; }
+  figure:target { scroll-margin-top: 12vh; outline: 2px solid #ee3537; outline-offset: 3px; }
   figure a { display: grid; place-items: center; aspect-ratio: 4 / 3; background: rgba(255, 255, 255, 0.045); }
   figure a:hover, figure a:focus-visible { outline: 1px solid rgba(255, 255, 255, 0.65); }
   figure img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }

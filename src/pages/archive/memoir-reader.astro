@@ -5,6 +5,7 @@ export const prerender = true;
 ---
 
 <BaseLayout title="Olympiad Memoir - Reader">
+  <Fragment slot="background" />
   <div class="reader-container">
     <header class="reader-header">
       <a href="/archive/memoir" class="back-btn">
@@ -27,7 +28,7 @@ export const prerender = true;
     </div>
     
     <div id="loading-indicator" class="loading-indicator">
-      加载中...
+      <span>加载中...</span> <a href="/memoir.pdf">直接打开 PDF</a>
     </div>
   </div>
 
@@ -37,6 +38,10 @@ export const prerender = true;
   <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.js"></script>
   
   <script is:inline>
+    if (!window.pdfjsLib || location.protocol === 'file:') {
+      document.querySelector('#loading-indicator span').textContent = '阅读器暂不可用';
+      document.querySelector('.reader-controls').hidden = true;
+    } else {
     // 设置 worker 路径
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -132,7 +137,8 @@ export const prerender = true;
         textLayer.style.setProperty('--scale-factor', scale);
         
         const textContent = await page.getTextContent();
-        pdfjsViewer.renderTextLayer({
+        const renderText = pdfjsLib.renderTextLayer ?? window.pdfjsViewer?.renderTextLayer;
+        renderText?.({
           textContentSource: textContent,
           container: textLayer,
           viewport: viewport,
@@ -387,7 +393,7 @@ export const prerender = true;
       renderPage(pageNum);
     }).catch(err => {
       const loadingIndicator = document.getElementById('loading-indicator');
-      loadingIndicator.textContent = '加载 PDF 失败，请检查文件是否存在。';
+      loadingIndicator.querySelector('span').textContent = '文档加载失败';
       loadingIndicator.style.color = '#f87171';
       console.error('Error loading PDF:', err);
     });
@@ -470,6 +476,7 @@ export const prerender = true;
       if (e.key === 'ArrowLeft') showPrevPage();
       if (e.key === 'ArrowRight') showNextPage();
     });
+    }
   </script>
 </BaseLayout>
 
@@ -492,8 +499,7 @@ export const prerender = true;
   }
 
   /* Hide BaseLayout elements */
-  :global(.brand-nav),
-  :global(.light-source) {
+  :global(.brand-nav) {
     display: none !important;
   }
 
@@ -693,6 +699,8 @@ export const prerender = true;
     box-shadow: 0 0 5px rgba(255, 255, 0, 0.5);
   }
 
+  .reader-controls[hidden] { display: none; }
+  .loading-indicator a { display: block; color: white; margin-top: 1rem; }
   .loading-indicator {
     position: absolute;
     top: 50%;

@@ -8,8 +8,8 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
 ---
 
 <BaseLayout title={title}>
-  <div class="memoir-bg-lights" aria-hidden="true">
-    <div class="light-source red-light-large"></div>
+  <div slot="background" class="memoir-bg-lights" aria-hidden="true">
+    <div class="red-light-large"></div>
   </div>
   
   <section class="memoir-container">
@@ -42,9 +42,9 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
 
       <div class="main-content">
         <div class="cover-image-container">
-           <img src="https://pic1.imgdb.cn/item/6999aed7d908540f9e20201f.png" alt="Cover Image" />
+           <img src="https://pic1.imgdb.cn/item/6999aed7d908540f9e20201f.png" alt="《走过人生的复平面》封面" onerror="this.hidden=true" />
            <div class="cover-placeholder">
-              <span>Cover Image</span>
+              <span>走过人生的复平面</span><small>个人信息学奥林匹克生涯回顾</small>
            </div>
         </div>
 
@@ -312,9 +312,6 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
     scroll-behavior: smooth;
   }
   
-  :global(.light-source) { 
-    display: none;
-  }
   .memoir-bg-lights {
     position: fixed;
     inset: 0;
@@ -322,7 +319,6 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
     pointer-events: none;
   }
   .red-light-large {
-    display: block !important;
     position: absolute;
     width: 60vw;
     height: 60vw;
@@ -345,7 +341,7 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
   .memoir-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 54px 5vw 10vh;
+    padding: 30px 5vw 10vh;
     min-height: 100vh;
     position: relative;
     z-index: 1;
@@ -478,7 +474,7 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
     border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
-  .cover-image-container img {
+  .cover-image-container img:not([hidden]) {
     width: 100%;
     height: auto;
     display: block;
@@ -488,6 +484,17 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
     display: none;
   }
 
+  .cover-image-container:has(img[hidden]) .cover-placeholder {
+    display: grid;
+    align-content: center;
+    text-align: center;
+    gap: 1rem;
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(155deg, #0a1024, #252c40 55%, #5c2523);
+    font: 500 clamp(1.3rem, 2vw, 2rem) var(--serif);
+    letter-spacing: .1em;
+  }
+  .cover-placeholder small { font-size: .8rem; color: #fffc; }
   .foreword-section {
     display: flex;
     flex-direction: column;
@@ -572,7 +579,7 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
 
   @media (max-width: 1024px) {
     .main-content {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0,1fr);
       gap: 3rem;
     }
     
@@ -738,7 +745,8 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 431px;
+    width: 100%;
+    box-sizing: border-box;
     padding: 1rem 1.5rem;
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -798,13 +806,14 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
   }
 
   .specs-column {
+    overflow-wrap: anywhere;
     flex: 1;
-    min-width: 300px;
+    min-width: 0;
   }
 
   .form-column {
     flex: 1;
-    min-width: 300px;
+    min-width: 0;
     background: rgba(255, 255, 255, 0.05);
     padding: 2rem;
     border-radius: 8px;
@@ -871,6 +880,8 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
   .form-group input,
   .form-group select,
   .form-group textarea {
+    box-sizing: border-box;
+    min-width: 0;
     background: rgba(0, 0, 0, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 4px;

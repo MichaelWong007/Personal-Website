@@ -22,13 +22,14 @@ const formattedDate = `${date.getFullYear()}年${date.getMonth() + 1}月${date.g
 ---
 
 <BaseLayout title={`${title} | 二两碘酊 MichaelWong`}>
-  <div class="poetry-bg-lights" aria-hidden="true">
-    <div class="light-source blue-light-large"></div>
-    <div class="light-source red-light-small"></div>
+  <div slot="background" class="poetry-bg-lights" aria-hidden="true">
+    <div class="blue-light-large"></div>
+    <div class="red-light-small"></div>
   </div>
   
   <div class="poetry-layout">
     <article class="poetry-article">
+      <a href="/poetry-prose" class="back-link">← 碘伏诗文</a>
       <header class="article-header">
         <h1 class="article-title">{title}</h1>
         <div class="article-meta">
@@ -38,7 +39,7 @@ const formattedDate = `${date.getFullYear()}年${date.getMonth() + 1}月${date.g
         {tags && tags.length > 0 && (
           <div class="article-tags">
             {tags.map((tag: string) => (
-              <a href={`/poetry?tag=${encodeURIComponent(tag)}`} class="tag">
+              <a href={`/poetry-prose?tag=${encodeURIComponent(tag)}`} class="tag">
                 #{tag}
               </a>
             ))}
@@ -57,16 +58,13 @@ const formattedDate = `${date.getFullYear()}年${date.getMonth() + 1}月${date.g
 
     {coverImage && (
       <aside class="article-cover">
-        <img src={coverImage} alt={`${title} 封面`} loading="lazy" />
+        <img src={coverImage} alt={`${title} 封面`} loading="lazy" onerror="this.parentElement.hidden=true" />
       </aside>
     )}
   </div>
 </BaseLayout>
 
 <style>
-  :global(.light-source) {
-    display: none;
-  }
   .poetry-bg-lights {
     position: fixed;
     inset: 0;
@@ -74,7 +72,6 @@ const formattedDate = `${date.getFullYear()}年${date.getMonth() + 1}月${date.g
     pointer-events: none;
   }
   .blue-light-large {
-    display: block !important;
     position: absolute;
     width: 65vw;
     height: 65vw;
@@ -88,7 +85,6 @@ const formattedDate = `${date.getFullYear()}年${date.getMonth() + 1}月${date.g
     animation: moveBlueLightLarge 12s ease-in-out infinite;
   }
   .red-light-small {
-    display: block !important;
     position: absolute;
     width: 35vw;
     height: 35vw;
@@ -119,9 +115,8 @@ const formattedDate = `${date.getFullYear()}年${date.getMonth() + 1}月${date.g
   .poetry-layout {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 15vh 5vw 0;
+    padding: 5vh 6vw 5rem;
     position: relative;
-    left: -24px;
     z-index: 1;
     min-height: 100vh;
     display: grid;
@@ -132,13 +127,14 @@ const formattedDate = `${date.getFullYear()}年${date.getMonth() + 1}月${date.g
   }
 
   .poetry-article {
+    min-width: 0;
     max-width: 680px;
     display: flex;
     flex-direction: column;
   }
 
   .article-header {
-    margin-bottom: 3rem;
+    margin: 2rem 0 3rem;
   }
 
   .article-title {
@@ -220,7 +216,7 @@ const formattedDate = `${date.getFullYear()}年${date.getMonth() + 1}月${date.g
     margin-bottom: 1.5rem;
   }
 
-  .article-content :global(h2) {
+  .article-content :global(h2:not(.poem-title)) {
     font-size: 1.8rem;
     font-weight: 500;
     margin: 2rem 0 1rem 0;
@@ -269,10 +265,8 @@ const formattedDate = `${date.getFullYear()}年${date.getMonth() + 1}月${date.g
   }
 
   .back-link {
-    position: fixed;
-    top: 24px;
-    left: 24px;
-    z-index: 20;
+    position: static;
+    align-self: flex-start;
     display: inline-flex;
     align-items: center;
     padding: 0.4rem 0.7rem;
@@ -289,10 +283,12 @@ const formattedDate = `${date.getFullYear()}年${date.getMonth() + 1}月${date.g
     transform: translateX(-4px);
   }
 
+  .poetry-layout:has(.article-cover[hidden]) { grid-template-columns: minmax(0,680px); justify-content: center; }
+
   .article-cover {
     position: static;
     margin-left: 0;
-    transform: translateX(-78px);
+
   }
 
   .article-cover img {
@@ -304,7 +300,7 @@ const formattedDate = `${date.getFullYear()}年${date.getMonth() + 1}月${date.g
   @media (max-width: 1100px) {
     .poetry-layout {
       display: block;
-      padding-top: 10vh;
+      padding-top: 4vh;
       left: 0;
     }
 
@@ -324,7 +320,7 @@ const formattedDate = `${date.getFullYear()}年${date.getMonth() + 1}月${date.g
   @media (max-width: 768px) {
     .poetry-layout {
       margin: 0 auto;
-      padding: 10vh 5vw 0;
+      padding: 4vh 5vw 3rem;
       display: block;
       left: 0;
     }
@@ -350,9 +346,6 @@ const formattedDate = `${date.getFullYear()}年${date.getMonth() + 1}月${date.g
       transform: none;
     }
 
-    .back-link {
-      top: 16px;
-      left: 16px;
-    }
+
   }
 </style>

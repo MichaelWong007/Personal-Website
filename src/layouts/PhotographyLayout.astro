@@ -59,9 +59,9 @@ const { title, back } = Astro.props;
     position: relative;
     z-index: 1;
     max-width: 1130px;
-    margin-left: 10vw;
-    margin-right: clamp(210px, 18vw, 280px);
-    padding: 54px 0 80px;
+    width: 88vw;
+    margin: 0 auto;
+    padding: 30px 0 80px;
     font-family: 'Noto Sans SC', sans-serif;
   }
 
@@ -77,6 +77,6 @@ const { title, back } = Astro.props;
   .photo-back:hover { color: white; }
 
   @media (max-width: 768px) {
-    .photo-shell { margin: 0 5vw; padding-top: 30px; }
+    .photo-shell { width: 90vw; padding-top: 18px; }
   }
 </style>

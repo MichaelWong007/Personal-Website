@@ -1,4 +1,7 @@
-﻿---
+---
+import SiteNav from '../components/SiteNav.astro';
+import ArchiveAmbientLights from '../components/ArchiveAmbientLights.astro';
+
 interface Props {
   title?: string;
   description?: string;
@@ -10,7 +13,7 @@ const {
   title = "二两碘酊 MichaelWong",
   description = "二两碘酊 MichaelWong ，字端复，自号穑斋主人。钟爱各类视听逻辑文字美学与计算机艺术的热血青年。从 LaTeX 到 C++，从平面设计到诗词歌赋，这里是二两碘酊的个人空间。",
   keywords = "二两碘酊,MichaelWong,穑斋主人,端复,碘伏诗文,程序设计,算法竞赛,诗词创作,个人博客",
-  ogImage = "https://pic1.imgdb.cn/item/6995d39a556e27f1c93a3414.png"
+  ogImage = "https://michaelwong.space/images/vis/lockup-zh.png"
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -48,10 +51,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <!-- 字体 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;500;700&display=swap" rel="stylesheet">
     
     <!-- Favicon -->
-    <link rel="icon" href="https://pic.imgdb.cn/item/65556356c458853aef4ed7e8.png">
+    <link rel="icon" href="/images/vis/emblem.png">
     
     <!-- Schema.org 结构化数据 -->
     <script type="application/ld+json">
@@ -61,7 +64,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         "name": "二两碘酊",
         "alternateName": ["MichaelWong", "穑斋主人", "端复"],
         "url": "https://michaelwong.space",
-        "image": "https://pic1.imgdb.cn/item/6995d39a556e27f1c93a3414.png",
+        "image": "https://michaelwong.space/images/vis/lockup-zh.png",
         "description": "钟爱各类视听逻辑文字美学与计算机艺术的热血青年",
         "jobTitle": "程序员、诗人、创作者",
         "sameAs": [
@@ -75,481 +78,41 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   </head>
 
   <body class="layout-body">
-    <!-- 光源 -->
     <slot name="background">
-      <div class="light-source blue-light"></div>
-      <div class="light-source red-light"></div>
+      <ArchiveAmbientLights redCorner="bottom-left" />
     </slot>
-
-    <!-- 右上角品牌与导航 -->
-    <div class="brand-nav" id="brandNav">
-      <div class="brand">
-        <!-- 替换为你的字标图床链接 -->
-        <a href="/" class="brand-link" id="brandLink" aria-expanded="false" aria-controls="siteNav">
-          <img src="https://pic1.imgdb.cn/item/6995d39a556e27f1c93a3414.png" alt="字标与徽标" class="logo" />
-        </a>
-      </div>
-
-      <div class="nav-panel" id="navPanel">
-        <nav class="vertical-nav" id="siteNav">
-        <a href="/poetry-prose" class="nav-item">
-          <div class="nav-title">
-            <span class="en">POETRY & PROSE</span>
-            <span class="zh">碘伏诗文</span>
-          </div>
-          <div class="nav-desc">
-            二两碘酊作为"穑斋主人"的诗文创作空间。<br>
-            记录了他的诗词作品和一些随笔。
-          </div>
-        </a>
-
-        <a href="https://www.cnblogs.com/michaelwong007" class="nav-item">
-          <div class="nav-title">
-            <span class="en">PROGRAMMING</span>
-            <span class="zh">程序设计</span>
-          </div>
-          <div class="nav-desc">
-            二两碘酊关于程序设计的一切。<br>
-            从 OI 到 ACM，从算法到数据结构，<br>从学习笔记到授课教案……
-          </div>
-        </a>
-
-        <a href="/archive" class="nav-item">
-          <div class="nav-title">
-            <span class="en">ARCHIVE</span>
-            <span class="zh">个人档案</span>
-          </div>
-          <div class="nav-desc">
-            二两碘酊个人档案馆。<br>
-            关于回忆录，关于创作的视频作品，<br>关于二两碘酊的琐碎线索。
-          </div>
-        </a>
-
-        <a href="/about" class="nav-item">
-          <div class="nav-title">
-            <span class="en">ABOUT</span>
-            <span class="zh">关于</span>
-          </div>
-          <div class="nav-desc">
-            想快速了解我？<br>想知道更多？
-          </div>
-        </a>
-        </nav>
-      </div>
-    </div>
-
-    <!-- 页面内容 -->
-    <main class="page-content">
+    <SiteNav />
+    <main class="page-content" id="main">
       <slot />
     </main>
-
-    <script>
-      // 立即滚动到顶部
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-      window.scrollTo(0, 0);
-      
-      // 页面加载完成后再次确保滚动到顶部
-      window.addEventListener('load', () => {
-        document.documentElement.scrollTop = 0;
-        document.body.scrollTop = 0;
-        window.scrollTo(0, 0);
-      });
-
-      const body = document.body;
-      const brandLink = document.getElementById('brandLink');
-      const brandNav = document.getElementById('brandNav');
-      const compactQuery = window.matchMedia('(max-width: 768px)');
-
-      const setCompactState = (isCompact: boolean) => {
-        body.classList.toggle('is-compact', isCompact);
-        if (!isCompact && brandLink) {
-          body.classList.remove('nav-expanded');
-          brandLink.setAttribute('aria-expanded', 'false');
-        }
-      };
-
-      setCompactState(compactQuery.matches);
-      compactQuery.addEventListener('change', (event) => {
-        setCompactState(event.matches);
-      });
-
-      if (brandLink) {
-        brandLink.addEventListener('click', (event) => {
-        if (!body.classList.contains('is-compact')) {
-          return;
-        }
-
-        if (!body.classList.contains('nav-expanded')) {
-          event.preventDefault();
-          body.classList.add('nav-expanded');
-          brandLink.setAttribute('aria-expanded', 'true');
-          return;
-        }
-
-        window.location.href = '/';
-        });
-      }
-
-      document.addEventListener('click', (event) => {
-        if (!body.classList.contains('is-compact')) {
-          return;
-        }
-
-        if (!body.classList.contains('nav-expanded')) {
-          return;
-        }
-
-        if (!brandNav || !brandLink) {
-          return;
-        }
-
-        if (event.target instanceof Node && brandNav.contains(event.target)) {
-          return;
-        }
-
-        body.classList.remove('nav-expanded');
-        brandLink.setAttribute('aria-expanded', 'false');
-      });
-
-      // 根据设备 DPI/像素密度动态调整 Bodoni Moda 的光学尺寸 (opsz)
-      function adjustOpticalSize() {
-        const dpr = window.devicePixelRatio || 1;
-        
-        // 计算适合的 opsz 值 - 激进方案，强化对比
-        // DPR 1.0 (标准屏): opsz 10 (衬线适中，保证可读性)
-        // DPR 1.5-2.0 (高清屏): opsz 22 (大幅提升细节)
-        // DPR 2.0-3.0 (Retina): opsz 36 (极细衬线，展现优雅)
-        // DPR 3.0+ (超高清): opsz 48 (极致细腻)
-        let baseOpsz;
-        
-        if (dpr <= 1.25) {
-          baseOpsz = 10; // 标准显示器
-        } else if (dpr <= 1.75) {
-          baseOpsz = 16; // 中等分辨率
-        } else if (dpr <= 2.5) {
-          baseOpsz = 24; // 高分辨率 (大多数 Retina)
-        } else if (dpr <= 3.5) {
-          baseOpsz = 36; // 超高分辨率
-        } else {
-          baseOpsz = 48; // 极致超高清 (4K+)
-        }
-        
-        // 设置 CSS 自定义属性
-        document.documentElement.style.setProperty('--bodoni-opsz', String(baseOpsz));
-        
-        console.log(`设备像素比: ${dpr.toFixed(2)}x, 应用光学尺寸: ${baseOpsz}`);
-      }
-      
-      // 页面加载时调整
-      adjustOpticalSize();
-      
-      // 监听 DPR 变化（如外接显示器切换）
-      const dprQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
-      dprQuery.addEventListener('change', adjustOpticalSize);
-    </script>
-
   </body>
 </html>
 
-<style>
+<style is:global>
   :root {
-    --bg-color: #000000;
-    --text-primary: #ffffff;
-    --text-secondary: rgba(255, 255, 255, 0.85);
-    --bodoni-opsz: 18; /* 默认光学尺寸，会被 JavaScript 动态覆盖 */
+    color-scheme: dark;
+    --bg-color: #08090c;
+    --text-primary: #fff;
+    --text-secondary: rgba(255,255,255,.85);
+    --gutter: clamp(24px, 5.6vw, 140px);
+    --serif: "Bodoni Moda", "Times New Roman", "Noto Serif SC", "Songti SC", SimSun, serif;
   }
-
-  html {
-    scroll-behavior: auto;
-    overflow-x: hidden;
-  }
-
-  body {
+  body.layout-body {
     margin: 0;
-    padding: 0;
-    background-color: var(--bg-color);
-    color: var(--text-primary);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    position: relative;
     min-height: 100vh;
-    width: 100%;
-    overflow-x: hidden;
+    color: var(--text-primary);
+    background: var(--bg-color);
+    font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   }
-
-  /* --- 环境光源特效 --- */
-  .light-source {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(120px);
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  .blue-light {
-    width: 40vw;
-    height: 40vw;
-    background-color: #00094b;
-    opacity: 0.9;
-    top: -8vw;
-    right: -8vw;
-    animation: moveBlueLights 8s ease-in-out infinite;
-  }
-
-  .red-light {
-    width: 40vw;
-    height: 40vw;
-    background-color: #6d0e11;
-    opacity: 0.7;
-    mix-blend-mode: screen;
-    top: 5vw;
-    right: 0vw;
-    animation: moveRedLights 10s ease-in-out infinite;
-  }
-
-  /* 光源动画 */
-  @keyframes moveBlueLights {
-    0% {
-      top: -8vw;
-      right: -8vw;
-    }
-    50% {
-      top: -18vw;
-      right: 5vw;
-    }
-    100% {
-      top: -8vw;
-      right: -8vw;
-    }
-  }
-
-  @keyframes moveRedLights {
-    0% {
-      top: 5vw;
-      right: 0vw;
-    }
-    50% {
-      top: -5vw;
-      right: 15vw;
-    }
-    100% {
-      top: 5vw;
-      right: 0vw;
-    }
-  }
-
-  /* --- 右上角品牌与导航 --- */
-  .brand-nav {
-    position: fixed;
-    top: 40px;
-    right: 60px;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-  }
-
-  .brand {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    margin-bottom: 25px; /* 增加 logo 和下方导航栏边框之间的绝对距离 */
-    position: relative;
-  }
-
-  .brand::before {
-    content: "";
-    position: absolute;
-    inset: -12px -14px;
-    border-radius: 999px;
-    background: rgba(10, 10, 10, 0.35);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    z-index: 0;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .brand-link {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-  }
-
-  .logo {
-    height: 65px;
-    opacity: 0.85;
-    transform: translateX(14px);
-  }
-
-  .vertical-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    text-align: right;
-    transition: opacity 0.35s ease, transform 0.35s ease, max-height 0.35s ease;
-  }
-
-  .nav-panel {
-    position: relative;
-    padding: 0;
-    margin-top: 8px; /* 额外挤出空间，避开上方模糊层的扩散 */
-  }
-
-  .nav-panel::before {
-    content: "";
-    position: absolute;
-    inset: -16px -18px;
-    border-radius: 18px;
-    background: rgba(8, 8, 8, 0.45);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    pointer-events: none;
-  }
-
-  .nav-item {
-    text-decoration: none;
-    display: block;
-    transition: all 0.4s ease;
-  }
-
-  .nav-title .en {
-    display: block;
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 0.85rem;
-    letter-spacing: 0.2em;
-    color: rgba(255,255,255,0.55);
-    transition: color 0.3s ease;
-  }
-
-  .nav-title .zh {
-    display: block;
-    font-family: 'Noto Sans SC', sans-serif;
-    font-size: 0.85rem;
-    letter-spacing: 0.12rem;
-    margin-top: 4px;
-    color: rgba(255,255,255,0.35);
-    transition: color 0.3s ease;
-  }
-
-  .nav-desc {
-    max-height: 0;
-    overflow: hidden;
-    font-size: 0.75rem;
-    letter-spacing: 0.05rem;
-    line-height: 1.6;
-    color: rgba(255,255,255,0.4);
-    margin-top: 0;
-    transition: max-height 0.4s ease, margin-top 0.4s ease, opacity 0.4s ease;
-    opacity: 0;
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    max-width: 40ch;
-    hyphens: auto;
-  }
-
-  .nav-item:hover .nav-desc {
-    max-height: 80px;
-    margin-top: 12px;
-    opacity: 1;
-  }
-
-  .nav-item:hover .en {
-    color: #ffffff;
-  }
-
-  .nav-item:hover .zh {
-    color: rgba(255,255,255,0.75);
-  }
-
-  /* --- 全局图片样式 --- */
-  img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  /* --- 页面内容区 --- */
-  .page-content {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-  }
-
-  /* --- 响应式设计（适配手机端） --- */
-  @media (max-width: 768px) {
-    .brand-nav {
-      top: 20px;
-      right: 20px;
-    }
-
-    .logo {
-      height: 55px;
-      transform: translateX(8px);
-    }
-
-    .vertical-nav {
-      gap: 24px;
-    }
-
-    /* 移动端替代 Hover: 默认提亮标题颜色 */
-    .vertical-nav .en {
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .vertical-nav .zh {
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.65);
-    }
-
-    /* 移动端替代 Hover: 默认展开导航描述文本 */
-    .nav-desc {
-      max-width: 28ch;
-      max-height: 120px;
-      margin-top: 8px;
-      opacity: 1;
-      font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.5);
-    }
-
-    .layout-body.is-compact .brand::before {
-      opacity: 1;
-    }
-
-    .layout-body.is-compact .vertical-nav {
-      max-height: 0;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-8px);
-    }
-
-    .layout-body.is-compact.nav-expanded .vertical-nav {
-      max-height: 800px; /* 描述展开后变高，原为 540px */
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(18px); /* 向下推一点，增加留白让它远离LOGO */
-    }
-
-    .layout-body.is-compact.nav-expanded .nav-panel::before {
-      opacity: 1;
-      top: 14px; /* 把整个模糊底板稍往下错位 */
-      inset: -4px -24px; /* 增加模糊底板的向外的扩张面积，让文字外围有更多边距 */
-    }
-  }
-
-  @media (max-width: 560px) {
-    .brand-nav {
-      top: 16px;
-      right: 16px;
-    }
-
-    .logo {
-      height: 52px;
-      transform: translateX(6px);
+  .page-content { position: relative; z-index: 1; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
     }
   }
 </style>
