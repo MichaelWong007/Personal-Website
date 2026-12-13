@@ -1,0 +1,397 @@
+---
+import ArchivePrints from './ArchivePrints.astro';
+import videos from '../data/videos.json';
+
+interface Props { entries: string[][] }
+const { entries } = Astro.props;
+const films = videos.flatMap(group => group.items).reverse();
+---
+
+<div class="cabinet">
+  <div class="exhibits" aria-hidden="true">
+    <div class="frame">
+      {entries.map(([number]) => <div class="bay"><i>{number}</i></div>)}
+    </div>
+
+    <div class="piece vis" data-piece="vis">
+      <div class="medal">
+        <div class="face">
+          <svg viewBox="0 0 200 200">
+            <defs>
+              <path id="upper" d="M 20,100 a 80,80 0 1,1 160,0"/>
+              <path id="lower" d="M 11,100 a 89,89 0 1,0 178,0"/>
+            </defs>
+            <text text-anchor="middle"><textPath href="#upper" startOffset="50%">MICHAEL WONG</textPath></text>
+            <text text-anchor="middle"><textPath href="#lower" startOffset="50%">二 两 碘 酊</textPath></text>
+            <circle cx="16" cy="100" r="2"/><circle cx="184" cy="100" r="2"/>
+          </svg>
+          <img src="/images/vis/emblem.png" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <div class="piece memoir" data-piece="memoir">
+      <div class="book">
+        <img class="title-page" src="/images/covers/memoir-title.jpg" alt="" />
+        <div class="cover"><img src="/images/covers/memoir.jpg" alt="" /></div>
+      </div>
+    </div>
+
+    <div class="piece video" data-piece="video">
+      <div class="reel">
+        {Array.from({ length: 6 }, (_, i) => <i style={`--angle:${i * 60}deg`}></i>)}
+      </div>
+      <div class="film">
+        <div class="strip">
+          {[...films, ...films].map(({ bvid }, i) => (
+            <div class="still">
+              <img src={`/images/video/${bvid}.webp`} alt="" />
+              <small>▶　{String(i % films.length + 1).padStart(2, '0')}</small>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="piece notes" data-piece="notes">
+      <div class="barrier">
+        <i></i><i></i>
+        <div class="sign"><strong>施工中</strong><span>UNDER CONSTRUCTION</span></div>
+      </div>
+    </div>
+
+    <div class="piece photos" data-piece="photos"><ArchivePrints /></div>
+    <div class="glass"></div>
+  </div>
+
+  <div class="touch" role="group" aria-label="展柜预览">
+    {entries.map(([,name,,slug]) => (
+      <button type="button" data-preview={slug} aria-label={`预览${name}`}></button>
+    ))}
+    <button type="button" class="close" aria-label="返回展柜" hidden>×</button>
+  </div>
+</div>
+
+<script>
+  const cabinet = document.querySelector<HTMLElement>('.cabinet')!;
+  const entries = Array.from(document.querySelectorAll<HTMLElement>('[data-exhibit]'));
+  const pieces = cabinet.querySelectorAll<HTMLElement>('[data-piece]');
+  const cards = Array.from(cabinet.querySelectorAll<HTMLElement>('.print'));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0;
+  let timers: number[] = [];
+
+  function turnPrint() {
+    if (reduced.matches || document.hidden) return;
+    const previous = cards[index];
+    index = (index + 1) % cards.length;
+    cards.forEach((card, i) => {
+      const offset = (i - index + cards.length) % cards.length;
+      const side = offset === cards.length - 1 ? -1 : offset;
+      card.hidden = side > 1;
+      card.dataset.side = String(side);
+      card.classList.toggle('leaving', card === previous);
+    });
+  }
+
+  function show(name = '') {
+    if (name === (cabinet.dataset.active ?? '')) return;
+    timers.forEach(id => clearTimeout(id));
+    timers = [];
+    cabinet.dataset.active = name;
+    entries.forEach(entry => entry.classList.toggle('selected', entry.dataset.exhibit === name));
+    pieces.forEach(piece => piece.classList.toggle('featured', piece.dataset.piece === name));
+    if (name === 'photos' && !reduced.matches) {
+      timers = [900, 2300].map(delay => window.setTimeout(turnPrint, delay));
+    }
+  }
+
+  for (const entry of entries) {
+    entry.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'touch') show(entry.dataset.exhibit);
+    });
+    entry.addEventListener('pointerleave', e => {
+      if (e.pointerType !== 'touch') show();
+    });
+    entry.addEventListener('focus', () => {
+      if (entry.matches(':focus-visible')) show(entry.dataset.exhibit);
+    });
+    entry.addEventListener('blur', () => show());
+  }
+
+  // Touch visitors can inspect the objects without changing how directory links work.
+  const close = cabinet.querySelector<HTMLButtonElement>('.close')!;
+  const buttons = cabinet.querySelectorAll<HTMLButtonElement>('[data-preview]');
+  let opener: HTMLButtonElement | null = null;
+  function preview(button: HTMLButtonElement | null) {
+    show(button?.dataset.preview);
+    buttons.forEach(b => b.hidden = !!button);
+    close.hidden = !button;
+    (button ? close : opener)?.focus({ preventScroll: true });
+    opener = button;
+  }
+  buttons.forEach(button => button.addEventListener('click', () => preview(button)));
+  close.addEventListener('click', () => preview(null));
+  cabinet.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && opener) preview(null);
+  });
+</script>
+
+<style>
+  .cabinet {
+    width: min(100%, 550px);
+    aspect-ratio: 100 / 112;
+    place-self: center;
+    position: relative;
+    container-type: inline-size;
+    user-select: none;
+    --brass: linear-gradient(120deg, #866a43, #eed6a1 34%, #ab8a59 55%, #e4c99c 75%, #7e5e35);
+    --silver: conic-gradient(from 25deg, #8c8b85, #fcf7e9 12%, #797a79 21%, #d2d0c7 33%, #faf5e7 42%, #858786 51%, #ebe9e2 65%, #777976 76%, #ececdf 88%, #8c8b85);
+  }
+  .exhibits, .piece, .frame, .touch, .glass { position: absolute; inset: 0; }
+  .exhibits { pointer-events: none; isolation: isolate; }
+  .frame, .touch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 40fr 24fr 40fr;
+    padding: 2.4cqw;
+    gap: 1.35cqw;
+  }
+  .frame {
+    background:
+      repeating-linear-gradient(92deg, #1e120b11 0 .2cqw, transparent .3cqw .52cqw),
+      linear-gradient(115deg, #594b3d, #282321 21%, #413834 57%, #251f1c 82%, #473b32);
+    border-radius: .7cqw;
+    box-shadow: inset 0 0 0 1px #99846a, inset 0 0 0 .5cqw #201e1a, inset 0 0 0 .64cqw #a78b6080,
+      0 .9cqw #13100e, 0 1cqw #62503e, 0 5cqw 9cqw #0008;
+  }
+  .bay {
+    position: relative;
+    background: radial-gradient(ellipse at 48% 5%, #52402e, #29231e 54%, #161616 100%);
+    box-shadow: inset 0 2cqw 3cqw #000c, inset 0 0 0 .55cqw #100f0dcc,
+      0 .18cqw #d5c1a47a, 0 -.27cqw #211a16;
+  }
+  .bay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top, #ffdb9624, transparent 65%);
+  }
+  .bay:nth-child(3), [data-preview="video"] { grid-column: span 2; }
+  .bay i {
+    position: absolute;
+    bottom: 2cqw;
+    left: 2cqw;
+    color: #d8ba8c;
+    font: italic 2.5cqw/1 var(--serif);
+  }
+  .glass {
+    overflow: hidden;
+    background: linear-gradient(118deg,#fff1,transparent 22%,transparent 78%,#ffe7c408);
+    z-index: 3;
+  }
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 27%, #fffff817 45%, transparent 46%, #fff1 47%, transparent 57%);
+    animation: glint 11s ease-in-out infinite;
+  }
+  @keyframes glint { 0%, 30% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+  .piece {
+    display: grid;
+    grid-template-columns: 100%;
+    place-items: center;
+    transform: translate(var(--x),var(--y)) scale(var(--size));
+  }
+  .frame, .piece, .glass { transition: transform .52s cubic-bezier(.22,.72,.16,1), opacity .3s; }
+  .cabinet:has(.featured) :is(.frame,.glass,.piece:not(.featured)) { opacity: 0; }
+  .cabinet:has(.featured) .frame { transform: scale(.96); }
+  .cabinet:has(.featured) .video:not(.featured) .strip,
+  .cabinet:has(.featured) .glass::after { animation-play-state: paused; }
+  .featured { transform: none; z-index: 2; }
+  .vis { --x: -24%; --y: -30%; --size: .47; }
+  .memoir { --x: 24%; --y: -30%; --size: .38; }
+  .video { --x: 2.4%; --y: 0%; --size: .56; }
+  .notes { --x: -24%; --y: 30%; --size: .44; }
+  .photos { --x: 24%; --y: 30%; --size: .33; }
+
+  /* A struck metal badge, with the original emblem printed on the face. */
+  .medal {
+    width: 65cqw;
+    aspect-ratio: 1;
+    position: relative;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle,#0002 0 .1cqw, transparent .13cqw .28cqw), var(--silver);
+    box-shadow: inset 0 0 0 .28cqw #fff9, inset 0 0 0 .66cqw #403d37,
+      0 1cqw #67625c, 0 1.5cqw #393733, 0 3cqw 5cqw #000b;
+    transform: rotate(-9deg);
+  }
+  .face {
+    position: absolute;
+    inset: 2.3%;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: .32cqw solid #53514e;
+    background: linear-gradient(145deg,#f9f8f1bb,#e7e4db44);
+    overflow: hidden;
+  }
+  .face::before {
+    content: "";
+    position: absolute;
+    inset: 13%;
+    border-radius: 50%;
+    border: .3cqw solid #605e59;
+    box-shadow: inset 0 1cqw 2cqw #0003, 0 .25cqw #fff;
+  }
+  .face svg { position: absolute; width: 100%; fill: #343331; font: bold 11px Georgia,serif; letter-spacing: 4px; }
+  .face img { width: 60%; mix-blend-mode: multiply; }
+  .face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, #fff8, transparent 64%);
+    transform: translateX(-100%);
+    animation: glint 7s ease-in-out infinite;
+  }
+  .featured .medal { animation: coin 1.4s ease-out both; }
+  @keyframes coin {
+    from { transform: perspective(160cqw) rotateY(-78deg) rotate(-12deg); }
+    62% { transform: perspective(160cqw) rotateY(18deg) rotate(4deg); }
+    to { transform: perspective(160cqw) rotateY(-8deg); }
+  }
+
+  .book {
+    width: 60cqw;
+    aspect-ratio: 148 / 210;
+    position: relative;
+    transform: perspective(180cqw) rotateY(-15deg) rotate(7deg);
+    background: #f4f2e9;
+    box-shadow: .5cqw .5cqw #ebe8df, 1cqw .65cqw #b8b4a7, 1.5cqw .8cqw #edecdf,
+      1.9cqw 1cqw #b9b7b0, 2.4cqw 1.2cqw #18393a, 3cqw 4cqw 5cqw #000b;
+  }
+  .book img, .cover, .cover::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cover { transform-origin: left; }
+  .cover::after {
+    content: "";
+    background: linear-gradient(90deg,#0008,transparent 2%,#fff3 3%,#0003 4%,transparent 6%,#fff1 85%,transparent);
+  }
+  .featured .book { animation: lift 2.9s ease both; }
+  .featured .cover { animation: read 2.9s ease both; }
+  @keyframes lift {
+    40%,65% { transform: perspective(180cqw) rotateY(-6deg) rotate(-5deg); }
+    100% { transform: perspective(180cqw) rotateY(-12deg) rotate(-4deg); }
+  }
+  @keyframes read {
+    0%,20%,100% { transform: perspective(200cqw) rotateY(0); }
+    43%,66% { transform: perspective(340cqw) rotateY(-87deg); box-shadow: 8cqw 1cqw 7cqw #0006; }
+  }
+
+  .reel {
+    position: absolute;
+    width: 64cqw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--silver);
+    box-shadow: inset 0 0 0 .5cqw #b6b0a6, inset 0 0 0 1cqw #555, inset 0 0 0 1.25cqw #eee,
+      0 1cqw #555, 0 3cqw #15120f, 0 3.8cqw #898681, 0 6cqw 6cqw #000b;
+    opacity: 0;
+    transition: translate .7s, opacity .3s;
+    animation: spool 18s linear infinite;
+    animation-play-state: paused;
+  }
+  .reel i, .reel::after {
+    content: "";
+    position: absolute;
+    inset: 38%;
+    border-radius: 50%;
+    box-shadow: inset 0 1cqw 2cqw #000, 0 0 0 .4cqw #595855, 0 .6cqw #fff;
+    background: repeating-radial-gradient(circle at 50% 187%,#1f1916 0 .32cqw,#483b33 .33cqw .49cqw);
+    transform: rotate(var(--angle)) translateY(-20cqw);
+  }
+  .reel::after { inset: 45%; transform: none; background: #131314; }
+  .featured .reel { translate: -8cqw -15cqw; opacity: 1; animation-play-state: running; }
+  @keyframes spool { to { rotate: 360deg; } }
+  .film {
+    position: relative;
+    width: 151%;
+    overflow: hidden;
+    transform: rotate(-1deg);
+    background: #15110e;
+    border-block: .22cqw solid #826949;
+    box-shadow: 0 1.4cqw 3cqw #000b;
+    transition: width .48s, transform .55s;
+  }
+  .featured .film { width: 97%; transform: translateY(17cqw) rotate(-9deg); }
+  .strip {
+    width: max-content;
+    display: flex;
+    padding: 4cqw 0 5cqw;
+    background: repeating-linear-gradient(90deg,#cfbd98 0 1.85cqw,transparent 1.85cqw 4.8cqw) 0 1cqw / auto 2.15cqw repeat-x,
+      repeating-linear-gradient(90deg,#cfbd98 0 1.85cqw,transparent 1.85cqw 4.8cqw) 0 calc(100% - 1cqw) / auto 2.15cqw repeat-x;
+    animation: feed 56s linear infinite;
+  }
+  @keyframes feed { to { transform: translateX(-50%); } }
+  .still { width: 48cqw; position: relative; }
+  .still img { display: block; width: 45cqw; height: 25.3cqw; margin: auto; object-fit: cover; }
+  .still small { position: absolute; bottom: -4.2cqw; left: 2cqw; background: #15110e; color: #f2bd70; font: 2.45cqw/1 monospace; padding-inline: 1cqw; }
+
+  .barrier {
+    width: 78cqw;
+    height: 53cqw;
+    position: relative;
+    transform: rotate(-5deg);
+    filter: drop-shadow(1cqw 3cqw 2cqw #0009);
+  }
+  .barrier i {
+    position: absolute;
+    left: 9cqw;
+    top: 0;
+    width: 4cqw;
+    height: 100%;
+    background: linear-gradient(90deg,#665d4e,#eee5cf 25%,#9b9081 67%,#443e39);
+  }
+  .barrier i:nth-child(2) { left: auto; right: 9cqw; }
+  .barrier i::before {
+    content: "";
+    position: absolute;
+    inset: -6cqw -2cqw auto;
+    height: 7cqw;
+    border-radius: 5cqw 5cqw 0 0;
+    background: radial-gradient(ellipse at 40% 38%, #fff6ad, #ff8b18 32%, #8d2400 80%);
+    border-bottom: 1.5cqw solid #24211f;
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { box-shadow: 0 -1cqw 7cqw #ff9c28; filter: brightness(1.55); } }
+  .barrier i::after { content: ""; position: absolute; bottom: 0; inset-inline: -6cqw; height: 2.7cqw; background: #766957; border-bottom: 1.2cqw solid #312c27; }
+  .sign {
+    position: absolute;
+    inset: 5cqw 0 auto;
+    background: repeating-linear-gradient(120deg, #25231d 0 5cqw, #eeb643 5cqw 10cqw);
+    padding-block: 5cqw;
+    border-radius: 1cqw;
+    box-shadow: 0 .65cqw #877752, 0 1.4cqw 2cqw #0009;
+    text-align: center;
+    color: #211d16;
+  }
+  .sign strong, .sign span { display: block; background: #f5c357; }
+  .sign strong { font: 700 10cqw/1.45 sans-serif; padding: 1cqw 0 0 2cqw; letter-spacing: 2cqw; }
+  .sign span { font: bold 2.8cqw/1.5 monospace; letter-spacing: .6cqw; padding-bottom: 2cqw; }
+  .featured .barrier { animation: set-down .84s ease-out both; }
+  @keyframes set-down {
+    0% { transform: translateY(-16%) rotate(-9deg); }
+    62% { transform: translateY(4%) rotate(2deg); }
+    83% { transform: translateY(-1%) rotate(-1deg); }
+    100% { transform: none; }
+  }
+  .touch { display: none; }
+  @media (hover: none), (max-width: 960px) {
+    .touch { display: grid; }
+    .touch button { background: none; border: none; cursor: pointer; color: white; }
+    .close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; font: 28px/1 sans-serif; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glass::after, .face::after, .strip, .barrier i::before, .reel, .featured * { animation: none; }
+  }
+</style>

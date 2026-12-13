@@ -1,0 +1,82 @@
+---
+import albums from '../data/photography.json';
+
+const selection = [
+  ['wong1061e', '深圳', '夕阳穿过云层，照亮高楼间的薄雾'],
+  ['mwg01685e', '南开大学', '行人走过路灯下的雪地'],
+  ['wong9439e', '南开大学', '夏日阳光映在爬满绿藤的楼梯上'],
+  ['wong0648e', '深圳', '夜幕下的楼群与水中倒影'],
+  ['wong1608e', '南开大学', '从金黄的树冠间望向蓝天'],
+  ['wong0781e', '深圳', '从拱廊望见塔楼和蓝天'],
+  ['mwg01146e', '天津', '暮色中的水面与远处的灯火'],
+  ['wong1139e', '深圳', '机翼下的云海与深蓝天空'],
+];
+
+const prints = selection.map(([id, place, alt]) => {
+  const album = albums.find(item => item.photos.some(photo => photo.id === id));
+  if (!album) throw new Error(`Unknown archive print: ${id}`);
+  const { date } = album.photos.find(photo => photo.id === id)!;
+  return {
+    src: `/images/photography/${album.slug}/${id}.webp`,
+    title: `${place} · ${album.title}`, date, alt,
+  };
+});
+---
+
+<div class="stack">
+  {prints.map(({src, title, date, alt}, i) => (
+    <div class="print" data-side={i === prints.length - 1 ? -1 : i} hidden={i > 1 && i < prints.length - 1}>
+      <img class="photo" src={src} width="1280" height="1920" alt={alt} loading={i === 0 ? 'eager' : 'lazy'} />
+      <span class="label">
+        <span>{title}</span>
+        <time datetime={date}>{date.replaceAll('-', '.')}</time>
+      </span>
+      <img class="signature" src="/images/vis/signature-zh.png" width="2186" height="1839" alt="" />
+    </div>
+  ))}
+</div>
+
+<style>
+  .stack { position: relative; width: 100%; aspect-ratio: 1; }
+  .print {
+    position: absolute;
+    inset: 5% 15%;
+    box-sizing: border-box;
+    padding: 2.4cqw;
+    color: #252320;
+    background: linear-gradient(120deg, #fffef9, #eeeae1);
+    box-shadow: 0 1px 1px #0008, 0 6px 18px #0005, 0 22px 36px #0003;
+    transform-origin: 50% 62%;
+    transition: transform .48s cubic-bezier(.2,.75,.2,1), filter .4s;
+  }
+  .print[data-side="0"] {
+    z-index: 2;
+    transform: rotate(-2deg);
+  }
+  .print[data-side="-1"] { --direction: -1; }
+  .print[data-side="1"] { --direction: 1; }
+  .print:not([data-side="0"]) {
+    transform: translateX(calc(var(--direction) * 11%)) rotate(calc(var(--direction) * 10deg)) scale(.96);
+    filter: brightness(.84);
+  }
+  /* Slide the outgoing print over its neighbour, then tuck it underneath. */
+  .leaving { animation: restack .48s ease-in-out; }
+  @keyframes restack {
+    0% { z-index: 3; translate: 0; }
+    45% { z-index: 3; translate: calc(var(--direction) * 24%) -4%; }
+    46% { z-index: 1; }
+    100% { z-index: 1; translate: 0; }
+  }
+  .print img { display: block; pointer-events: none; }
+  .photo { width: 100%; height: 73cqw; object-fit: cover; }
+  .label { display: grid; gap: .9cqw; margin: 2.35cqw 0 0 .85cqw; font: 600 max(11px, 3cqw)/1.25 var(--serif); letter-spacing: .08em; }
+  time { font: max(9px, 2.1cqw)/1.2 Consolas, monospace; color: #665f54; letter-spacing: .08em; }
+  .signature {
+    position: absolute;
+    width: 13cqw;
+    height: auto;
+    bottom: 1.55cqw;
+    right: 3.5cqw;
+    mix-blend-mode: multiply;
+  }
+</style>

@@ -1,144 +1,205 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArchiveAmbientLights from '../components/ArchiveAmbientLights.astro';
 import ArchiveIntro from '../components/ArchiveIntro.astro';
+import { issues, works } from '../data/poetry';
 
-const entries = (await getCollection('poetry')).sort((a,b) => b.data.date.getTime() - a.data.date.getTime());
-
-
-// Each PoemLayout in a collected issue has a matching anchor in its full text.
-const issues = entries.map(entry => ({
-  ...entry.data,
-  href: '/poetry/' + entry.slug + '/',
-  poems: Array.from(entry.body.matchAll(/<PoemLayout\b[^>]*?title="([^"]+)"([^>]*)>([\s\S]*?)<\/PoemLayout>/g),
-    ([, title, attrs, body]) => ({
-      form: attrs.match(/\bform="([^"]+)"/)?.[1],
-      title: title.replace(/\u200b/g, '').trim(),
-      verse: body.match(/<Verse\b[^>]*>([\s\S]*?)<\/Verse>/)?.[1].trim() ?? '',
-    })),
-}));
-const tags = [...new Set(issues.flatMap(issue => issue.poems.map(poem => poem.form).filter((form): form is string => !!form)))];
+const kinds = ['旧体诗', '词', '新诗', '散文'];
+const years = [...new Set(works.map(work => work.date.slice(0, 4)))];
+const forms = (kind: string) => [...new Set(works.filter(w => w.kind === kind).map(w => w.form!))]
+  .sort((a, b) => a.localeCompare(b, 'zh-CN'));
 ---
 
-<BaseLayout title="碘伏诗文 Poetry & Prose | 二两碘酊 MichaelWong" description="穑斋主人的碘伏诗文双月刊。按专题阅读，或通过篇名与诗句查找单篇作品。">
-  <ArchiveAmbientLights slot="background" redCorner="bottom-right"/>
+<BaseLayout title="碘伏诗文 Poetry & Prose | 二两碘酊 MichaelWong" description="穑斋主人的旧体诗、词、新诗与散文。可按年份、诗体、词牌或原文检索，也可翻阅《碘伏诗文双月刊》。">
+  <ArchiveAmbientLights slot="background" redCorner="bottom-right" />
   <section class="library">
     <ArchiveIntro title="Poetry & Prose" chineseTitle="碘伏诗文">
       自号穑斋主人｜与“碘伏漫谈”公众号“碘伏诗文”栏目同步
     </ArchiveIntro>
-    <div class="tools" hidden>
-      <label>诗云
-        <input type="search" placeholder="查找篇名或诗句" aria-label="查找篇名或诗句"/>
-      </label>
-      <nav aria-label="按诗体或词牌筛选">
-        {['', ...tags].map(tag => <a href={tag ? '/poetry-prose?tag=' + encodeURIComponent(tag) : '/poetry-prose'} data-tag={tag}>{tag || '全部'}</a>)}
-      </nav>
-    </div>
-    <p class="empty" role="status" hidden>没有找到相关作品。<a href="/poetry-prose">查看全部</a></p>
-    {issues.map(issue => (
-      <article data-tags={JSON.stringify(issue.tags ?? [])}>
-        <header>
-          <time datetime={issue.date.toISOString()}>{issue.date.toISOString().slice(0,10).replaceAll('-', '.')}</time>
-          <h2><a href={issue.href}>{issue.title}</a></h2>
-          <p>{issue.excerpt}</p>
-          <a class="read" href={issue.href}>阅读全文　→</a>
-        </header>
-        <div class="contents">
-          {issue.poems.map(({title, verse, form}, i) => (
-            <a href={issue.href + '#' + encodeURIComponent(title)} data-verse={verse} data-form={form}>
-              <i>{String(i+1).padStart(2,'0')}</i>
-              <span>{title}</span>
-              <small>{verse.split(/[。？！\n]/)[0]}</small>
-              <span aria-hidden="true">↗</span>
-            </a>
-          ))}
+    <div class="shelf">
+      <aside>
+        <div class="controls" hidden>
+          <label class="search">
+            <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.3" /><path d="m13 13 5.5 5.5"/>
+            </svg>
+            <input type="search" placeholder="查找篇名或诗句" aria-label="查找篇名或诗句" />
+          </label>
+          <nav aria-label="按文体筛选">
+            {['', ...kinds].map(kind => (
+              <button data-kind={kind} type="button" aria-pressed={kind === ''}>
+                {kind || '全部'}<small>{kind ? works.filter(w => w.kind === kind).length : works.length}</small>
+              </button>
+            ))}
+          </nav>
+          <div class="choices">
+            <select id="year" aria-label="按年份筛选">
+              <option value="">全部年份</option>
+              {years.map(year => <option value={year}>{year} 年</option>)}
+            </select>
+            <select id="form" aria-label="按诗体或词牌筛选">
+              <option value="">诗体与词牌</option>
+              {['旧体诗', '词'].map(kind => <optgroup label={kind}>
+                {forms(kind).map(form => <option value={form}>{form}</option>)}
+              </optgroup>)}
+            </select>
+          </div>
         </div>
-      </article>
-    ))}
+        {issues.map(issue => <a class="issue" href={issue.href}>{issue.title}　↗</a>)}
+      </aside>
+      <div class="catalog">
+        <div class="summary" hidden>
+          <output aria-live="polite"></output><button type="button" class="clear">清除筛选 ×</button>
+        </div>
+        {years.map(year => (
+          <section class="year">
+            <h2>{year}</h2>
+            {works.filter(work => work.date.startsWith(year)).map(work => (
+              <a class="work" href={work.href} id={'entry-' + work.slug}
+                data-kind={work.kind} data-form={work.form} data-text={work.text} data-issue={work.issue?.title}>
+                <time datetime={work.date} title={work.dateline ? '原文日期' : '笔记记录日期'}>{work.date.slice(5).replace('-', '.')}</time>
+                <div class="lines">
+                  {work.title && <strong>{work.title}</strong>}
+                  <span class:list={{excerpt:true, opening:!work.title}}>
+                    {!work.title && <small>首句</small>}{work.firstLine}
+                  </span>
+                </div>
+                <span class="kind">{work.form ?? work.kind}</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </section>
+        ))}
+      </div>
+    </div>
   </section>
 </BaseLayout>
 
 <script>
-  const tools = document.querySelector<HTMLElement>('.tools')!;
-  tools.hidden = false;
-  const search = tools.querySelector('input')!;
-  const articles = document.querySelectorAll<HTMLElement>('article[data-tags]');
-  const filters = tools.querySelectorAll<HTMLAnchorElement>('[data-tag]');
-  const empty = document.querySelector<HTMLElement>('.empty')!;
-  const clean = (text:string) => text.replace(/[\s，。？！、；·]/g, '').toLowerCase();
+  const controls = document.querySelector<HTMLElement>('.controls')!;
+  const input = controls.querySelector('input')!;
+  const year = controls.querySelector<HTMLSelectElement>('#year')!;
+  const form = controls.querySelector<HTMLSelectElement>('#form')!;
+  const kinds = [...controls.querySelectorAll<HTMLButtonElement>('[data-kind]')];
+  const sections = document.querySelectorAll<HTMLElement>('.year');
+  const summary = document.querySelector<HTMLElement>('.summary')!;
+  const catalog = document.querySelector<HTMLElement>('.catalog')!;
+  const clean = (s: string) => s.replace(/[\s，。？！、；·•,.?!]/g, '').toLowerCase();
+  let tag = '';
 
-  function update() {
-    const tag = new URLSearchParams(location.search).get('tag') || '';
-    filters.forEach(a => a.dataset.tag === tag ? a.setAttribute('aria-current','true') : a.removeAttribute('aria-current'));
-    const q = clean(search.value);
-    const filterPoems = !!tag && Array.from(filters).some(link => link.dataset.tag === tag);
-    let results = 0;
-    for (const article of articles) {
-      const inTag = !tag || filterPoems || JSON.parse(article.dataset.tags!).includes(tag);
-      const matchIssue = clean(article.querySelector('h2')!.textContent!).includes(q);
-      let matched = matchIssue && !filterPoems;
-      article.querySelectorAll<HTMLAnchorElement>('[data-verse]').forEach(poem => {
-        const matchText = matchIssue || clean(poem.querySelector('span')!.textContent! + poem.dataset.verse).includes(q);
-        poem.hidden = !matchText || (filterPoems && tag !== poem.dataset.form);
-        if (!poem.hidden) matched = true;
-      });
-      article.hidden = !inTag || !matched;
-      if (!article.hidden) results++;
+  function filter() {
+    const q = clean(input.value);
+    const group = form.selectedOptions[0]?.closest('optgroup')?.label ?? tag;
+    kinds.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.kind === group)));
+    let total = 0;
+    for (const section of sections) {
+      const sameYear = !year.value || section.querySelector('h2')!.textContent === year.value;
+      let matches = 0;
+      for (const row of section.querySelectorAll<HTMLAnchorElement>('.work')) {
+        const { kind, form, issue, text } = row.dataset;
+        const included = !tag || kind === tag || form === tag || (tag === '双月刊' && !!issue);
+        row.hidden = !(sameYear && included && (!q || clean([row.querySelector('strong')?.textContent, text, issue, form].join(' ')).includes(q)));
+        if (!row.hidden) matches++;
+      }
+      section.hidden = matches === 0;
+      total += matches;
     }
-    empty.hidden = results !== 0;
+    summary.hidden = !input.value && !year.value && !tag;
+    summary.querySelector('output')!.textContent = total ? (tag ? tag + '　' : '') + total + ' 篇' : '没有找到相关作品';
   }
-  filters.forEach(link => link.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    history.pushState(null, '', link.href);
-    update();
+
+  function apply() {
+    const url = new URL(location.href);
+    url.search = '';
+    url.hash = '';
+    if (tag) url.searchParams.set('tag', tag);
+    if (year.value) url.searchParams.set('year', year.value);
+    if (input.value) url.searchParams.set('q', input.value);
+    if (location.protocol !== 'file:') history.replaceState(null, '', url);
+    filter();
+    if (catalog.getBoundingClientRect().top < 0) catalog.scrollIntoView({ block: 'start' });
+  }
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    tag = params.get('tag') ?? '';
+    input.value = params.get('q') ?? '';
+    year.value = params.get('year') ?? '';
+    if (!year.value) year.value = '';
+    form.value = tag;
+    if (!form.value) form.value = '';
+    filter();
+  }
+  kinds.forEach(button => button.addEventListener('click', () => {
+    tag = button.dataset.kind!;
+    form.value = '';
+    apply();
   }));
-  search.addEventListener('input', update);
-  window.addEventListener('popstate', update);
-  window.addEventListener('pageshow', update);
-  update();
+  form.addEventListener('change', () => { tag = form.value; apply(); });
+  year.addEventListener('change', apply);
+  input.addEventListener('input', apply);
+  summary.querySelector('button')!.addEventListener('click', () => {
+    tag = year.value = form.value = input.value = '';
+    apply();
+    input.focus();
+  });
+  controls.hidden = false;
+  restore();
+  window.addEventListener('popstate', restore);
+  window.addEventListener('pageshow', filter);
 </script>
 
 <style>
-  .library { width: min(88vw, 1180px); margin: 4vh auto 10vh; }
+  .library { width: min(88vw, 1180px); margin: 4vh auto 12vh; }
   a { color: inherit; text-decoration: none; }
-  .tools:not([hidden]), label, nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-  .tools { justify-content: space-between; margin-bottom: 2rem; }
-  label { font: 500 1.1rem var(--serif); letter-spacing: .18em; }
-  input { color: white; font: inherit; font-size: 1rem; background: none; border: 0; border-bottom: 1px solid #fff5; padding: .8rem .25rem; }
-  input::placeholder { color: #fffa; }
-  nav { gap: .5rem 1.3rem; }
-  nav a, header p, small, time { font-size: .88rem; color: #fffb; letter-spacing: .065em; }
-  nav a { padding: .5rem 0; border-bottom: 2px solid transparent; }
-  nav a[aria-current], nav a:hover { color: white; border-color: #ee3537; }
-  article:not([hidden]) {
-    display: grid;
-    grid-template-columns: 1fr 1.8fr;
-    gap: 5vw;
-    padding: 1rem 0 2rem;
+  .shelf { display: grid; grid-template-columns: minmax(245px, 1fr) minmax(0, 2.7fr); gap: 7vw; align-items: start; }
+  .catalog { scroll-margin-top: 6vh; }
+  aside { position: sticky; top: 6vh; }
+  .search, button, .choices, .summary:not([hidden]) { display: flex; align-items: center; justify-content: space-between; }
+  .search { gap: .8rem; padding: .8rem 0; border-bottom: 1px solid #fff5; }
+  input, button, select { border: none; padding: 0; background: none; color: inherit; font: inherit; }
+  input { width: 100%; min-width: 0; }
+  input::placeholder { color: #fffb; }
+  nav { margin: 1.35rem 0; }
+  button, select { cursor: pointer; }
+  nav button { width: 100%; font: 500 1.08rem var(--serif); padding: .58rem 0; color: #fffb; letter-spacing: .14em; }
+  nav button[aria-pressed=true], button:hover, a:hover { color: white; }
+  button[aria-pressed=true] small, a:hover .arrow { color: #ff7276; }
+  small, .kind, .choices, .issue, .summary { font: .83rem/1.7 "Noto Sans SC", sans-serif; letter-spacing: .065em; color: #fffb; }
+  .choices { border-block: 1px solid #fff3; gap: .5rem; }
+  select { padding: .85rem 0; min-width: 0; }
+  option, optgroup { background: #16171b; color: white; }
+  .issue { display: block; padding: 1.2rem 0; }
+  .issue:hover { text-decoration: underline; text-underline-offset: .35rem; }
+  .summary { margin-bottom: 1rem; }
+  .clear { padding: .5rem 0; }
+  h2 { font: italic 400 2.25rem/1.2 var(--serif); margin: 0 0 .8rem; }
+  .year + .year { margin-top: 2.6rem; }
+  .year[hidden] + .year { margin-top: 0; }
+  .work:not([hidden]) { display: grid; grid-template-columns: 4em minmax(0,1fr) auto auto; align-items: center; gap: 1.5rem; border-top: 1px solid #fff3; padding: 1.3rem 0; scroll-margin-top: 12vh; }
+  time { font: 1rem var(--serif); color: #fffb; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+  .lines { min-width: 0; }
+  strong, .opening { font: 500 1.27rem/1.6 var(--serif); letter-spacing: .055em; }
+  .excerpt { display: block; overflow: hidden; white-space: pre; text-overflow: ellipsis; }
+  .excerpt:not(.opening) { color: #fffb; font: .93rem/1.7 var(--serif); margin-top: .28rem; letter-spacing: .05em; }
+  .opening { margin: .84rem 0; }
+  .opening small { margin-right: .75rem; }
+  .arrow { color: #fff9; transition: transform .24s; }
+  .work:hover .arrow { transform: translate(3px,-3px); }
+  @media (max-width: 840px), (max-height: 550px) {
+    .shelf { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    aside { position: static; }
+    nav { display: flex; justify-content: space-between; margin: .45rem 0; }
+    nav button { width: auto; letter-spacing: .04em; font-size: .99rem; padding: .7rem 0; }
+    nav small { display: none; }
+    nav button[aria-pressed=true] { color: #ff8184; }
+    .issue { padding: .9rem 0; }
+    .work:not([hidden]) { grid-template-columns: 3.2rem minmax(0,1fr) auto auto; gap: .75rem; }
+    strong, .opening { font-size: 1.08rem; }
+    time, .kind { font-size: .8rem; }
   }
-  h2 { font: 500 clamp(1.5rem, 2.2vw, 2rem)/1.5 var(--serif); margin: 1rem 0; text-wrap: balance; }
-  .read, .empty a { display: inline-block; margin-top: 1.4rem; font-size: .9rem; border-bottom: 1px solid #fffb; padding-bottom: .5rem; }
-  .contents a:not([hidden]) {
-    display: grid;
-    grid-template-columns: 2rem 1fr 1.15fr auto;
-    align-items: baseline;
-    gap: .65rem;
-    border-top: 1px solid #fff3;
-    padding: 1.1rem 0;
-    font: 500 1.12rem var(--serif);
-  }
-  i, .contents span:last-child { font-size: .95rem; color: #fffa; }
-  small { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
-  .contents a:hover :is(i, span:last-child) { color: #ff676b; }
-  @media (max-width: 960px) {
-    article:not([hidden]) { grid-template-columns: 1fr; gap: 2rem; }
-    .read { margin-top: .25rem; }
-  }
-  @media (max-width: 620px) {
-    .contents a:not([hidden]) { grid-template-columns: 2rem 1fr auto; }
-    .contents span:last-child { grid-area: 1/3; }
-    small { grid-column: 2; }
+  @media (max-width: 540px) {
+    .work:not([hidden]) { grid-template-columns: 2.85rem minmax(0,1fr) auto; }
+    .arrow { display: none; }
+    .kind { font-size: .74rem; }
   }
 </style>
