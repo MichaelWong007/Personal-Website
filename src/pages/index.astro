@@ -12,16 +12,16 @@ const selection = [
   { id: 'mwg01694e', alt: '路灯光束下飘落的雪花', focus: 79 },
   { id: 'mwg01710e', alt: '蓝天下积雪覆盖的院落', focus: 56 },
   { id: 'mwg01304e', alt: '从教学楼天井仰望蓝天', focus: 18 },
-  { id: 'wong9442e', alt: '蓝天下的南开大学校园建筑与台阶', focus: 44 },
+  { id: 'mwg01757', alt: '冬日斜阳映在南开大学的走廊里', focus: 60 },
   { id: 'wong9469e', alt: '夏日树影落进暖橙色的院落', focus: 62 },
   { id: 'wong1600e', alt: '仰望金黄色的秋日树冠', focus: 61 },
   { id: 'wong9397e', alt: '穿过树荫的阳光与自行车', focus: 55 },
-  { id: 'mwg01106e', alt: '暮色中的摩天轮与芦苇', focus: 52 },
+  { id: 'mwg01652e', alt: '校园路灯下的雪地与自行车', focus: 59 },
   { id: 'mwg01576e', alt: '从车窗望向灯火通明的唐山站', focus: 50 },
   { id: 'mwg01613e', alt: '车窗边的旅客剪影', focus: 68 },
   { id: 'mwg01076e', alt: '暮色中的亭阁和摩天轮', focus: 88 },
   { id: 'wong1159e', alt: '从空中俯瞰城市和水面', focus: 25 },
-  { id: 'wong0451e', alt: '阳光下的南方科技大学校园', focus: 78 },
+  { id: 'wong0543e', alt: '南方科技大学草坪上的校名与教学楼', focus: 50 },
   { id: 'wong0973e', alt: '草地上放风筝的人与远处的高楼', focus: 76 },
   { id: 'wong1015e', alt: '日光从云层间洒向海湾', focus: 69 },
   { id: 'wong0635e', alt: '夜色中的楼群与水面倒影', focus: 91 },
@@ -34,6 +34,7 @@ const covers = selection.map(({ id, alt, focus }) => {
   const place = album.section === 'campus' ? '南开大学' : album.slug === 'shots/tangshan' ? '唐山' : album.section === 'shots' ? '天津'
     : album.plate === 8 ? '远行' : '深圳';
   return {
+    id,
     src: `/images/photography/${album.slug}/${id}.webp`,
     href: `/archive/photos/${album.slug}#${id}`,
     title: place === album.title ? `随拍 · ${place}` : `${place} · ${album.title}`,
@@ -45,7 +46,8 @@ const covers = selection.map(({ id, alt, focus }) => {
 <BaseLayout title="二两碘酊 MichaelWong" ogImage={new URL(covers[0].src, Astro.site).href}>
   <div slot="background" class="landscape">
     {covers.map((cover, index) => (
-      <img src={index === 0 ? cover.src : undefined} data-src={cover.src} style={`--focus: ${cover.focus}%`}
+      <img class:list={{ 'campus-lawn': cover.id === 'wong0543e' }}
+        src={index === 0 ? cover.src : undefined} data-src={cover.src} style={`--focus: ${cover.focus}%`}
         fetchpriority={index === 0 ? 'high' : 'auto'} alt={cover.alt}
         aria-hidden={index !== 0 ? 'true' : 'false'} />
     ))}
@@ -83,13 +85,22 @@ const covers = selection.map(({ id, alt, focus }) => {
         <div class="count">
           <span>01</span><div class="track"><div></div></div>{String(covers.length).padStart(2,'0')}
         </div>
-        {[-1, 1].map(step => (
-          <button aria-label={step === 1 ? '下一张封面' : '上一张封面'} data-step={step}>
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M2 12h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.4"/>
-            </svg>
-          </button>
-        ))}
+        <button type="button" aria-label="上一张封面" data-step="-1">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 12H3m8-8-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+        </button>
+        <button type="button" class="playback" aria-label="暂停轮播">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/>
+            <path class="play" d="M6 3l15 9-15 9z"/>
+          </svg>
+        </button>
+        <button type="button" aria-label="下一张封面" data-step="1">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12h19m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+        </button>
       </div>
     </footer>
   </section>
@@ -101,11 +112,42 @@ const covers = selection.map(({ id, alt, focus }) => {
   const controls = document.querySelector<HTMLElement>('.controls')!;
   const count = controls.querySelector('span')!;
   const track = controls.querySelector<HTMLElement>('.track div')!;
+  const playback = controls.querySelector<HTMLButtonElement>('.playback')!;
+  const caption = document.querySelector<HTMLElement>('.caption')!;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !reducedMotion.matches;
+  let timer: number | undefined;
   let selected = 0;
   controls.hidden = false;
   track.style.width = 100 / pictures.length + '%';
 
+  function schedule() {
+    window.clearTimeout(timer);
+    if (playing && !document.hidden && !caption.matches(':focus-within, :hover')) {
+      timer = window.setTimeout(() => move(1), 6000);
+    }
+  }
+
+  function setPlaying(value: boolean) {
+    playing = value;
+    playback.classList.toggle('paused', !playing);
+    playback.title = playing ? '暂停轮播' : '开始轮播';
+    playback.setAttribute('aria-label', playback.title);
+    caption.setAttribute('aria-live', playing ? 'off' : 'polite');
+    schedule();
+  }
+
+  setPlaying(playing);
+  playback.addEventListener('click', () => setPlaying(!playing));
+  reducedMotion.addEventListener('change', e => { if (e.matches) setPlaying(false); });
+  document.addEventListener('visibilitychange', schedule);
+  caption.addEventListener('mouseenter', schedule);
+  caption.addEventListener('mouseleave', schedule);
+  caption.addEventListener('focusin', schedule);
+  caption.addEventListener('focusout', () => requestAnimationFrame(schedule));
+
   async function move(step: number) {
+    window.clearTimeout(timer);
     selected = (selected + step + pictures.length) % pictures.length;
     const next = pictures[selected];
     if (!next.src) next.src = next.dataset.src!;
@@ -114,6 +156,7 @@ const covers = selection.map(({ id, alt, focus }) => {
     } catch {
       if (next === pictures[selected]) {
         selected = pictures.findIndex(image => image.getAttribute('aria-hidden') === 'false');
+        schedule();
       }
       next.removeAttribute('src');
       return;
@@ -125,6 +168,7 @@ const covers = selection.map(({ id, alt, focus }) => {
     });
     count.textContent = String(selected + 1).padStart(2, '0');
     track.style.transform = `translateX(${selected * 100}%)`;
+    schedule();
   }
 
   function openLinkedCover() {
@@ -134,7 +178,7 @@ const covers = selection.map(({ id, alt, focus }) => {
   openLinkedCover();
   window.addEventListener('hashchange', openLinkedCover);
 
-  controls.querySelectorAll('button').forEach(button =>
+  controls.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button =>
     button.addEventListener('click', () => move(Number(button.dataset.step))));
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -163,10 +207,7 @@ const covers = selection.map(({ id, alt, focus }) => {
   .landscape img[aria-hidden=true] { opacity: 0; }
   .landscape::after {
     content: "";
-    background:
-      radial-gradient(ellipse 60% 70% at 0% 100%, color-mix(in srgb, var(--ambient-red) 57%, transparent), transparent 90%),
-      radial-gradient(ellipse 65% 60% at 100% 0%, color-mix(in srgb, var(--ambient-blue) 76%, transparent), transparent 93%),
-      var(--shade);
+    background: var(--shade);
   }
   .landscape {
     --shade: linear-gradient(90deg, #02091291, #03122278 45%, transparent 80%),
@@ -235,7 +276,7 @@ const covers = selection.map(({ id, alt, focus }) => {
     transition: color .25s, background .25s;
   }
   button:hover { color: #101924; background: white; }
-  button:first-of-type svg { transform: rotate(180deg); }
+  .playback:not(.paused) .play, .playback.paused .pause { display: none; }
   @media (max-width: 860px) {
     .intro { margin-left: 0; }
     h1 { font-size: 13vw; }
@@ -246,6 +287,16 @@ const covers = selection.map(({ id, alt, focus }) => {
   }
   @media (orientation: portrait) {
     .landscape img { object-position: var(--focus) center; }
+  }
+  @media (max-aspect-ratio: 4/5) {
+    .landscape .campus-lawn {
+      width: 202%;
+      height: auto;
+      left: -62%;
+      top: 70%;
+      transform: translateY(-60%);
+      mask-image: linear-gradient(transparent, black 35%, black 80%, transparent);
+    }
   }
   @media (max-width: 620px) {
     .cover { padding-block: 135px 170px; }
