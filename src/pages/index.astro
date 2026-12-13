@@ -4,20 +4,47 @@ import albums from '../data/photography.json';
 
 export const prerender = true;
 
-const covers = [
-  ['wong1066e', '深圳', '落日穿透云层，暮色中的深圳天际线'],
-  ['mwg09843e', '南开大学', '秋夜路灯下的行人与骑车人'],
-  ['mwg01076e', '天津', '暮色中的亭阁和摩天轮'],
-  ['wong9469e', '南开大学', '夏日树影落进暖橙色的院落'],
-  ['wong0635e', '深圳', '夜色中的楼群与水面倒影'],
-].map(([id, place, alt]) => {
-  const album = albums.find(item => item.photos.some(photo => photo.id === id))!;
+// Ordered like the cover selection folder. Focus is the horizontal crop on portrait screens.
+const selection: { id: string; alt: string; focus: number; date?: string }[] = [
+  { id: 'wong1066e', alt: '落日穿透云层，暮色中的深圳天际线', focus: 74 },
+  { id: 'mwg09843e', alt: '秋夜路灯下的行人与骑车人', focus: 74 },
+  { id: 'mwg01076e', alt: '暮色中的亭阁和摩天轮', focus: 88 },
+  { id: 'wong9469e', alt: '夏日树影落进暖橙色的院落', focus: 62 },
+  { id: 'wong0635e', alt: '夜色中的楼群与水面倒影', focus: 76 },
+  { id: 'mwg00957e', alt: '红砖楼旁蓝天中的一弯白月', focus: 37 },
+  { id: 'mwg01106e', alt: '暮色中的摩天轮与芦苇', focus: 52 },
+  { id: 'mwg01168e_1', alt: '夜幕下的天塔与湖中倒影', focus: 61 },
+  { id: 'mwg01304e', alt: '从教学楼天井仰望蓝天', focus: 18 },
+  { id: 'mwg01511e', alt: '路灯照亮夜色中的枝叶', focus: 91, date: '2026-12-02' },
+  { id: 'mwg01576e', alt: '从车窗望向灯火通明的唐山站', focus: 50, date: '2026-12-04' },
+  { id: 'mwg01613e', alt: '车窗边的旅客剪影', focus: 81, date: '2026-12-06' },
+  { id: 'mwg01694e', alt: '路灯光束下飘落的雪花', focus: 79, date: '2026-12-06' },
+  { id: 'mwg01710e', alt: '蓝天下积雪覆盖的院落', focus: 56, date: '2026-12-07' },
+  { id: 'wong0451e', alt: '阳光下的南方科技大学校园', focus: 44 },
+  { id: 'wong0611e', alt: '从楼群之间仰望深圳夜空', focus: 91 },
+  { id: 'wong0973e', alt: '草地上放风筝的人与远处的高楼', focus: 76 },
+  { id: 'wong1015e', alt: '日光从云层间洒向海湾', focus: 69 },
+  { id: 'wong1159e', alt: '从空中俯瞰城市和水面', focus: 25 },
+  { id: 'wong1600e', alt: '仰望金黄色的秋日树冠', focus: 61 },
+  { id: 'wong9397e', alt: '穿过树荫的阳光与自行车', focus: 55 },
+  { id: 'wong9442e', alt: '蓝天下的南开大学校园建筑与台阶', focus: 44 },
+];
+
+const covers = selection.map(({ id, alt, focus, date }) => {
+  const album = albums.find(item => item.photos.some(photo => photo.id === id));
+  if (!album) {
+    if (!date) throw new Error(`Missing cover data for ${id}`);
+    const src = `/images/covers/${id}.webp`;
+    return { src, href: src, title: id.toUpperCase(), date, alt, focus };
+  }
   const photo = album.photos.find(item => item.id === id)!;
+  const place = album.section === 'campus' ? '南开大学' : album.section === 'shots' ? '天津'
+    : album.plate === 8 ? '远行' : '深圳';
   return {
     src: `/images/photography/${album.slug}/${id}.webp`,
     href: `/archive/photos/${album.slug}#${id}`,
     title: `${place} · ${album.title}`,
-    date: photo.date, alt,
+    date: photo.date, alt, focus,
   };
 });
 ---
@@ -25,7 +52,7 @@ const covers = [
 <BaseLayout title="二两碘酊 MichaelWong" ogImage={new URL(covers[0].src, Astro.site).href}>
   <div slot="background" class="landscape">
     {covers.map((cover, index) => (
-      <img src={index === 0 ? cover.src : undefined} data-src={cover.src}
+      <img src={index === 0 ? cover.src : undefined} data-src={cover.src} style={`--focus: ${cover.focus}%`}
         fetchpriority={index === 0 ? 'high' : 'auto'} alt={cover.alt}
         aria-hidden={index !== 0 ? 'true' : 'false'} />
     ))}
@@ -106,6 +133,9 @@ const covers = [
     count.textContent = String(selected + 1).padStart(2, '0');
     track.style.transform = `translateX(${selected * 100}%)`;
   }
+
+  const startIndex = Number(location.hash.match(/^#cover-(\d+)$/)?.[1]) - 1;
+  if (startIndex > 0 && startIndex < pictures.length) move(startIndex);
 
   controls.querySelectorAll('button').forEach(button =>
     button.addEventListener('click', () => move(Number(button.dataset.step))));
@@ -211,9 +241,11 @@ const covers = [
     time { display: none; }
     .count { gap: 10px; margin-right: 4px; }
   }
+  @media (orientation: portrait) {
+    .landscape img { object-position: var(--focus) center; }
+  }
   @media (max-width: 620px) {
     .cover { padding-block: 135px 170px; }
-    .landscape img { object-position: 74% center; }
     .landscape::after { background: linear-gradient(#0308138c, #02091768 30%, #030a1780 58%, #010711e0); }
     .intro { margin-bottom: 0; }
     .bio { font-size: .88rem; max-width: 18em; line-height: 2.1; }
