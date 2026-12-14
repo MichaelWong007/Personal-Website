@@ -6,9 +6,11 @@ export const prerender = false;
 
 const error = (status: number) => Response.json({ success: false }, { status });
 const recent = new Map<string, number>();
+const siteOrigins = new Set(['https://www.michaelwong.space', 'https://michaelwong.space']);
 
 export const POST: APIRoute = async ({ request, url, clientAddress }) => {
-  if (request.headers.get('origin') !== url.origin) return error(403);
+  const origin = request.headers.get('origin');
+  if (!origin || (origin !== url.origin && !siteOrigins.has(origin))) return error(403);
   if (request.headers.get('content-type')?.split(';')[0] !== 'application/json') return error(415);
   if (Number(request.headers.get('content-length')) > 1024) return error(413);
   const body = await request.json().catch(() => null);
