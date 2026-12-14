@@ -27,8 +27,15 @@ function read() {
 }
 
 const saved = read();
-const brackets = ids.map((group, i) => restore(saved.brackets?.[i], group));
-let active = Number.isInteger(saved.active) && tabs[saved.active] ? saved.active : 0;
+// The old three-track draw stored 长调 in slot 2. Restore checks each roster
+// before reusing votes, so the former combined draw cannot enter either new track.
+const threeTracks = saved.brackets?.length === 3;
+const priorDraws = threeTracks
+  ? [saved.brackets[0], saved.brackets[1], undefined, saved.brackets[2]]
+  : saved.brackets;
+const brackets = ids.map((group, i) => restore(priorDraws?.[i], group));
+const previous = threeTracks && saved.active === 2 ? 3 : saved.active;
+let active = Number.isInteger(previous) && tabs[previous] ? previous : 0;
 let sent = saved.sent;
 let pending = false;
 const winners = () => brackets.map(b => stage(b).winner);

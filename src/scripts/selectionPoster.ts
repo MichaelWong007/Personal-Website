@@ -3,7 +3,9 @@ type Entry = { label: string; title: string; date: string; line: string };
 export function selectionPoster(entries: Entry[], name: string) {
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
-  canvas.height = 1620;
+  const rowHeight = 330;
+  const footer = 342 + entries.length * rowHeight;
+  canvas.height = footer + 288;
   const ctx = canvas.getContext('2d')!;
   const serif = getComputedStyle(document.body).getPropertyValue('--serif');
   const white = '#faf7f3';
@@ -40,7 +42,7 @@ export function selectionPoster(entries: Entry[], name: string) {
   text('2026', right, 161, 76, coral, true, 190);
   text('我的年度碘伏诗文', left, 263, 56);
   entries.forEach(({ label, title, date, line }, i) => {
-    const top = 342 + i * 330;
+    const top = 342 + i * rowHeight;
     rule(top);
     ctx.fillStyle = coral;
     ctx.fillRect(left, top, 64, 4);
@@ -62,9 +64,9 @@ export function selectionPoster(entries: Entry[], name: string) {
     text(line, left, top + 277, 38, muted);
   });
 
-  rule(1332);
-  text('评选人　' + (name || '匿名'), left, 1431, 39);
-  text('二两碘酊　/　碘伏诗文', left, 1541, 30, muted);
-  text('michaelwong.space/poetry/2026', right, 1541, 30, muted, true, 500);
+  rule(footer);
+  text('评选人　' + (name || '匿名'), left, footer + 99, 39);
+  text('二两碘酊　/　碘伏诗文', left, footer + 209, 30, muted);
+  text('michaelwong.space/poetry/2026', right, footer + 209, 30, muted, true, 500);
   return canvas.toDataURL('image/png');
 }
