@@ -9,12 +9,12 @@ const title = '评选你的 2026 年度碘伏诗文';
 const poems = works.filter(work => groups.some(group => group.some(w => w.slug === work.slug)));
 ---
 
-<BaseLayout title={title + ' | 二两碘酊 MichaelWong'} description="从穑斋主人 2026 年的诗词里，两两择一，选出你最喜欢的旧诗、小令与长调。">
+<BaseLayout title={title + ' | 二两碘酊 MichaelWong'} description="从穑斋主人 2026 年的诗词里，两两择一，在旧诗、小令与中调、长调三组中各选一篇，导出你的年度诗词榜单。">
   <ArchiveAmbientLights slot="background" redCorner="bottom-right" />
   <section class="selection">
     <a class="back" href="/poetry-prose/">←　碘伏诗文</a>
     <ArchiveIntro title="Readers’ Choice" chineseTitle={title}>
-      每场读两篇，选出更喜欢的一篇晋级。旧诗、小令、长调各取其一。
+      每场读两篇，选出更喜欢的一篇晋级。三组各选一篇，最后可保存你的年度榜单。
     </ArchiveIntro>
     <noscript>请启用 JavaScript 后参与评选。</noscript>
     <div id="ballot" hidden>
@@ -50,16 +50,27 @@ const poems = works.filter(work => groups.some(group => group.some(w => w.slug =
         <form>
           <label for="name">署名</label>
           <input id="name" placeholder="姓名或昵称（选填）" maxlength="24" autocomplete="nickname" />
-          <p>提交后，作者会通过邮件收到你的署名和三篇入选作品。留空即匿名，结果不在网站公开。</p>
-          <button type="submit" class="primary">提交给作者 →</button>
+          <p>图片在本机生成，可单独保存。提交给作者后，署名和三篇入选作品将通过邮件送达，留空即匿名。</p>
+          <div class="actions">
+            <button type="button" class="primary" id="export">导出图片 ↓</button>
+            <button type="submit" class="primary">提交给作者 →</button>
+          </div>
           <output role="status"></output>
         </form>
+        <dialog aria-label="我的年度碘伏诗文图片">
+          <div class="actions">
+            <a download="我的2026年度碘伏诗文.png">下载 PNG ↓</a>
+            <button type="button">关闭 ×</button>
+          </div>
+          <img alt="我的 2026 年度碘伏诗文榜单" width="1080" height="1620" />
+          <small>手机上也可以长按图片保存</small>
+        </dialog>
       </section>
       <footer>
         <span id="storage">评选进度保存在当前浏览器。</span>
         <details>
           <summary>分组与赛制</summary>
-          <p>《临江仙》全部归入小令。其余词按正文计字，58 字及以下归小令，59 字及以上归长调（含中调）。</p>
+          <p>词按正文计字，90 字及以下归入「小令与中调」，91 字及以上归入「长调」。《临江仙》全部归入「小令与中调」。</p>
           <p>每组独立抽签，单场淘汰，首轮轮空者直接晋级。可随时切换赛道，三组完成后可署名提交。重新抽签只重置当前赛道。</p>
         </details>
       </footer>
@@ -135,6 +146,14 @@ const poems = works.filter(work => groups.some(group => group.some(w => w.slug =
   .result small { color: #ff999b; flex-shrink: 0; }
   strong { margin-right: auto; font: 500 1.22rem/1.65 var(--serif); letter-spacing: .05em; }
   form { margin: 1.6rem 0 3rem; }
+  .actions { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  form .actions { justify-content: flex-start; }
+  form button[type=submit] { border-color: #fff6; }
+  dialog { width: min(88vw, 52vh, 520px); border: 1px solid #fff4; padding: 0 .8rem; background: #0c0d13; color: white; }
+  dialog::backdrop { background: #000c; }
+  dialog img { display: block; width: 100%; height: auto; }
+  dialog a { padding: .7rem 0; color: #ff999b; }
+  dialog small { display: block; padding: .5rem 0; text-align: center; }
   input { width: min(65%, 18rem); margin-left: 1rem; padding: .65rem 0; border-bottom: 1px solid #fff6; }
   input::placeholder { color: #fffa; }
   output { display: block; margin-top: .8rem; }
@@ -145,6 +164,8 @@ const poems = works.filter(work => groups.some(group => group.some(w => w.slug =
     .selection :global(h1) { font-size: clamp(1rem, 4.7vw, 1.3rem); letter-spacing: .08em; }
     .selection :global(header p) { letter-spacing: .04em; margin-top: .6rem; }
     nav button { padding: .7rem 0; font-size: 1.08rem; }
+    nav button:nth-child(2) { flex: 1.5; }
+    form .primary { flex: 1; padding-inline: .55rem; font-size: 1rem; letter-spacing: .02em; }
     nav small { display: block; margin: .18rem 0 0; font-size: .78rem; }
     .status { margin-top: 1.2rem; }
     h2 { font-size: 1.1rem; }
@@ -157,6 +178,8 @@ const poems = works.filter(work => groups.some(group => group.some(w => w.slug =
     #vote button { display: block; padding: .5rem .7rem; font-size: 1.02rem; }
     #vote span { display: block; font-size: .8rem; }
     strong { font-size: 1.05rem; }
-    .result { gap: .85rem; }
+    .result { display: grid; grid-template-columns: 1fr auto; gap: .3rem .85rem; padding: 1rem 0; }
+    .result span { grid-column: 2; grid-row: 1 / 3; }
+    .result strong { text-wrap: pretty; }
   }
 </style>

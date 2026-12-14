@@ -1,4 +1,5 @@
 import { draw, restore, stage } from './bracket';
+import { selectionPoster } from './selectionPoster';
 
 const root = document.querySelector<HTMLElement>('#ballot')!;
 const get = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
@@ -15,7 +16,7 @@ const choices = [...vote.querySelectorAll('button')];
 const results = get('#results');
 const form = get<HTMLFormElement>('form');
 const name = get<HTMLInputElement>('#name');
-const send = get<HTMLButtonElement>('form button');
+const send = get<HTMLButtonElement>('form button[type=submit]');
 const message = get('output');
 const key = 'poetry-selection-2026';
 const warning = () => get('#storage').textContent = '浏览器无法保存进度，请在本页完成评选。';
@@ -46,9 +47,8 @@ function poem(id: string) {
 function receipt(error = '') {
   const submitted = sent === winners().join(',');
   send.disabled = pending || submitted;
-  name.disabled = pending || submitted;
-  name.hidden = submitted && !name.value;
-  get('label').hidden = name.hidden;
+  name.disabled = pending;
+  get('label').textContent = submitted ? '图片署名' : '署名';
   send.textContent = pending ? '正在提交…' : submitted ? '已提交 ✓' : '提交给作者 →';
   message.textContent = submitted ? '谢谢你的选择。' : error;
 }
@@ -125,6 +125,34 @@ get('#reset').onclick = () => {
   if (brackets[active].votes.length && !confirm('清除「' + labels[active] + '」的进度并重新抽签？')) return;
   brackets[active] = draw(ids[active]);
   render();
+};
+
+const preview = get<HTMLDialogElement>('dialog');
+const poster = preview.querySelector('img')!;
+const download = preview.querySelector('a')!;
+get('#export').onclick = () => {
+  if (!complete()) return;
+  const entries = winners().map((id, i) => {
+    const work = poem(id!);
+    const verse = work.querySelector(':scope > p')!.textContent!.trim();
+    return {
+      label: labels[i],
+      title: work.querySelector('h3')!.textContent!,
+      date: work.querySelector('time')!.textContent!,
+      line: verse.match(/^[^。！？\n]+[。！？]?/)?.[0] ?? verse.split('\n')[0],
+    };
+  });
+  try {
+    download.href = poster.src = selectionPoster(entries, name.value.trim());
+    preview.showModal();
+  } catch {
+    message.textContent = '图片生成失败，请换用系统浏览器重试。';
+  }
+};
+preview.querySelector('button')!.onclick = () => preview.close();
+preview.onclose = () => {
+  poster.removeAttribute('src');
+  download.removeAttribute('href');
 };
 
 form.onsubmit = async event => {
