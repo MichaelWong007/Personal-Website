@@ -16,6 +16,11 @@ const forms = (kind: string) => [...new Set(works.filter(w => w.kind === kind).m
     <ArchiveIntro title="Poetry & Prose" chineseTitle="碘伏诗文">
       自号穑斋主人｜与“碘伏漫谈”公众号“碘伏诗文”栏目同步
     </ArchiveIntro>
+    <a class="annual" href="/poetry/2026/">
+      <span>评选你的 <i>2026</i> 年度碘伏诗文</span>
+      <small>旧诗　小令　长调</small>
+      <span aria-hidden="true">→</span>
+    </a>
     <div class="shelf">
       <aside>
         <div class="controls" hidden>
@@ -151,6 +156,19 @@ const forms = (kind: string) => [...new Set(works.filter(w => w.kind === kind).m
 <style>
   .library { width: min(88vw, 1180px); margin: 4vh auto 12vh; }
   a { color: inherit; text-decoration: none; }
+  .annual {
+    display: flex; align-items: center; gap: 1rem; padding: 1rem 0; margin-bottom: 2rem;
+    border-block: 1px solid #fff4; font: 500 clamp(1rem, 2vw, 1.35rem)/1.6 var(--serif);
+    letter-spacing: .06em;
+  }
+  .annual i { font-size: 1.28em; }
+  .annual small { margin-left: auto; }
+  .annual span:last-child { color: #ff8184; transition: transform .2s; }
+  .annual:hover span:last-child { transform: translateX(.25em); }
+  @media (max-width: 600px) {
+    .annual { justify-content: space-between; margin-bottom: .9rem; gap: .2rem; letter-spacing: .02em; }
+    .annual small { display: none; }
+  }
   .shelf { display: grid; grid-template-columns: minmax(245px, 1fr) minmax(0, 2.7fr); gap: 7vw; align-items: start; }
   .catalog { scroll-margin-top: 6vh; }
   aside { position: sticky; top: 6vh; }

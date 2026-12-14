@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchiveIntro from '../../components/ArchiveIntro.astro';
+import ArchiveAmbientLights from '../../components/ArchiveAmbientLights.astro';
+import { works } from '../../data/poetry';
+import { groups, tracks } from '../../data/selection2026';
+
+const title = '评选你的 2026 年度碘伏诗文';
+const poems = works.filter(work => groups.some(group => group.some(w => w.slug === work.slug)));
+---
+
+<BaseLayout title={title + ' | 二两碘酊 MichaelWong'} description="从穑斋主人 2026 年的诗词里，两两择一，选出你最喜欢的旧诗、小令与长调。">
+  <ArchiveAmbientLights slot="background" redCorner="bottom-right" />
+  <section class="selection">
+    <a class="back" href="/poetry-prose/">←　碘伏诗文</a>
+    <ArchiveIntro title="Readers’ Choice" chineseTitle={title}>
+      每场读两篇，选出更喜欢的一篇晋级。旧诗、小令、长调各取其一。
+    </ArchiveIntro>
+    <noscript>请启用 JavaScript 后参与评选。</noscript>
+    <div id="ballot" hidden>
+      <nav aria-label="选择赛道">
+        {tracks.map((label, i) => (
+          <button data-label={label} data-ids={JSON.stringify(groups[i].map(w => w.slug))}>
+            {label}<small>{groups[i].length} {i ? '阕' : '首'}</small>
+          </button>
+        ))}
+      </nav>
+      <section id="play">
+        <div class="status">
+          <h2 id="round" tabindex="-1" aria-live="polite"></h2>
+          <span id="count"></span>
+        </div>
+        <progress aria-label="本赛道已完成场次"></progress>
+        <div class="tools">
+          <span id="hint"></span>
+          <button id="undo">↶ 撤回上一票</button>
+        </div>
+        <button id="next" class="primary" hidden></button>
+        <div id="pair"></div>
+        <div id="vote">
+          {['甲','乙'].map(label => <button>选{label}<span></span></button>)}
+        </div>
+        <button id="reset">重新抽签</button>
+      </section>
+      <section id="results" hidden>
+        <h2 tabindex="-1">我的年度碘伏诗文</h2>
+        {tracks.map(label => (
+          <a class="result"><small>{label}</small><strong></strong><span aria-hidden="true">↗</span></a>
+        ))}
+        <form>
+          <label for="name">署名</label>
+          <input id="name" placeholder="姓名或昵称（选填）" maxlength="24" autocomplete="nickname" />
+          <p>提交后，作者会通过邮件收到你的署名和三篇入选作品。留空即匿名，结果不在网站公开。</p>
+          <button type="submit" class="primary">提交给作者 →</button>
+          <output role="status"></output>
+        </form>
+      </section>
+      <footer>
+        <span id="storage">评选进度保存在当前浏览器。</span>
+        <details>
+          <summary>分组与赛制</summary>
+          <p>《临江仙》全部归入小令。其余词按正文计字，58 字及以下归小令，59 字及以上归长调（含中调）。</p>
+          <p>每组独立抽签，单场淘汰，首轮轮空者直接晋级。可随时切换赛道，三组完成后可署名提交。重新抽签只重置当前赛道。</p>
+        </details>
+      </footer>
+    </div>
+    {poems.map(({slug, title, date, form, blocks, href}) => (
+      <template id={'work-' + slug}>
+        <article>
+          <div class="meta"><b></b>{form}　<time datetime={date}>{date.replaceAll('-', '.')}</time></div>
+          <h3><a href={href}>{title}</a></h3>
+          {blocks.map(({text, style}) => style
+            ? <details><summary>{style === 'preface' ? '小序' : '后记'}</summary><p>{text}</p></details>
+            : <p>{text}</p>)}
+        </article>
+      </template>
+    ))}
+  </section>
+</BaseLayout>
+
+<script>
+  import '../../scripts/selection2026';
+</script>
+
+<style>
+  .selection { width: min(88vw, 1120px); margin: 2vh auto 10vh; }
+  a { color: inherit; text-decoration: none; }
+  a:hover, summary:hover, button:enabled:hover { color: #ff999b; }
+  button, input { font: inherit; background: none; color: inherit; border: 0; padding: 0; }
+  button, summary { cursor: pointer; touch-action: manipulation; }
+  button { min-height: 44px; }
+  button:disabled { opacity: .55; cursor: default; }
+  .back, .tools, #count, #reset, footer, form p, output, small {
+    font: .88rem/1.85 "Noto Sans SC", sans-serif; color: #fffb; letter-spacing: .055em;
+  }
+  .back { display: inline-block; margin-bottom: 1.35rem; }
+  #ballot { scroll-margin-top: 1rem; }
+  nav { display: flex; border-block: 1px solid #fff4; }
+  nav button { flex: 1; padding: 1.1rem 0; font: 500 1.26rem var(--serif); letter-spacing: .14em; color: #fffb; }
+  nav small { margin-left: 1.2rem; }
+  nav button[aria-pressed=true] { box-shadow: inset 0 -2px var(--signature-red); color: white; }
+  nav button[aria-pressed=true] small { color: #ff8a8d; }
+  .status, .tools, .result { display: flex; justify-content: space-between; align-items: center; }
+  .status, #results { margin-top: 2rem; }
+  h2 { margin: 0; outline: 0; font: 500 1.28rem/1.6 var(--serif); letter-spacing: .1em; }
+  progress { width: 100%; height: 2px; display: block; margin-top: .9rem; border: none; appearance: none; background: #ffffff24; }
+  progress::-webkit-progress-bar { background: transparent; }
+  progress::-webkit-progress-value { background: #ff7175; }
+  progress::-moz-progress-bar { background: #ff7175; }
+  #pair, #vote:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6vw; }
+  article { padding: 1.8rem 0; font: 400 clamp(1.06rem, 1.4vw, 1.22rem)/2 var(--serif); letter-spacing: .055em; }
+  article:only-child { grid-column: 1 / -1; max-width: 40rem; }
+  .meta { display: flex; align-items: center; color: #fffb; font-size: .92rem; }
+  b:not(:empty) { border: 1px solid #ff777a; color: #ff9497; margin-right: 1rem; text-align: center; width: 1.8em; line-height: 1.8; }
+  time { margin-left: .8em; font-variant-numeric: tabular-nums; }
+  h3 { margin: .6em 0 .85em; font: 500 clamp(1.4rem, 2.25vw, 2rem)/1.55 var(--serif); text-wrap: balance; }
+  article p { white-space: pre-wrap; margin: .9em 0 0; color: #f5f2ef; }
+  article details { margin-top: 1rem; font-size: .87em; color: #fffc; }
+  #vote { position: sticky; bottom: 0; padding-block: .75rem max(.75rem, env(safe-area-inset-bottom)); }
+  #vote button, .primary {
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+    background: #13141b; border: 1px solid #fff6; padding: .85rem 1rem;
+    font: 500 1.1rem/1.5 var(--serif); letter-spacing: .08em; white-space: nowrap;
+  }
+  .primary[hidden] { display: none; }
+  #vote button { min-width: 0; }
+  #vote span { overflow: hidden; text-overflow: ellipsis; color: #fffb; font-size: .88rem; }
+  #vote button:hover, .primary { border-color: #ff8689; }
+  #reset { margin-top: .8rem; }
+  footer { margin-top: 1rem; border-top: 1px solid #fff3; padding: 1.2rem 0; }
+  footer summary { padding: .5rem 0; }
+  #results { max-width: 46rem; margin-inline: auto; }
+  #results h2 { margin-bottom: 1.3rem; font-size: 1.65rem; }
+  .result { gap: 1.25rem; border-top: 1px solid #fff3; padding: 1.25rem 0; }
+  .result small { color: #ff999b; flex-shrink: 0; }
+  strong { margin-right: auto; font: 500 1.22rem/1.65 var(--serif); letter-spacing: .05em; }
+  form { margin: 1.6rem 0 3rem; }
+  input { width: min(65%, 18rem); margin-left: 1rem; padding: .65rem 0; border-bottom: 1px solid #fff6; }
+  input::placeholder { color: #fffa; }
+  output { display: block; margin-top: .8rem; }
+  @media (max-width: 760px) {
+    .selection { margin-top: .4rem; }
+    .back { margin-bottom: .8rem; }
+    .selection :global(header) { margin-bottom: 1.35rem; }
+    .selection :global(h1) { font-size: clamp(1rem, 4.7vw, 1.3rem); letter-spacing: .08em; }
+    .selection :global(header p) { letter-spacing: .04em; margin-top: .6rem; }
+    nav button { padding: .7rem 0; font-size: 1.08rem; }
+    nav small { display: block; margin: .18rem 0 0; font-size: .78rem; }
+    .status { margin-top: 1.2rem; }
+    h2 { font-size: 1.1rem; }
+    .tools, #count { font-size: .8rem; }
+    #pair { display: block; }
+    article { padding: 1rem 0 1.5rem; letter-spacing: .035em; font-size: clamp(.98rem, 4.35vw, 1.12rem); }
+    article + article { border-top: 1px solid #fff3; padding-top: 1.5rem; }
+    h3 { margin: .45em 0 .55em; font-size: 1.32rem; }
+    #vote:not([hidden]) { gap: .75rem; background: linear-gradient(transparent, #08090c 75%); }
+    #vote button { display: block; padding: .5rem .7rem; font-size: 1.02rem; }
+    #vote span { display: block; font-size: .8rem; }
+    strong { font-size: 1.05rem; }
+    .result { gap: .85rem; }
+  }
+</style>
