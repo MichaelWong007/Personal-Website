@@ -2,15 +2,28 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArchiveAmbientLights from '../components/ArchiveAmbientLights.astro';
 import ArchiveIntro from '../components/ArchiveIntro.astro';
-import { issues, works } from '../data/poetry';
+import { issues, works as writings } from '../data/poetry';
+import { reviews } from '../data/years';
+import { dengfeng } from '../data/books';
 
-const kinds = ['旧体诗', '词', '新诗', '散文'];
+// Annual essays share the reading page in 岁末记. Only the year is known.
+const annualEssays = reviews.flatMap(({ year, href, essay }) => essay ? [{
+  href, slug: `year-${year}`, title: essay.title, kind: '散文', topic: '辞旧迎新', date: year,
+  text: essay.blocks.map(block => block.text).join('\n\n'),
+  firstLine: essay.blocks[0].text.trim(), form: undefined, issue: undefined, dateline: undefined,
+}] : []);
+const works = [...annualEssays, ...writings].sort((a, b) => b.date.slice(0, 4).localeCompare(a.date.slice(0, 4)));
+const kinds = ['旧体诗', '词', '新诗', '散文', '评论'];
+const topics: Record<string, string[]> = {
+  散文: ['辞旧迎新', '路途中的随笔', '思绪无边荡漾'],
+  评论: ['阅读随笔', '听歌随笔', '诗词札记'],
+};
 const years = [...new Set(works.map(work => work.date.slice(0, 4)))];
 const forms = (kind: string) => [...new Set(works.filter(w => w.kind === kind).map(w => w.form!))]
   .sort((a, b) => a.localeCompare(b, 'zh-CN'));
 ---
 
-<BaseLayout title="碘伏诗文 Poetry & Prose | 二两碘酊 MichaelWong" description="穑斋主人的旧体诗、词、新诗与散文。可按年份、诗体、词牌或原文检索，也可翻阅《碘伏诗文双月刊》。">
+<BaseLayout title="碘伏诗文 Poetry & Prose | 二两碘酊 MichaelWong" description="穑斋主人的旧体诗、词、新诗、散文与评论。可按专题、年份、诗体、词牌或原文检索，也可翻阅《碘伏诗文双月刊》。">
   <ArchiveAmbientLights slot="background" redCorner="bottom-right" />
   <section class="library">
     <ArchiveIntro title="Poetry & Prose" chineseTitle="碘伏诗文">
@@ -28,13 +41,22 @@ const forms = (kind: string) => [...new Set(works.filter(w => w.kind === kind).m
             <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
               <circle cx="8" cy="8" r="6.3" /><path d="m13 13 5.5 5.5"/>
             </svg>
-            <input type="search" placeholder="查找篇名或诗句" aria-label="查找篇名或诗句" />
+            <input type="search" placeholder="查找篇名、专题或原文" aria-label="查找篇名、专题或原文" />
           </label>
           <nav aria-label="按文体筛选">
             {['', ...kinds].map(kind => (
-              <button data-kind={kind} type="button" aria-pressed={kind === ''}>
-                {kind || '全部'}<small>{kind ? works.filter(w => w.kind === kind).length : works.length}</small>
-              </button>
+              <>
+                <button data-kind={kind} type="button" aria-pressed={kind === ''}>
+                  {kind || '全部'}<small>{kind ? works.filter(w => w.kind === kind).length : works.length}</small>
+                </button>
+                {topics[kind] && (
+                  <div class="topics" role="group" aria-label={kind + '专题'}>
+                    {topics[kind].map(topic => (
+                      <button data-topic={topic} data-parent={kind} type="button" aria-pressed="false">{topic}</button>
+                    ))}
+                  </div>
+                )}
+              </>
             ))}
           </nav>
           <div class="choices">
@@ -50,26 +72,36 @@ const forms = (kind: string) => [...new Set(works.filter(w => w.kind === kind).m
             </select>
           </div>
         </div>
-        {issues.map(issue => <a class="issue" href={issue.href}>{issue.title}　↗</a>)}
+        <div id="collections">
+          <a class="collection" href={dengfeng.back}>
+            <img src={dengfeng.cover} alt="" width="48" height="68" />
+            <span><small>文集　/　2024</small>{dengfeng.title}　↗</span>
+          </a>
+          {issues.map(issue => <a class="issue" href={issue.href}>{issue.title}　↗</a>)}
+        </div>
       </aside>
       <div class="catalog">
         <div class="summary" hidden>
-          <output aria-live="polite"></output><button type="button" class="clear">清除筛选 ×</button>
+          <output aria-live="polite"></output>
+          <a class="years-link" href="/archive/years/" hidden>岁末记 ↗</a>
+          <button type="button" class="clear">清除筛选 ×</button>
         </div>
         {years.map(year => (
           <section class="year">
             <h2>{year}</h2>
             {works.filter(work => work.date.startsWith(year)).map(work => (
               <a class="work" href={work.href} id={'entry-' + work.slug}
-                data-kind={work.kind} data-form={work.form} data-text={work.text} data-issue={work.issue?.title}>
-                <time datetime={work.date} title={work.dateline ? '原文日期' : '笔记记录日期'}>{work.date.slice(5).replace('-', '.')}</time>
+                data-kind={work.kind} data-form={work.form} data-topic={work.topic} data-text={work.text} data-issue={work.issue?.title}>
+                {work.date.length === 4
+                  ? <time datetime={work.date}>岁末</time>
+                  : <time datetime={work.date} title={work.dateline ? '原文日期' : '笔记记录日期'}>{work.date.slice(5).replace('-', '.')}</time>}
                 <div class="lines">
                   {work.title && <strong>{work.title}</strong>}
                   <span class:list={{excerpt:true, opening:!work.title}}>
                     {!work.title && <small>首句</small>}{work.firstLine}
                   </span>
                 </div>
-                <span class="kind">{work.form ?? work.kind}</span>
+                <span class="kind">{work.topic ?? work.form ?? work.kind}</span>
                 <span class="arrow" aria-hidden="true">↗</span>
               </a>
             ))}
@@ -86,6 +118,7 @@ const forms = (kind: string) => [...new Set(works.filter(w => w.kind === kind).m
   const year = controls.querySelector<HTMLSelectElement>('#year')!;
   const form = controls.querySelector<HTMLSelectElement>('#form')!;
   const kinds = [...controls.querySelectorAll<HTMLButtonElement>('[data-kind]')];
+  const topics = [...controls.querySelectorAll<HTMLButtonElement>('[data-topic]')];
   const sections = document.querySelectorAll<HTMLElement>('.year');
   const summary = document.querySelector<HTMLElement>('.summary')!;
   const catalog = document.querySelector<HTMLElement>('.catalog')!;
@@ -94,16 +127,19 @@ const forms = (kind: string) => [...new Set(works.filter(w => w.kind === kind).m
 
   function filter() {
     const q = clean(input.value);
-    const group = form.selectedOptions[0]?.closest('optgroup')?.label ?? tag;
+    const group = form.selectedOptions[0]?.closest('optgroup')?.label
+      ?? topics.find(button => button.dataset.topic === tag)?.dataset.parent ?? tag;
     kinds.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.kind === group)));
+    topics.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.topic === tag)));
+    summary.querySelector<HTMLAnchorElement>('.years-link')!.hidden = tag !== '辞旧迎新';
     let total = 0;
     for (const section of sections) {
       const sameYear = !year.value || section.querySelector('h2')!.textContent === year.value;
       let matches = 0;
       for (const row of section.querySelectorAll<HTMLAnchorElement>('.work')) {
-        const { kind, form, issue, text } = row.dataset;
-        const included = !tag || kind === tag || form === tag || (tag === '双月刊' && !!issue);
-        row.hidden = !(sameYear && included && (!q || clean([row.querySelector('strong')?.textContent, text, issue, form].join(' ')).includes(q)));
+        const { kind, form, issue, text, topic } = row.dataset;
+        const included = !tag || kind === tag || topic === tag || form === tag || (tag === '双月刊' && !!issue);
+        row.hidden = !(sameYear && included && (!q || clean([row.querySelector('strong')?.textContent, text, issue, form, topic].join(' ')).includes(q)));
         if (!row.hidden) matches++;
       }
       section.hidden = matches === 0;
@@ -134,8 +170,8 @@ const forms = (kind: string) => [...new Set(works.filter(w => w.kind === kind).m
     if (!form.value) form.value = '';
     filter();
   }
-  kinds.forEach(button => button.addEventListener('click', () => {
-    tag = button.dataset.kind!;
+  [...kinds, ...topics].forEach(button => button.addEventListener('click', () => {
+    tag = button.dataset.topic ?? button.dataset.kind!;
     form.value = '';
     apply();
   }));
@@ -180,6 +216,9 @@ const forms = (kind: string) => [...new Set(works.filter(w => w.kind === kind).m
   nav { margin: 1.35rem 0; }
   button, select { cursor: pointer; }
   nav button { width: 100%; font: 500 1.08rem var(--serif); padding: .58rem 0; color: #fffb; letter-spacing: .14em; }
+  .topics { display: flex; flex-wrap: wrap; column-gap: .95rem; margin: -.1rem 0 .6rem; }
+  .topics button { width: auto; font: .82rem/1.6 'Noto Sans SC',sans-serif; letter-spacing: .03em; padding: .28rem 0; }
+  .topics button[aria-pressed=true] { color: #ff9797; text-decoration: underline; text-underline-offset: .4em; }
   nav button[aria-pressed=true], button:hover, a:hover { color: white; }
   button[aria-pressed=true] small, a:hover .arrow { color: #ff7276; }
   small, .kind, .choices, .issue, .summary { font: .83rem/1.7 "Noto Sans SC", sans-serif; letter-spacing: .065em; color: #fffb; }
@@ -187,14 +226,22 @@ const forms = (kind: string) => [...new Set(works.filter(w => w.kind === kind).m
   select { padding: .85rem 0; min-width: 0; }
   option, optgroup { background: #16171b; color: white; }
   .issue { display: block; padding: 1.2rem 0; }
+  #collections { scroll-margin-top: 1rem; }
+  .collection { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #fff3; font: 1.2rem var(--serif); letter-spacing: .1em; }
+  .collection small { display: block; margin-bottom: .25rem; }
+  @media (min-width: 841px) and (max-height: 940px) { aside { position: static; } }
   .issue:hover { text-decoration: underline; text-underline-offset: .35rem; }
-  .summary { margin-bottom: 1rem; }
-  .clear { padding: .5rem 0; }
-  h2 { font: italic 400 2.25rem/1.2 var(--serif); margin: 0 0 .8rem; }
+  .summary { margin-bottom: 1rem; flex-wrap: wrap; gap: .5rem 1rem; }
+  .clear { margin-left: auto; padding: .5rem 0; }
+  .years-link { color: #f4e0ce; }
+  @media (max-height: 790px) {
+    aside { position: static; }
+  }
+  h2 { font: italic 500 2.25rem/1.2 var(--serif); margin: 0 0 .8rem; }
   .year + .year { margin-top: 2.6rem; }
   .year[hidden] + .year { margin-top: 0; }
   .work:not([hidden]) { display: grid; grid-template-columns: 4em minmax(0,1fr) auto auto; align-items: center; gap: 1.5rem; border-top: 1px solid #fff3; padding: 1.3rem 0; scroll-margin-top: 12vh; }
-  time { font: 1rem var(--serif); color: #fffb; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+  time { font: 550 1rem var(--serif); color: #fffd; letter-spacing: .055em; font-variant-numeric: tabular-nums; }
   .lines { min-width: 0; }
   strong, .opening { font: 500 1.27rem/1.6 var(--serif); letter-spacing: .055em; }
   .excerpt { display: block; overflow: hidden; white-space: pre; text-overflow: ellipsis; }
@@ -206,18 +253,23 @@ const forms = (kind: string) => [...new Set(works.filter(w => w.kind === kind).m
   @media (max-width: 840px), (max-height: 550px) {
     .shelf { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
     aside { position: static; }
-    nav { display: flex; justify-content: space-between; margin: .45rem 0; }
+    nav { display: grid; grid-template-columns: repeat(6,auto); justify-content: space-between; margin: .45rem 0; }
+    .topics { display: none; grid-row: 2; grid-column: 1 / -1; margin: .1rem 0 .6rem; }
+    nav button[aria-pressed=true] + .topics { display: flex; }
     nav button { width: auto; letter-spacing: .04em; font-size: .99rem; padding: .7rem 0; }
     nav small { display: none; }
     nav button[aria-pressed=true] { color: #ff8184; }
     .issue { padding: .9rem 0; }
     .work:not([hidden]) { grid-template-columns: 3.2rem minmax(0,1fr) auto auto; gap: .75rem; }
     strong, .opening { font-size: 1.08rem; }
-    time, .kind { font-size: .8rem; }
+    time { font-size: .87rem; letter-spacing: .025em; }
+    .kind { font-size: .8rem; }
   }
   @media (max-width: 540px) {
+    .kind { font-size: .74rem; letter-spacing: 0; }
+    .work[data-topic]:not([hidden]) { grid-template-columns: 2.85rem minmax(0,1fr); gap: .18rem .65rem; }
+    .work[data-topic] .kind { grid-column: 2; color: #fffc; }
     .work:not([hidden]) { grid-template-columns: 2.85rem minmax(0,1fr) auto; }
     .arrow { display: none; }
-    .kind { font-size: .74rem; }
   }
 </style>

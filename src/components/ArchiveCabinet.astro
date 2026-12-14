@@ -1,6 +1,7 @@
 ---
 import ArchivePrints from './ArchivePrints.astro';
 import videos from '../data/videos.json';
+import { reviews } from '../data/years';
 
 interface Props { entries: string[][] }
 const { entries } = Astro.props;
@@ -61,6 +62,13 @@ const films = videos.flatMap(group => group.items).reverse();
     </div>
 
     <div class="piece photos" data-piece="photos"><ArchivePrints /></div>
+    <div class="piece years" data-piece="years">
+      <div class="calendar">
+        <b>岁末记</b>
+        <span>{reviews[0].year}</span>
+        <small>YEAR IN REVIEW</small>
+      </div>
+    </div>
     <div class="glass"></div>
   </div>
 
@@ -152,7 +160,7 @@ const films = videos.flatMap(group => group.items).reverse();
   .exhibits { pointer-events: none; isolation: isolate; }
   .frame, .touch {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(6, 1fr);
     grid-template-rows: 40fr 24fr 40fr;
     padding: 2.4cqw;
     gap: 1.35cqw;
@@ -177,7 +185,9 @@ const films = videos.flatMap(group => group.items).reverse();
     inset: 0;
     background: radial-gradient(ellipse at top, #ffdb9624, transparent 65%);
   }
-  .bay:nth-child(3), [data-preview="video"] { grid-column: span 2; }
+  .bay, [data-preview] { grid-column: span 2; }
+  .bay:nth-child(-n+2), [data-preview="vis"], [data-preview="memoir"] { grid-column: span 3; }
+  .bay:nth-child(3), [data-preview="video"] { grid-column: span 6; }
   .bay i {
     position: absolute;
     bottom: 2cqw;
@@ -213,8 +223,44 @@ const films = videos.flatMap(group => group.items).reverse();
   .vis { --x: -24%; --y: -30%; --size: .47; }
   .memoir { --x: 24%; --y: -30%; --size: .38; }
   .video { --x: 2.4%; --y: 0%; --size: .56; }
-  .notes { --x: -24%; --y: 30%; --size: .44; }
-  .photos { --x: 24%; --y: 30%; --size: .33; }
+  .notes { --x: -32%; --y: 30%; --size: .31; }
+  .photos { --x: 0%; --y: 30%; --size: .27; }
+  .years { --x: 32%; --y: 30%; --size: .35; }
+  .calendar {
+    width: 65cqw;
+    position: relative;
+    text-align: center;
+    color: #291d18;
+    background: linear-gradient(115deg, #fffbed, #e7dac3);
+    border-radius: 1.5cqw;
+    box-shadow: 0 .7cqw #ad9d84, 0 1.4cqw #e8deca, 0 2cqw #887154, 1cqw 5cqw 6cqw #000a;
+    transform: rotate(5deg);
+    transition: transform .65s;
+  }
+  .featured .calendar { transform: rotate(-3deg); }
+  .calendar::before, .calendar::after {
+    content: "";
+    position: absolute;
+    top: -4cqw;
+    left: 9cqw;
+    width: 3cqw;
+    height: 10cqw;
+    border-radius: 2cqw;
+    background: var(--brass);
+    box-shadow: 0 .75cqw 1cqw #0009;
+  }
+  .calendar::after { left: auto; right: 9cqw; }
+  .calendar b {
+    display: block;
+    border-radius: 1.5cqw 1.5cqw 0 0;
+    padding: 4cqw 0 3cqw 1.6cqw;
+    background: linear-gradient(125deg, #bb352b, #841e17);
+    color: #fff7db;
+    font: 600 7cqw/1.25 var(--serif);
+    letter-spacing: 1.6cqw;
+  }
+  .calendar span { display: block; font: 500 24cqw/1.45 var(--serif); letter-spacing: -.05em; }
+  .calendar small { display: block; padding-bottom: 5cqw; font: 3cqw/1.1 var(--serif); letter-spacing: .25em; }
 
   /* A struck metal badge, with the original emblem printed on the face. */
   .medal {

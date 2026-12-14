@@ -12,7 +12,6 @@ const plates = albums.filter(album => album.section === 'plate');
 const shots = albums.filter(album => album.section === 'shots');
 const campus = albums.filter(album => album.section === 'campus')
   .sort((a, b) => a.photos[0].date.localeCompare(b.photos[0].date));
-const coverUrl = (album: typeof albums[number]) => `/images/photography/${album.slug}/${album.cover}-thumb.webp`;
 const period = (album: typeof albums[number]) => {
   const first = album.photos[0].date;
   const last = album.photos.at(-1)?.date;
@@ -35,8 +34,8 @@ const period = (album: typeof albums[number]) => {
     <h2 id="objects-title">工艺品展</h2>
     <div class="album-grid">
       {objects.map(album => (
-        <PhotoAlbumCard href={`/archive/photos/${album.slug}`} title={album.title} image={coverUrl(album)}
-          alt={album.coverAlt} meta={[album.kind, album.credit, `${album.photos.length} 张`].filter(Boolean).join(' · ')}
+        <PhotoAlbumCard href={`/archive/photos/${album.slug}`} title={album.title} album={album}
+          meta={[album.kind, album.credit, `${album.photos.length} 张`].filter(Boolean).join(' · ')}
           variant="object" />
       ))}
     </div>
@@ -53,7 +52,7 @@ const period = (album: typeof albums[number]) => {
             const cover = issuePlates.find(plate => plate.plate === issue.coverPlate) ?? issuePlates[0];
             return cover && (
               <PhotoAlbumCard href={`/archive/photos/${issue.slug}`} title={issue.title}
-                image={coverUrl(cover).replace('-thumb.webp', '.webp')} alt={cover.coverAlt}
+                album={cover}
                 meta={`Issue ${String(issue.number).padStart(2, '0')} · ${issue.location} · ${issuePlates.length} Plates`}
                 heading="h4" variant="feature" />
             );
@@ -64,8 +63,8 @@ const period = (album: typeof albums[number]) => {
         <h3 id="shots-title" class="series-title">随拍 <span>Shots</span></h3>
         <div class="series-albums">
           {shots.map(album => (
-            <PhotoAlbumCard href={`/archive/photos/${album.slug}`} title={album.title} image={coverUrl(album)}
-              alt={album.coverAlt} meta={`${period(album)} · ${album.photos.length} 张`} heading="h4" variant="print" />
+            <PhotoAlbumCard href={`/archive/photos/${album.slug}`} title={album.title} album={album}
+              meta={`${period(album)} · ${album.photos.length} 张`} heading="h4" variant="print" />
           ))}
         </div>
       </section>
@@ -76,8 +75,8 @@ const period = (album: typeof albums[number]) => {
     <h2 id="campus-title">校园风光</h2>
     <div class="album-grid campus-grid">
       {campus.map(album => (
-        <PhotoAlbumCard href={`/archive/photos/${album.slug}`} title={album.title} image={coverUrl(album)}
-          alt={album.coverAlt} meta={`${period(album)} · ${album.photos.length} 张`} variant="season" />
+        <PhotoAlbumCard href={`/archive/photos/${album.slug}`} title={album.title} album={album}
+          meta={`${period(album)} · ${album.photos.length} 张`} variant="season" />
       ))}
     </div>
   </section>

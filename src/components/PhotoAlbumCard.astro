@@ -1,21 +1,29 @@
 ---
+import PhotoImage from './PhotoImage.astro';
+
 interface Props {
   href: string;
   title: string;
-  image: string;
-  alt: string;
+  album: {
+    slug: string;
+    cover: string;
+    coverAlt: string;
+    photos: { id: string; width: number; height: number }[];
+  };
   meta: string;
   heading?: 'h3' | 'h4';
   variant?: 'object' | 'feature' | 'print' | 'season';
 }
 
-const { href, title, image, alt, meta, heading: Heading = 'h3', variant } = Astro.props;
+const { href, title, album, meta, heading: Heading = 'h3', variant } = Astro.props;
+const cover = album.photos.find(photo => photo.id === album.cover)!;
+const image = `/images/photography/${album.slug}/${cover.id}`;
 ---
 
-<article class:list={['album-card', { 'gallery-card': variant }, variant]}>
+<article class:list={['album-card', { 'gallery-card': variant }, variant]} style={`--ratio: ${cover.width / cover.height}`}>
   <a href={href}>
     <div class="album-cover">
-      <img src={image} alt={alt} width="680" height="425" loading="lazy" decoding="async" />
+      <PhotoImage image={image} alt={album.coverAlt} width={cover.width} height={cover.height} />
     </div>
     <div class="album-info">
       <Heading class="album-title">{title} <span aria-hidden="true">↗</span></Heading>
@@ -25,25 +33,17 @@ const { href, title, image, alt, meta, heading: Heading = 'h3', variant } = Astr
 </article>
 
 <style>
-  .album-card { min-width: 0; border-bottom: 1px solid var(--photo-line); }
+  .album-card { flex: var(--ratio) 1 0px; min-width: 0; border-bottom: 1px solid var(--photo-line); }
   a { display: block; color: inherit; text-decoration: none; }
   a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   .album-cover { overflow: hidden; background: #111; }
 
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: var(--cover-ratio, 8 / 5);
-    object-fit: cover;
-  }
   .album-info { display: flex; flex-direction: column; gap: 0.45rem; padding: 0.9rem 0 1.15rem; }
   .album-meta { order: -1; margin: 0; color: var(--photo-muted); font-size: 0.8rem; line-height: 1.6; }
   .album-title { margin: 0; font: 600 1.15rem/1.55 'Noto Serif SC', serif; }
   .album-title span { color: var(--photo-muted); margin-left: 0.25rem; font: 400 0.9rem 'Noto Sans SC', sans-serif; }
   a:hover .album-title span, a:focus-visible .album-title span { color: white; }
 
-  .gallery-card { --cover-ratio: 3 / 2; }
   .gallery-card .album-info { gap: 0.25rem; }
   .gallery-card .album-meta { order: 0; }
   .gallery-card .album-title { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
@@ -61,7 +61,7 @@ const { href, title, image, alt, meta, heading: Heading = 'h3', variant } = Astr
   .season .album-info { padding-inline: 0.2rem; }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .gallery-card img { transition: transform 350ms ease; }
-    .gallery-card a:hover img { transform: scale(1.03); }
+    .album-cover { transition: filter 350ms ease; }
+    a:hover .album-cover { filter: brightness(1.1); }
   }
 </style>

@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Book } from '../data/books';
+import 'pdfjs-dist/legacy/web/pdf_viewer.css';
+
+interface Props { book: Book }
+const { book } = Astro.props;
+const chapters = [
+  { title: '封面', page: 1, depth: 0 },
+  { title: '目录', page: 4, depth: 0 },
+  ...book.contents,
+];
+---
+
+<BaseLayout title={book.title + ' · 在线阅读 | 二两碘酊 MichaelWong'} description={book.subtitle}>
+  <Fragment slot="background" />
+  <div id="reader" data-pdf={book.pdf}>
+    <header>
+      <div class="identity">
+        <a class="back" href={book.back} aria-label="返回书籍介绍" title="返回书籍介绍">←</a>
+        <h1>{book.title}</h1>
+      </div>
+      <fieldset disabled id="controls" aria-label="阅读控制">
+        <button id="prev" aria-label="上一页" title="上一页（←）">‹</button>
+        <label class="number">
+          <input id="page" type="text" inputmode="numeric" aria-label="PDF 页码" autocomplete="off" value="1" />
+          <span>/</span><span id="total">—</span>
+        </label>
+        <button id="next" aria-label="下一页" title="下一页（→）">›</button>
+        <i></i>
+        <button id="minus" aria-label="缩小" title="缩小">−</button>
+        <select id="scale" aria-label="页面缩放" title="页面缩放">
+          <option value="page-fit">整页</option>
+          <option value="page-width">适宽</option>
+          {[50,75,100,125,150,200,300,400].map(p => <option value={p/100}>{p}%</option>)}
+          <option hidden disabled value="custom"></option>
+        </select>
+        <button id="plus" aria-label="放大" title="放大">+</button>
+        <i></i>
+        <select id="mode" aria-label="翻页方式" title="翻页方式">
+          <option value="single">单页</option>
+          <option value="scroll">连续</option>
+        </select>
+      </fieldset>
+      <div class="tools">
+        <button id="toc-toggle" aria-controls="toc" aria-expanded="false" title="目录">目录</button>
+        <button id="find-toggle" aria-controls="search" aria-expanded="false" title="全文查找（Ctrl + F）" disabled>查找</button>
+        <a href={book.pdf} download={book.title + '.pdf'} title="下载 PDF" aria-label="下载 PDF">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        </a>
+        <button id="full" title="全屏" aria-label="全屏">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+        </button>
+      </div>
+      <div class="track" aria-hidden="true"><div id="progress"></div></div>
+    </header>
+    <form hidden id="search" role="search">
+      <input type="search" id="query" placeholder="在书中查找" aria-label="在书中查找" autocomplete="off" />
+      <output aria-live="polite" id="matches"></output>
+      <button type="button" id="find-prev" aria-label="上一处">↑</button>
+      <button type="submit" aria-label="下一处">↓</button>
+      <button type="button" id="find-close" aria-label="关闭查找">×</button>
+    </form>
+    <div class="workspace">
+      <aside id="toc" hidden>
+        <div class="toc-title">目录<button id="toc-close" aria-label="收起目录">×</button></div>
+        <input id="filter" type="search" placeholder="筛选篇名" aria-label="筛选篇名" />
+        <nav aria-label="书内目录">
+          {chapters.map(({title, page, depth}) => (
+            <a href={'#page=' + page} data-page={page} style={'--depth:' + depth}>
+              <span>{title}</span><small>{page > book.pageOffset ? page - book.pageOffset : 'PDF ' + page}</small>
+            </a>
+          ))}
+          <p hidden id="empty">未找到匹配的篇名</p>
+        </nav>
+      </aside>
+      <div class="stage">
+        {'printedContents' in book && book.printedContents.map(({page,start,count,top,wrap}) => (
+          <template id={'printed-' + page}>
+            <div class="printed-links">
+              {book.contents.slice(start, start + count).map((item, i) => (
+                <a href={'#page=' + item.page} aria-label={item.title} title={item.title}
+                   style={{top: (top + i * 19 + (i ? wrap : 0)) / 595.276 * 100 + '%',
+                           height: (19 + (i ? 0 : wrap)) / 595.276 * 100 + '%'}} />
+              ))}
+            </div>
+          </template>
+        ))}
+        <div id="viewport" tabindex="0" role="region" aria-label={book.title + ' 正文'}>
+          <div class="pdfViewer" id="pages"></div>
+        </div>
+        <div id="status" role="status">
+          <strong id="message">正在打开《{book.title}》…</strong>
+          <a href={book.pdf}>直接打开 PDF ↗</a>
+          <button hidden id="retry">重试</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/pdfReader';
+</script>
+
+<style>
+  :global(.brand-nav) { display: none !important; }
+  :global(body) { overflow: hidden; }
+  #reader {
+    --line: #ffffff24;
+    --paper: #f2eee5;
+    --muted: #b6b6bc;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    color: var(--paper);
+    background: #16171b;
+    font: 14px/1.5 'Noto Sans SC','Microsoft YaHei',sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  [hidden] { display: none !important; }
+  header, .identity, .tools, fieldset, label, form, .toc-title { display: flex; align-items: center; }
+  header { background: #0e0f12; padding: 8px 1.4vw; justify-content: space-between; gap: 10px; position: relative; }
+  .identity, .tools { flex: 1; min-width: 0; gap: 5px; }
+  .tools { justify-content: flex-end; }
+  h1 { margin: 0; font: 500 1.02rem/1.5 var(--serif); letter-spacing: .08em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  button, select, input, a { color: inherit; font: inherit; background: transparent; border: none; }
+  button, select, a { cursor: pointer; text-decoration: none; }
+  button, header a, select { display: inline-grid; place-items: center; border-radius: 5px; min-width: 36px; height: 40px; padding: 0 8px; }
+  select { background-color: #ffffff0c; padding: 0 4px; }
+  option { color: var(--paper); background: #202126; }
+  button:not(:disabled):hover, a:hover, select:hover, button[aria-expanded=true] { background-color: #ffffff16; color: white; }
+  :disabled { cursor: default; opacity: .4; }
+  svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+  .back, #plus, #minus, #toc-close, form button { font-size: 21px; }
+  #prev, #next { font: 28px/1 Arial,sans-serif; padding-bottom: 3px; }
+  fieldset { margin: 0; padding: 0; border: 0; gap: 3px; min-width: 0; }
+  label { gap: 7px; color: var(--muted); }
+  input { box-sizing: border-box; background: #ffffff0d; padding: 6px 9px; border: 1px solid var(--line); border-radius: 4px; }
+  #page { text-align: center; color: white; width: 45px; padding-inline: 3px; }
+  #total { min-width: 3ch; }
+  i { width: 1px; height: 20px; background: var(--line); margin-inline: .6rem; }
+  .track { position: absolute; inset: auto 0 0; height: 2px; background: #ffffff0a; }
+  #progress { height: 100%; background: var(--signature-red); width: 0; }
+  form { gap: 4px; padding: 5px 1rem; background: #111216; justify-content: center; }
+  #query { min-width: 0; width: min(42vw, 340px); }
+  output { font-size: 12px; min-width: 5em; color: var(--muted); text-align: center; }
+  .workspace { display: flex; flex: 1; min-height: 0; position: relative; }
+  aside { display: flex; flex-direction: column; width: min(310px, 32vw); background: #101115; border-right: 1px solid var(--line); }
+  .toc-title { justify-content: space-between; margin: .85rem 1rem .4rem 1.25rem; font: 500 1.25rem var(--serif); letter-spacing: .12em; }
+  #filter { margin: 0 1.2rem .9rem; }
+  nav { overflow: auto; padding: 0 .7rem 2rem; scrollbar-width: thin; overscroll-behavior: contain; }
+  nav a { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; border-bottom: 1px solid #ffffff0d; padding: .68rem .6rem .68rem calc(.6rem + var(--depth) * 1em); font: .92rem/1.65 var(--serif); }
+  small { color: var(--muted); font: .8rem/1.6 sans-serif; }
+  nav [aria-current] { background: #ee353716; color: #ffaaa3; }
+  #empty { text-align: center; color: var(--muted); }
+  .stage { min-width: 0; flex: 1; position: relative; }
+  #viewport { position: absolute; inset: 12px; overflow: auto; overscroll-behavior: contain; overflow-anchor: none; scrollbar-width: thin; }
+  #viewport:focus-visible { outline-offset: 2px; outline-color: #fff5; }
+  #pages { min-height: 100%; padding: 0; }
+  #pages.single { display: flex; flex-direction: column; }
+  /* PDF.js measures pages immediately after changing their dimensions. */
+  #pages :global(.page) { transition: none !important; box-shadow: 0 3px 16px #0005; color-scheme: light; }
+  #pages.single :global(.page) { flex: none; margin: auto; }
+  #pages:not(.single) :global(.page[data-page-number="1"]) {
+    --total-scale-factor: calc(var(--scale-factor) * var(--user-unit) * var(--cover-ratio, 1));
+  }
+  .printed-links { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+  .printed-links a { position: absolute; left: 13%; right: 13%; pointer-events: auto; }
+  .printed-links a:is(:hover,:focus-visible) { background: #ba24251a; outline: 1px solid #ba24255c; }
+  #status { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #16171b; color: var(--muted); }
+  #status a { text-decoration: underline; text-underline-offset: .4em; }
+  @media (max-width: 960px) {
+    header { flex-wrap: wrap; padding: 3px 8px 6px; gap: 2px; }
+    fieldset { order: 3; flex: 0 0 100%; justify-content: center; }
+    .tools { flex: none; gap: 0; }
+    .identity { gap: 0; }
+    h1 { font-size: .9rem; }
+    #viewport { inset: 8px; }
+    aside { position: absolute; inset: 0 auto 0 0; width: min(370px,100%); z-index: 4; box-shadow: 15px 0 24px #0005; }
+  }
+  @media (max-width: 490px) {
+    #viewport { inset: 5px; }
+    header { padding-inline: 3px; }
+    button, header a { min-width: 31px; padding: 0 5px; }
+    fieldset { justify-content: space-evenly; gap: 0; }
+    i { display: none; }
+    #page { width: 38px; font-size: 16px; }
+    label { gap: 4px; }
+    select { padding: 0 1px; font-size: 13px; }
+    #scale { width: 63px; }
+    #mode { width: 52px; }
+    form { padding-inline: 4px; }
+  }
+</style>

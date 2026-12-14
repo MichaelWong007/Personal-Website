@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ArchiveBackLink from "../../components/ArchiveBackLink.astro";
+import ArchiveReadingLink from '../../components/ArchiveReadingLink.astro';
 
 export const prerender = true;
 
@@ -60,6 +61,7 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
             <p>
               接下来，我们会从最最开始讲起。
             </p>
+            <ArchiveReadingLink />
           </div>
 
           <div class="action-buttons">
@@ -370,9 +372,8 @@ const title = "走过人生的复平面 | 二两碘酊 MichaelWong";
   .time-interval {
     font-family: 'Bodoni Moda', serif;
     font-size: 1.2rem;
-    font-weight: 400;
-    font-variation-settings: "opsz" 10, "wght" 400;
-    color: rgba(255, 255, 255, 0.6);
+    font-weight: 550;
+    color: #fffd;
     letter-spacing: 0.1em;
     margin-bottom: 0.4rem;
   }

@@ -1,4 +1,7 @@
 ---
+import { photoRows } from '../scripts/photoRows';
+import PhotoImage from './PhotoImage.astro';
+
 interface Photo {
   id: string;
   date: string;
@@ -21,33 +24,48 @@ interface Props {
 }
 
 const { photos, slug, title, cover, coverAlt, byDate } = Astro.props;
-const sections = byDate ? Object.entries(Object.groupBy(photos, photo => photo.date)) : [['', photos]] as const;
+const groups = byDate ? Object.groupBy(photos, photo => photo.date) : { '': photos };
+const sections = Object.entries(groups).map(([date, items = []]) => ({
+  date,
+  rows: photoRows(items.map((photo, index) => {
+    const image = `/images/photography/${slug}/${photo.id}`;
+    const label = photo.id === cover ? coverAlt : `${title}${date ? `，${date}` : ''}，第 ${index + 1} 张`;
+    const settings = [
+      photo.focalLength && `${photo.focalLength} mm`,
+      photo.aperture && `f/${photo.aperture}`,
+      photo.shutter && `${photo.shutter} s`,
+      photo.iso && `ISO ${photo.iso}`,
+    ].filter(Boolean).join(' · ');
+    return { ...photo, image, label, settings, index };
+  })),
+}));
 ---
 
 <div class="gallery" id="photos">
-  {sections.map(([date, items = []]) => (
+  {sections.map(({ date, rows }, sectionIndex) => (
     <section class="photo-set" aria-label={date || title}>
       {date && <h2><time datetime={date}>{date}</time></h2>}
-      <div class="photo-grid">
-        {items.map((photo, index) => {
-          const image = `/images/photography/${slug}/${photo.id}`;
-          const label = photo.id === cover ? coverAlt : `${title}${date ? `，${date}` : ''}，第 ${index + 1} 张`;
-          const settings = [
-            photo.focalLength && `${photo.focalLength} mm`,
-            photo.aperture && `f/${photo.aperture}`,
-            photo.shutter && `${photo.shutter} s`,
-            photo.iso && `ISO ${photo.iso}`,
-          ].filter(Boolean).join(' · ');
-          return (
-            <figure id={photo.id}>
-              <a href={`${image}.webp`} data-photo data-date={photo.date} data-camera={photo.camera} data-settings={settings}>
-                <img src={`${image}-thumb.webp`} alt={label} width={photo.width} height={photo.height}
-                  loading={date === sections[0][0] && index < 2 ? 'eager' : 'lazy'} decoding="async" />
-              </a>
-            </figure>
-          );
-        })}
-      </div>
+      {rows.map(row => {
+        const total = row.reduce((sum, col) => sum + col.aspect, 0);
+        return (
+          <div class="photo-row">
+            {row.map(({ items, aspect }) => (
+              <div class="photo-column" style={`--aspect: ${aspect}`}>
+                {items.map(photo => (
+                  <figure id={photo.id} style={`--ratio: ${photo.width / photo.height}`}>
+                    <a href={`${photo.image}.webp`} data-photo data-date={photo.date}
+                      data-camera={photo.camera} data-settings={photo.settings}>
+                      <PhotoImage image={photo.image} alt={photo.label} width={photo.width} height={photo.height}
+                        sizes={`(max-width: 700px) 90vw, min(${90 * aspect / total}vw, ${1130 * aspect / total}px)`}
+                        eager={sectionIndex === 0 && photo.index < 2} />
+                    </a>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
+        );
+      })}
     </section>
   ))}
 
@@ -62,7 +80,7 @@ const sections = byDate ? Object.entries(Object.groupBy(photos, photo => photo.d
     <div class="dialog-image"><img alt="" /></div>
     <footer>
       <button type="button" data-step="-1">← 上一张</button>
-      <span data-photo-position></span>
+      <span data-photo-position aria-live="polite"></span>
       <button type="button" data-step="1">下一张 →</button>
     </footer>
   </dialog>
@@ -99,7 +117,20 @@ const sections = byDate ? Object.entries(Object.groupBy(photos, photo => photo.d
     dialog.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button =>
       button.addEventListener('click', () => show(current + Number(button.dataset.step))));
     dialog.addEventListener('click', event => {
-      if (event.target === dialog) dialog.close();
+      if (event.target === dialog || event.target === image.parentElement) dialog.close();
+    });
+    let start: Touch | undefined;
+    dialog.addEventListener('touchstart', event => {
+      start = event.touches.length === 1 ? event.touches[0] : undefined;
+    }, { passive: true });
+    dialog.addEventListener('touchend', event => {
+      if (!start || event.touches.length) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      start = undefined;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        show(current + (dx < 0 ? 1 : -1));
+      }
     });
     dialog.addEventListener('keydown', event => {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -111,37 +142,47 @@ const sections = byDate ? Object.entries(Object.groupBy(photos, photo => photo.d
 </script>
 
 <style>
-  .gallery { scroll-margin-top: 1.5rem; }
+  .gallery { --gap: clamp(8px, 1vw, 14px); scroll-margin-top: 1.5rem; }
   .photo-set + .photo-set { margin-top: 2.75rem; }
-  h2 { margin: 0 0 0.8rem; font: 400 1.3rem 'Bodoni Moda', serif; letter-spacing: 0.06em; }
-  .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+  .photo-set, .photo-column { display: grid; gap: var(--gap); }
+  h2 { margin: 0; font: 400 1.3rem 'Bodoni Moda', serif; letter-spacing: 0.06em; }
+  .photo-row { display: flex; align-items: start; gap: var(--gap); }
+  .photo-column { flex: var(--aspect) 1 0px; min-width: 0; }
+  /* A stacked pair spends one gap on whitespace. Add the equivalent height
+     to its single neighbour before dividing up the remaining width. */
+  .photo-row:has(figure + figure) .photo-column:has(figure:only-child) {
+    flex-basis: calc(var(--gap) * var(--aspect));
+  }
   figure { margin: 0; min-width: 0; }
+  .photo-column:only-child { flex-grow: 1; }
+  .photo-column:only-child figure { width: min(100%, 85svh * var(--ratio)); margin-inline: auto; }
   figure:target { scroll-margin-top: 12vh; outline: 2px solid #ee3537; outline-offset: 3px; }
-  figure a { display: grid; place-items: center; aspect-ratio: 4 / 3; background: rgba(255, 255, 255, 0.045); }
-  figure a:hover, figure a:focus-visible { outline: 1px solid rgba(255, 255, 255, 0.65); }
-  figure img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+  figure a { display: block; cursor: zoom-in; background: rgba(255, 255, 255, 0.045); }
+  figure a:hover, figure a:focus-visible { outline: 1px solid rgba(255, 255, 255, 0.65); outline-offset: 2px; }
+  @media (max-width: 700px) {
+    .photo-row { display: grid; grid-template-columns: minmax(0, 1fr); }
+    figure { width: min(100%, 85svh * var(--ratio)); margin-inline: auto; }
+  }
+  :global(html:has(.photo-dialog[open])) { overflow: hidden; }
   .photo-dialog {
     box-sizing: border-box;
-    width: min(95vw, 1250px);
+    width: 100%;
+    height: 100dvh;
     max-width: none;
-    max-height: 96vh;
-    background: #0b0b0e;
+    max-height: none;
+    background: transparent;
     color: white;
-    border: 1px solid #444;
-    padding: 1rem;
+    border: 0;
+    padding: 0.4rem clamp(0.5rem, 2vw, 2rem);
   }
-  .photo-dialog::backdrop { background: rgba(0, 0, 0, 0.88); }
+  .photo-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 0.4rem; }
+  .photo-dialog::backdrop { background: rgba(5, 6, 9, 0.98); }
   .photo-dialog header, .photo-dialog footer { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
-  .photo-dialog header { margin-bottom: 0.8rem; }
   .photo-details { display: grid; gap: 0.25rem; }
   .photo-details p:empty { display: none; }
-  .photo-dialog footer { margin-top: 0.8rem; }
   .photo-dialog p, .photo-dialog span { margin: 0; color: #ccc; font-size: 0.85rem; }
-  .photo-dialog button { padding: 0.45rem; color: white; background: transparent; border: 0; font: inherit; font-size: 0.85rem; cursor: pointer; }
+  .photo-dialog button { padding: 0.45rem; min-height: 44px; color: white; background: transparent; border: 0; font: inherit; font-size: 0.85rem; cursor: pointer; }
   .photo-dialog header button { flex-shrink: 0; }
-  .dialog-image img { display: block; margin: auto; max-width: 100%; max-height: 73vh; width: auto; height: auto; }
-  @media (max-width: 480px) {
-    .photo-grid { grid-template-columns: 1fr; }
-    .dialog-image img { max-height: 68vh; }
-  }
+  .dialog-image { display: flex; min-height: 0; min-width: 0; cursor: zoom-out; touch-action: pan-y pinch-zoom; }
+  .dialog-image img { margin: auto; max-width: 100%; max-height: 100%; object-fit: contain; cursor: default; }
 </style>

@@ -1,0 +1,30 @@
+---
+import { archiveReadings } from '../data/reading';
+import essays from '../data/essays.json';
+
+const path = Astro.url.pathname.replace(/\/$/, '');
+const link = archiveReadings.find(item => item.href === path);
+const essay = link && essays.find(item => item.slug === link.slug);
+---
+
+{essay && (
+  <a class="reading-link" href={`/poetry/works/${essay.slug}/`}>
+    <span>{essay.topic}</span>{essay.title} ↗
+  </a>
+)}
+
+<style>
+  .reading-link {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .35rem 1rem;
+    color: #fffd;
+    font: 500 1rem/1.75 var(--serif);
+    letter-spacing: .05em;
+    text-decoration: none;
+    margin-top: 1rem;
+  }
+  .reading-link span { color: #fffb; font: .8rem/1.7 'Noto Sans SC', sans-serif; }
+  .reading-link:hover { color: #ff9899; }
+</style>

@@ -1,0 +1,26 @@
+---
+import { readFile } from 'node:fs/promises';
+import { imageMetadata } from 'astro/assets/utils';
+
+interface Props {
+  image: string;
+  alt: string;
+  width: number;
+  height: number;
+  sizes?: string;
+  eager?: boolean;
+}
+
+const { image, alt, width, height, sizes = '90vw', eager = false } = Astro.props;
+const thumb = `${image}-thumb.webp`;
+const { width: thumbWidth } = await imageMetadata(await readFile(`public${thumb}`), thumb);
+---
+
+<img src={thumb} alt={alt} width={width} height={height}
+  srcset={`${thumb} ${thumbWidth}w, ${image}.webp ${width}w`}
+  sizes={eager ? sizes : `auto, ${sizes}`}
+  loading={eager ? 'eager' : 'lazy'} decoding="async" />
+
+<style>
+  img { display: block; width: 100%; height: auto; aspect-ratio: var(--ratio); object-fit: contain; }
+</style>

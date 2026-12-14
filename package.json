@@ -12,8 +12,10 @@
     "@astrojs/mdx": "^4.3.13",
     "@astrojs/sitemap": "^3.7.0",
     "@astrojs/vercel": "^8.2.0",
+    "@fontsource-variable/bodoni-moda": "5.3.1",
     "astro": "^5.17.1",
-    "nodemailer": "^8.0.1"
+    "nodemailer": "^8.0.1",
+    "pdfjs-dist": "5.4.624"
   },
   "devDependencies": {
     "@types/nodemailer": "^7.0.11"

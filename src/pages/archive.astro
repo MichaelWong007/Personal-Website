@@ -8,10 +8,11 @@ const entries = [
   ['III', '视频作品', 'Video Projects', 'video', '个人创作、参赛作品与年度混剪'],
   ['IV', '作品集', 'Portfolio', 'notes', '施工中'],
   ['V', '光影志', 'Photographic Journal', 'photos', '工艺品展、旅行采风与校园风光'],
+  ['VI', '岁末记', 'Year in Review', 'years', '年度总结、诗文集与年度影像'],
 ];
 ---
 
-<BaseLayout title="个人档案 Archive | 二两碘酊 MichaelWong" description="二两碘酊的个人标识系统、竞赛回忆录《走过人生的复平面》、视频作品、作品集与光影志。">
+<BaseLayout title="个人档案 Archive | 二两碘酊 MichaelWong" description="二两碘酊的个人标识系统、竞赛回忆录《走过人生的复平面》、视频作品、作品集、光影志与岁末记。">
   <section class="archive">
     <div>
       <h1>Archive <span>个人档案</span></h1>
@@ -46,7 +47,8 @@ const entries = [
     gap: 7vw;
   }
   h1 {
-    font: 400 clamp(3.5rem, 6vw, 7rem)/1 var(--serif);
+    font: 500 clamp(3.5rem, 6vw, 7rem)/1 var(--serif);
+    font-variation-settings: var(--bodoni-display);
     letter-spacing: -.04em;
     margin: 0 0 2.4rem;
   }
@@ -60,9 +62,9 @@ const entries = [
     border-top: 1px solid #fff3;
     padding: clamp(16px, 2.35vh, 36px) 0;
   }
-  .entry i { color: #ffffffa8; font: italic 1.05rem var(--serif); }
+  .entry i { color: #fffc; font: italic 600 1.05rem var(--serif); }
   .entry strong { font: 500 1.28rem var(--serif); letter-spacing: .09em; }
-  .entry span { display: inline-block; font: italic 1.05rem var(--serif); color: #fffb; margin-left: 1rem; }
+  .entry span { display: inline-block; font: italic 550 1.05rem var(--serif); color: #fffd; margin-left: 1rem; }
   .entry p { font-size: .84rem; color: #fffb; letter-spacing: .08em; margin: .45rem 0 0; }
   .entry svg { transition: transform .25s; color: #fffb; }
   .entry[aria-disabled] { cursor: default; }

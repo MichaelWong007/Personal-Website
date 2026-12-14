@@ -189,6 +189,23 @@ const description = "关于二两碘酊 MichaelWong，字端复，自号穑斋�
         
         <div class="changelog-container">
 
+          <div class="changelog-item" id="turning-the-page">
+            <div class="changelog-header">
+              <div class="changelog-version">v2.2.0</div>
+              <div class="changelog-version-name">Turning the Page 辞旧迎新</div>
+              <div class="changelog-date">2026年12月14日</div>
+            </div>
+            <div class="changelog-content">
+              <div class="changelog-title">辞旧迎新，何必等到岁末。</div>
+              <ul class="changelog-list">
+                <li><a href="/poetry-prose/">「碘伏诗文」</a>添了新篇和文集，也重新分了类。</li>
+                <li>个人档案里多了<a href="/archive/years/">「岁末记」</a>，可以按年翻阅。</li>
+                <li>统一了首页封面题注，改进了<a href="/archive/photos/">「光影志」</a>的照片排版。</li>
+                <li>更新了 PDF 阅读器，调整了英文和数字的字重。</li>
+              </ul>
+            </div>
+          </div>
+
           <div class="changelog-item" id="readers-choice">
             <div class="changelog-header">
               <div class="changelog-version">v2.1.0</div>
@@ -431,10 +448,10 @@ const description = "关于二两碘酊 MichaelWong，字端复，自号穑斋�
   .page-subtitle {
     font-family: "Bodoni Moda", serif;
     font-size: 1.2rem;
-    color: rgba(255, 255, 255, 0.6);
+    color: #fffc;
     letter-spacing: 0.2em;
     margin: 0;
-    font-weight: 400;
+    font-weight: 500;
   }
 
   @keyframes fadeInUp {
@@ -814,9 +831,10 @@ const description = "关于二两碘酊 MichaelWong，字端复，自号穑斋�
 
   .changelog-version-name {
     font-family: "Bodoni Moda", "Noto Serif SC", serif;
-    font-size: 0.95rem;
+    font-size: 1rem;
+    font-weight: 500;
     font-style: italic;
-    color: rgba(255, 255, 255, 0.7);
+    color: #fffd;
     letter-spacing: 0.05em;
   }
 
@@ -827,7 +845,8 @@ const description = "关于二两碘酊 MichaelWong，字端复，自号穑斋�
   .changelog-date {
     font-family: "Bodoni Moda", serif;
     font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.5);
+    font-weight: 500;
+    color: #fffc;
     letter-spacing: 0.05em;
     margin-left: auto;
   }
@@ -852,7 +871,7 @@ const description = "关于二两碘酊 MichaelWong，字端复，自号穑斋�
   .changelog-list li {
     margin-bottom: 0.5rem;
   }
-  .changelog-list a { color: inherit; text-underline-offset: .22em; }
+  .changelog-list a { color: inherit; text-underline-offset: .22em; white-space: nowrap; }
   .changelog-list a:hover { color: #ff999b; }
 
   .changelog-list li:last-child {

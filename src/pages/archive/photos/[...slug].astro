@@ -3,6 +3,7 @@ import PhotographyLayout from '../../../layouts/PhotographyLayout.astro';
 import PhotoAlbumCard from '../../../components/PhotoAlbumCard.astro';
 import SustechEssay from '../../../components/SustechEssay.astro';
 import PhotoGallery from '../../../components/PhotoGallery.astro';
+import ArchiveReadingLink from '../../../components/ArchiveReadingLink.astro';
 import albums from '../../../data/photography.json';
 import issues from '../../../data/photography-issues.json';
 
@@ -27,10 +28,10 @@ const plates = issue ? albums.filter(item => item.section === 'plate' && item.sl
 const campus = albums.filter(item => item.section === 'campus')
   .sort((a, b) => a.photos[0].date.localeCompare(b.photos[0].date));
 const issueCover = plates.find(item => item.plate === issue?.coverPlate) ?? plates[0];
+const platePairs = Array.from({ length: Math.ceil(plates.length / 2) }, (_, i) => plates.slice(i * 2, i * 2 + 2));
 const paddedNumber = (number: number) => String(number).padStart(2, '0');
 const issueLabel = issue ? `Issue ${paddedNumber(issue.number)}` : '';
 const albumUrl = (item: typeof albums[number]) => `/archive/photos/${item.slug}`;
-const coverUrl = (item: typeof albums[number]) => `/images/photography/${item.slug}/${item.cover}-thumb.webp`;
 const period = (item: typeof albums[number]) => {
   const first = item.photos[0].date;
   const last = item.photos.at(-1)?.date;
@@ -62,6 +63,7 @@ const title = album?.title ?? issue?.title ?? '远行 P-Zine';
         ? [album.location, album.kind, album.credit, period(album), `${album.photos.length} 张`].filter(Boolean).join(' · ')
         : [issue?.location, issuePeriod, `${plates.length} Plates`, `${plates.reduce((total, plate) => total + plate.photos.length, 0)} 张`].filter(Boolean).join(' · ')}
     </p>
+    <ArchiveReadingLink />
   </header>
 
   {album ? (
@@ -79,14 +81,18 @@ const title = album?.title ?? issue?.title ?? '远行 P-Zine';
   ) : (
     <>
       {issueCover && (
-        <img class="issue-cover" src={coverUrl(issueCover).replace('-thumb.webp', '.webp')}
+        <img class="issue-cover" src={`/images/photography/${issueCover.slug}/${issueCover.cover}.webp`}
           alt={issueCover.coverAlt} width={issueCover.photos.find(photo => photo.id === issueCover.cover)?.width}
           height={issueCover.photos.find(photo => photo.id === issueCover.cover)?.height} fetchpriority="high" />
       )}
       <nav class="issue-index" aria-label={`${title}专号目录`}>
-        {plates.map(plate => (
-          <PhotoAlbumCard href={albumUrl(plate)} title={plate.title} image={coverUrl(plate)} alt={plate.coverAlt}
-            meta={`Plate ${paddedNumber(plate.plate!)} · ${plate.location} · ${plate.photos.length} 张${plate.slug === 'shenzhen/plate-03' ? ' · 附文《与南科大》' : ''}`} />
+        {platePairs.map(pair => (
+          <div class="issue-pair">
+            {pair.map(plate => (
+              <PhotoAlbumCard href={albumUrl(plate)} title={plate.title} album={plate}
+                meta={`Plate ${paddedNumber(plate.plate!)} · ${plate.location} · ${plate.photos.length} 张${plate.slug === 'shenzhen/plate-03' ? ' · 附文《与南科大》' : ''}`} />
+            ))}
+          </div>
         ))}
       </nav>
     </>
@@ -99,12 +105,13 @@ const title = album?.title ?? issue?.title ?? '远行 P-Zine';
   h1 { margin: 0; font: 600 clamp(2rem, 5vw, 3.25rem)/1.35 'Noto Serif SC', serif; }
   .album-meta { margin: 0.85rem 0 0; color: var(--photo-muted); font-size: 0.9rem; line-height: 1.8; }
   .issue-cover { width: 100%; height: auto; display: block; }
-  .issue-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .issue-index { display: grid; gap: 1.5rem; margin-top: 2rem; }
+  .issue-pair { display: flex; gap: 1.5rem; }
   .album-sequence { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--photo-line); }
   .album-sequence a { color: var(--photo-muted); text-decoration: none; }
   .album-sequence a:hover { color: white; }
   .album-sequence .next { margin-inline-start: auto; }
-  @media (max-width: 560px) {
-    .issue-index { grid-template-columns: 1fr; }
+  @media (max-width: 700px) {
+    .issue-pair { display: grid; }
   }
 </style>

@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArchiveBackLink from '../../../components/ArchiveBackLink.astro';
+import ArchiveIntro from '../../../components/ArchiveIntro.astro';
+import { reviews } from '../../../data/years';
+
+export const prerender = true;
+---
+
+<BaseLayout title="岁末记 Year in Review | 二两碘酊 MichaelWong" description="二两碘酊的年度总结、诗文集与年度影像。">
+  <section class="years">
+    <ArchiveBackLink />
+    <ArchiveIntro title="Year in Review" chineseTitle="岁末记" />
+    <nav aria-label="按年份翻阅">
+      {reviews.map(({year, title, href, cover, essay, book}, i) => (
+        <a href={href}>
+          <time datetime={year}>{year}</time>
+          <div class="info">
+            <small>{book ? '年度诗文集' : essay ? '年度总结　/　年度影像' : '年度影像'}</small>
+            <h2>{title}</h2>
+          </div>
+          <img class:list={{ book }} src={cover} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+          <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </nav>
+    <a class="topic" href="/poetry-prose?tag=辞旧迎新">碘伏诗文　/　辞旧迎新 ↗</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .years { width: min(88vw, 1140px); margin: 30px auto 12vh; }
+  nav { border-bottom: 1px solid #fff3; }
+  .topic { display: inline-block; margin-top: 2rem; color: #fffc; font-size: .92rem; text-underline-offset: .4em; }
+  nav a {
+    display: grid;
+    grid-template-columns: 23% 1fr 22% auto;
+    align-items: center;
+    gap: 4%;
+    border-top: 1px solid #fff3;
+    padding: clamp(1.2rem, 2.5vw, 2.2rem) 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  time { font: italic 500 clamp(3.2rem, 7vw, 6rem)/1.12 var(--serif); font-variation-settings: var(--bodoni-display); letter-spacing: -.04em; }
+  small { color: #fffb; font-size: .8rem; letter-spacing: .12em; }
+  h2 { margin: .55rem 0 0; font: 500 clamp(1.25rem, 2.2vw, 1.95rem)/1.55 var(--serif); letter-spacing: .06em; }
+  img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #050507; }
+  img.book { background: transparent; aspect-ratio: 1.45; }
+  span { font: 300 1.6rem/1 sans-serif; transition: transform .25s; }
+  a:is(:hover,:focus-visible) span { color: #ff8885; transform: translate(3px, -3px); }
+  @media (max-width: 700px) {
+    nav a { grid-template-columns: 1fr 39% auto; gap: .6rem 4%; }
+    time { font-size: clamp(2.7rem, 11vw, 4rem); }
+    .info { grid-column: 1; }
+    img, span { grid-row: 1 / 3; }
+    img { grid-column: 2; }
+    span { grid-column: 3; font-size: 1.05rem; }
+    small { font-size: .7rem; letter-spacing: .025em; }
+    h2 { margin-top: .25rem; font-size: 1.03rem; }
+  }
+</style>

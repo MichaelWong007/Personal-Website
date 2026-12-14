@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import albums from '../data/photography.json';
+import issues from '../data/photography-issues.json';
 
 export const prerender = true;
 
@@ -27,17 +28,25 @@ const selection = [
   { id: 'wong0635e', alt: '夜色中的楼群与水面倒影', focus: 91 },
 ];
 
+function coverTitle(album: typeof albums[number]) {
+  if (album.section === 'campus') return `南开大学·${album.title}`;
+  const place = album.section === 'plate'
+    ? issues.find(issue => album.slug.startsWith(`${issue.slug}/`))?.location
+    : album.location;
+  // 随拍的地点可能已包含相册名，如「天津水上公园」。
+  const prefix = place?.endsWith(album.title) ? place.slice(0, -album.title.length) : place;
+  return prefix ? `${prefix}·${album.title}` : album.title;
+}
+
 const covers = selection.map(({ id, alt, focus }) => {
   const album = albums.find(item => item.photos.some(photo => photo.id === id));
   if (!album) throw new Error(`Unknown album for cover ${id}`);
   const photo = album.photos.find(item => item.id === id)!;
-  const place = album.section === 'campus' ? '南开大学' : album.slug === 'shots/tangshan' ? '唐山' : album.section === 'shots' ? '天津'
-    : album.plate === 8 ? '远行' : '深圳';
   return {
     id,
     src: `/images/photography/${album.slug}/${id}.webp`,
     href: `/archive/photos/${album.slug}#${id}`,
-    title: place === album.title ? `随拍 · ${place}` : `${place} · ${album.title}`,
+    title: coverTitle(album),
     date: photo.date, alt, focus,
   };
 });
